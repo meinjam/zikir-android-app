@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -56,11 +58,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.zikir.app.R
 import com.zikir.app.data.engine.DailyPrayerSchedule
+import com.zikir.app.data.engine.HeroSlideKind
+import com.zikir.app.data.engine.HeroSlideType
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.PrayerName
@@ -236,21 +242,77 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // Arc gauge + active waqt + countdown
-                        val activeLabel = activeWaqt?.let { strings.prayerLabel(it) }
-                            ?: strings.morningTime
-                        val subLabel = when {
-                            schedule == null -> ""
-                            activeWaqt != null -> strings.remainingToEnd
-                            else -> "${strings.prayerLabel(schedule.nextEvent)} · ${strings.startsIn}"
+                        // Arc gauge / conditional carousel when multiple prayers overlap
+                        val slides = state.heroSlides
+                        if (slides.size > 1) {
+                            val pagerState = rememberPagerState(pageCount = { slides.size })
+                            HorizontalPager(
+                                state = pagerState,
+                                modifier = Modifier.fillMaxWidth()
+                            ) { page ->
+                                val slide = slides[page]
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    ArcCountdownGauge(
+                                        progress = slide.progressFraction,
+                                        title = heroSlideTitle(slide.type, strings),
+                                        subtitle = strings.remainingToEnd,
+                                        countdown = NumberFormatter.formatCountdown(
+                                            slide.countdownSeconds,
+                                            state.language
+                                        ),
+                                        badge = heroSlideBadge(slide.kind, strings)
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                repeat(slides.size) { idx ->
+                                    val selected = pagerState.currentPage == idx
+                                    Box(
+                                        modifier = Modifier
+                                            .height(5.dp)
+                                            .width(if (selected) 16.dp else 5.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                if (selected) Color.White
+                                                else Color.White.copy(alpha = 0.38f)
+                                            )
+                                    )
+                                }
+                            }
+                        } else if (slides.size == 1) {
+                            val slide = slides.first()
+                            ArcCountdownGauge(
+                                progress = slide.progressFraction,
+                                title = heroSlideTitle(slide.type, strings),
+                                subtitle = strings.remainingToEnd,
+                                countdown = NumberFormatter.formatCountdown(
+                                    slide.countdownSeconds,
+                                    state.language
+                                ),
+                                badge = heroSlideBadge(slide.kind, strings)
+                            )
+                        } else {
+                            val activeLabel = activeWaqt?.let { strings.prayerLabel(it) }
+                                ?: strings.morningTime
+                            val subLabel = when {
+                                schedule == null -> ""
+                                activeWaqt != null -> strings.remainingToEnd
+                                else -> "${strings.prayerLabel(schedule.nextEvent)} · ${strings.startsIn}"
+                            }
+                            ArcCountdownGauge(
+                                progress = state.waqtProgressFraction,
+                                title = activeLabel,
+                                subtitle = subLabel,
+                                countdown = NumberFormatter.formatCountdown(state.countdownSeconds, state.language)
+                            )
                         }
-
-                        ArcCountdownGauge(
-                            progress = state.waqtProgressFraction,
-                            title = activeLabel,
-                            subtitle = subLabel,
-                            countdown = NumberFormatter.formatCountdown(state.countdownSeconds, state.language)
-                        )
 
                         Spacer(modifier = Modifier.height(14.dp))
 
@@ -661,12 +723,68 @@ private fun DrawScope.drawStar(center: Offset, radius: Float, alpha: Float) {
     drawCircle(color = Color.White.copy(alpha = alpha), radius = radius, center = center)
 }
 
+private fun heroSlideTitle(
+    type: HeroSlideType,
+    strings: com.zikir.app.ui.i18n.AppStrings
+): String = when (type) {
+    HeroSlideType.FAJR -> strings.fajr
+    HeroSlideType.DHUHR -> strings.dhuhr
+    HeroSlideType.ASR -> strings.asr
+    HeroSlideType.MAGHRIB -> strings.maghrib
+    HeroSlideType.ISHA -> strings.isha
+    HeroSlideType.DUHA -> strings.duhaLabel
+    HeroSlideType.AWWABIN -> strings.awwabinLabel
+    HeroSlideType.TAHAJJUD -> strings.tahajjudLabel
+    HeroSlideType.FORBIDDEN_MORNING, HeroSlideType.FORBIDDEN_NOON -> strings.forbiddenShortTitle
+}
+
+private fun heroSlideBadge(
+    kind: HeroSlideKind,
+    strings: com.zikir.app.ui.i18n.AppStrings
+): String? = when (kind) {
+    HeroSlideKind.FARD -> null
+    HeroSlideKind.NAFL -> strings.naflBadge
+    HeroSlideKind.FORBIDDEN -> strings.forbiddenBadge
+}
+
+@Composable
+private fun TabularCountdownText(
+    text: String,
+    color: Color,
+    fontSize: TextUnit,
+    digitWidth: Dp,
+    colonWidth: Dp
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        text.forEach { ch ->
+            val isColon = ch == ':'
+            Box(
+                modifier = Modifier.width(if (isColon) colonWidth else digitWidth),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = ch.toString(),
+                    color = color,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun ArcCountdownGauge(
     progress: Float,
     title: String,
     subtitle: String,
-    countdown: String
+    countdown: String,
+    badge: String? = null
 ) {
     val clamped = progress.coerceIn(0f, 1f)
     Box(
@@ -706,13 +824,16 @@ private fun ArcCountdownGauge(
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(top = 12.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp)
         ) {
             Text(
                 text = title,
                 color = Color.White,
-                fontSize = 24.sp,
+                fontSize = 23.sp,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
                 maxLines = 1
             )
             Spacer(modifier = Modifier.height(3.dp))
@@ -720,17 +841,33 @@ private fun ArcCountdownGauge(
                 text = subtitle,
                 color = Color.White.copy(alpha = 0.82f),
                 fontSize = 12.sp,
+                textAlign = TextAlign.Center,
                 maxLines = 1
             )
             Spacer(modifier = Modifier.height(5.dp))
-            Text(
+            TabularCountdownText(
                 text = countdown,
                 color = Color.White,
-                fontSize = 25.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.5.sp,
-                maxLines = 1
+                fontSize = 24.sp,
+                digitWidth = 15.dp,
+                colonWidth = 7.dp
             )
+            if (badge != null) {
+                Spacer(modifier = Modifier.height(5.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = Color.White.copy(alpha = 0.16f)
+                ) {
+                    Text(
+                        text = badge,
+                        color = Color.White.copy(alpha = 0.92f),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        maxLines = 1
+                    )
+                }
+            }
         }
     }
 }
@@ -943,12 +1080,12 @@ private fun SehriIftarCard(state: HomeUiState) {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
+                    TabularCountdownText(
                         text = countdownText,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1
+                        fontSize = 16.sp,
+                        digitWidth = 10.dp,
+                        colonWidth = 5.dp
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(

@@ -126,4 +126,53 @@ class PrayerTimeEngineTest {
         assertEquals(base.iftar, base.nextIftar(base.iftar.minusSeconds(60)))
         assertEquals(base.tomorrowMaghrib, base.nextIftar(base.iftar.plusSeconds(60)))
     }
+
+    @Test
+    fun heroSlides_showCarouselOnlyWhenMultiplePrayersOverlap() {
+        val base = PrayerTimeEngine.calculate(
+            date,
+            date.atTime(12, 0).atZone(dhakaZone).toInstant(),
+            dhakaLat, dhakaLng, dhakaZone
+        )
+
+        val beforeFajrSlides = base.activeHeroSlides(base.fajr.minusSeconds(60))
+        assertEquals(2, beforeFajrSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.ISHA, beforeFajrSlides[0].type)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.TAHAJJUD, beforeFajrSlides[1].type)
+
+        val fajrSlides = base.activeHeroSlides(base.fajr.plusSeconds(60))
+        assertEquals(1, fajrSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.FAJR, fajrSlides[0].type)
+
+        val morningForbiddenSlides = base.activeHeroSlides(base.sunrise.plusSeconds(60))
+        assertEquals(1, morningForbiddenSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.FORBIDDEN_MORNING, morningForbiddenSlides[0].type)
+
+        val duhaSlides = base.activeHeroSlides(base.duhaStart.plusSeconds(60))
+        assertEquals(1, duhaSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.DUHA, duhaSlides[0].type)
+        assertEquals(com.zikir.app.data.engine.HeroSlideKind.NAFL, duhaSlides[0].kind)
+
+        val noonForbiddenSlides = base.activeHeroSlides(base.forbiddenNoonStart.plusSeconds(60))
+        assertEquals(1, noonForbiddenSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.FORBIDDEN_NOON, noonForbiddenSlides[0].type)
+
+        val dhuhrSlides = base.activeHeroSlides(base.dhuhr.plusSeconds(60))
+        assertEquals(1, dhuhrSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.DHUHR, dhuhrSlides[0].type)
+
+        val asrSlides = base.activeHeroSlides(base.asr.plusSeconds(60))
+        assertEquals(1, asrSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.ASR, asrSlides[0].type)
+
+        val maghribSlides = base.activeHeroSlides(base.maghrib.plusSeconds(60))
+        assertEquals(2, maghribSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.MAGHRIB, maghribSlides[0].type)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.AWWABIN, maghribSlides[1].type)
+
+        val ishaSlides = base.activeHeroSlides(base.isha.plusSeconds(60))
+        assertEquals(2, ishaSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.ISHA, ishaSlides[0].type)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.TAHAJJUD, ishaSlides[1].type)
+    }
 }

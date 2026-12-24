@@ -103,7 +103,10 @@ data class AppStrings(
     val nextSehriLabel: String,
     val nextIftarLabel: String,
     val untilSehriLabel: String,
-    val untilIftarLabel: String
+    val untilIftarLabel: String,
+    val naflBadge: String,
+    val forbiddenBadge: String,
+    val forbiddenShortTitle: String
 ) {
     fun prayerLabel(prayer: PrayerName): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -215,7 +218,10 @@ val BnStrings = AppStrings(
     nextSehriLabel = "পরবর্তী সাহরি",
     nextIftarLabel = "পরবর্তী ইফতার",
     untilSehriLabel = "সাহরির বাকি",
-    untilIftarLabel = "ইফতারের বাকি"
+    untilIftarLabel = "ইফতারের বাকি",
+    naflBadge = "নফল সালাত",
+    forbiddenBadge = "নিষিদ্ধ সময়",
+    forbiddenShortTitle = "নিষিদ্ধ সময়"
 )
 
 val EnStrings = AppStrings(
@@ -318,7 +324,10 @@ val EnStrings = AppStrings(
     nextSehriLabel = "Next Sehri",
     nextIftarLabel = "Next Iftar",
     untilSehriLabel = "Until Sehri",
-    untilIftarLabel = "Until Iftar"
+    untilIftarLabel = "Until Iftar",
+    naflBadge = "Nafl Prayer",
+    forbiddenBadge = "Forbidden",
+    forbiddenShortTitle = "Forbidden Time"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

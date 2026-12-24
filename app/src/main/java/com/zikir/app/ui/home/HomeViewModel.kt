@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.zikir.app.data.engine.BanglaCalendarEngine
 import com.zikir.app.data.engine.DailyPrayerSchedule
+import com.zikir.app.data.engine.HeroSlideKind
+import com.zikir.app.data.engine.HeroSlideType
 import com.zikir.app.data.engine.HijriCalendarEngine
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.AppLanguage
@@ -27,6 +29,14 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
+data class HomeHeroSlideUi(
+    val id: String,
+    val type: HeroSlideType,
+    val kind: HeroSlideKind,
+    val countdownSeconds: Long,
+    val progressFraction: Float
+)
+
 data class HomeUiState(
     val isLoading: Boolean = true,
     val language: AppLanguage = AppLanguage.BANGLA,
@@ -40,6 +50,7 @@ data class HomeUiState(
     val hijriOffsetDays: Int = 0,
     val gregorianDate: String = "",
     val schedule: DailyPrayerSchedule? = null,
+    val heroSlides: List<HomeHeroSlideUi> = emptyList(),
     val countdownSeconds: Long = 0L,
     val waqtProgressFraction: Float = 0f,
     val nextSehriTime: Instant? = null,
@@ -110,6 +121,15 @@ class HomeViewModel(
         )
 
         val remaining = Duration.between(now, schedule.nextEventTime).seconds.coerceAtLeast(0L)
+        val heroSlides = schedule.activeHeroSlides(now).map { slide ->
+            HomeHeroSlideUi(
+                id = slide.type.name,
+                type = slide.type,
+                kind = slide.kind,
+                countdownSeconds = Duration.between(now, slide.end).seconds.coerceAtLeast(0L),
+                progressFraction = slide.progressFraction(now)
+            )
+        }
         val nextSehri = schedule.nextSehriEnd(now)
         val nextIftar = schedule.nextIftar(now)
         val isSehriNext = nextSehri.isBefore(nextIftar)
@@ -148,6 +168,7 @@ class HomeViewModel(
             hijriOffsetDays = settings.hijriOffsetDays,
             gregorianDate = HijriCalendarEngine.formatGregorian(today, lang),
             schedule = schedule,
+            heroSlides = heroSlides,
             countdownSeconds = remaining,
             waqtProgressFraction = schedule.progressFraction(now),
             nextSehriTime = nextSehri,

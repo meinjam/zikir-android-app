@@ -14,6 +14,38 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+enum class HeroSlideKind {
+    FARD,
+    NAFL,
+    FORBIDDEN
+}
+
+enum class HeroSlideType {
+    FAJR,
+    DHUHR,
+    ASR,
+    MAGHRIB,
+    ISHA,
+    DUHA,
+    AWWABIN,
+    TAHAJJUD,
+    FORBIDDEN_MORNING,
+    FORBIDDEN_NOON
+}
+
+data class HeroWaqtSlide(
+    val type: HeroSlideType,
+    val kind: HeroSlideKind,
+    val start: Instant,
+    val end: Instant
+) {
+    fun progressFraction(now: Instant): Float {
+        val total = Duration.between(start, end).seconds.coerceAtLeast(1L)
+        val elapsed = Duration.between(start, now).seconds.coerceIn(0L, total)
+        return elapsed.toFloat() / total.toFloat()
+    }
+}
+
 data class DailyPrayerSchedule(
     val date: LocalDate,
     val fajr: Instant,
@@ -22,6 +54,7 @@ data class DailyPrayerSchedule(
     val asr: Instant,
     val maghrib: Instant,
     val isha: Instant,
+    val yesterdayIsha: Instant,
     val tomorrowFajr: Instant,
     val tomorrowMaghrib: Instant,
     val activeWaqt: PrayerName?,
@@ -57,6 +90,39 @@ data class DailyPrayerSchedule(
 
     fun nextIftar(now: Instant): Instant =
         if (now.isBefore(iftar)) iftar else tomorrowMaghrib
+
+    fun activeHeroSlides(now: Instant): List<HeroWaqtSlide> = when {
+        now.isBefore(fajr) -> listOf(
+            HeroWaqtSlide(HeroSlideType.ISHA, HeroSlideKind.FARD, yesterdayIsha, fajr),
+            HeroWaqtSlide(HeroSlideType.TAHAJJUD, HeroSlideKind.NAFL, yesterdayIsha, fajr)
+        )
+        now.isBefore(sunrise) -> listOf(
+            HeroWaqtSlide(HeroSlideType.FAJR, HeroSlideKind.FARD, fajr, sunrise)
+        )
+        now.isBefore(forbiddenMorningEnd) -> listOf(
+            HeroWaqtSlide(HeroSlideType.FORBIDDEN_MORNING, HeroSlideKind.FORBIDDEN, sunrise, forbiddenMorningEnd)
+        )
+        now.isBefore(forbiddenNoonStart) -> listOf(
+            HeroWaqtSlide(HeroSlideType.DUHA, HeroSlideKind.NAFL, forbiddenMorningEnd, forbiddenNoonStart)
+        )
+        now.isBefore(dhuhr) -> listOf(
+            HeroWaqtSlide(HeroSlideType.FORBIDDEN_NOON, HeroSlideKind.FORBIDDEN, forbiddenNoonStart, dhuhr)
+        )
+        now.isBefore(asr) -> listOf(
+            HeroWaqtSlide(HeroSlideType.DHUHR, HeroSlideKind.FARD, dhuhr, asr)
+        )
+        now.isBefore(maghrib) -> listOf(
+            HeroWaqtSlide(HeroSlideType.ASR, HeroSlideKind.FARD, asr, maghrib)
+        )
+        now.isBefore(isha) -> listOf(
+            HeroWaqtSlide(HeroSlideType.MAGHRIB, HeroSlideKind.FARD, maghrib, isha),
+            HeroWaqtSlide(HeroSlideType.AWWABIN, HeroSlideKind.NAFL, maghrib, isha)
+        )
+        else -> listOf(
+            HeroWaqtSlide(HeroSlideType.ISHA, HeroSlideKind.FARD, isha, tomorrowFajr),
+            HeroWaqtSlide(HeroSlideType.TAHAJJUD, HeroSlideKind.NAFL, isha, tomorrowFajr)
+        )
+    }
 
     fun timeFor(prayer: PrayerName): Instant = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -120,17 +186,16 @@ object PrayerTimeEngine {
         val tomorrowFajr = Instant.ofEpochMilli(tomorrowTimes.fajr.toEpochMilliseconds())
         val tomorrowMaghrib = Instant.ofEpochMilli(tomorrowTimes.maghrib.toEpochMilliseconds())
 
+        val yesterday = date.minusDays(1)
+        val yesterdayTimes = PrayerTimes(
+            coordinates,
+            DateComponents(yesterday.year, yesterday.monthValue, yesterday.dayOfMonth),
+            params
+        )
+        val yesterdayIsha = Instant.ofEpochMilli(yesterdayTimes.isha.toEpochMilliseconds())
+
         val phase = when {
-            now.isBefore(fajr) -> {
-                val yesterday = date.minusDays(1)
-                val yesterdayTimes = PrayerTimes(
-                    coordinates,
-                    DateComponents(yesterday.year, yesterday.monthValue, yesterday.dayOfMonth),
-                    params
-                )
-                val yesterdayIsha = Instant.ofEpochMilli(yesterdayTimes.isha.toEpochMilliseconds())
-                Phase(PrayerName.ISHA, yesterdayIsha, fajr, PrayerName.FAJR, fajr, false)
-            }
+            now.isBefore(fajr) -> Phase(PrayerName.ISHA, yesterdayIsha, fajr, PrayerName.FAJR, fajr, false)
             now.isBefore(sunrise) -> Phase(PrayerName.FAJR, fajr, sunrise, PrayerName.SUNRISE, sunrise, false)
             now.isBefore(dhuhr) -> Phase(null, sunrise, dhuhr, PrayerName.DHUHR, dhuhr, false)
             now.isBefore(asr) -> Phase(PrayerName.DHUHR, dhuhr, asr, PrayerName.ASR, asr, false)
@@ -147,6 +212,7 @@ object PrayerTimeEngine {
             asr = asr,
             maghrib = maghrib,
             isha = isha,
+            yesterdayIsha = yesterdayIsha,
             tomorrowFajr = tomorrowFajr,
             tomorrowMaghrib = tomorrowMaghrib,
             activeWaqt = phase.active,
