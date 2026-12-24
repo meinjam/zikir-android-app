@@ -60,6 +60,9 @@ class ContentRepositoryTest {
                 assertTrue(ayah.bn.isNotBlank())
                 assertTrue(ayah.en.isNotBlank())
                 assertFalse("HTML leaked in ${item.id}:${ayah.number}", ayah.bn.contains("<") || ayah.en.contains("<"))
+                assertFalse("Unnormalized U+06E1 in ${item.id}:${ayah.number}", ayah.ar.contains('\u06E1'))
+                assertFalse("PUA glyph in ${item.id}:${ayah.number}", ayah.ar.any { it in '\uE000'..'\uF8FF' })
+                assertFalse("ZWSP/BOM in ${item.id}:${ayah.number}", ayah.ar.any { it == '\u200B' || it == '\uFEFF' })
             }
         }
     }
@@ -79,6 +82,9 @@ class ContentRepositoryTest {
             assertTrue(dua.repeatCount >= 1)
             assertFalse(dua.titleBn.contains("আল্লাহুম্মা"))
             assertFalse(dua.titleBn.contains("ইয়া হাইয়্যু"))
+            assertFalse("Unnormalized U+06E1 in ${dua.id}", dua.ar.contains('\u06E1'))
+            assertFalse("PUA glyph in ${dua.id}", dua.ar.any { it in '\uE000'..'\uF8FF' })
+            assertFalse("ZWSP/BOM in ${dua.id}", dua.ar.any { it == '\u200B' || it == '\uFEFF' })
         }
     }
 

@@ -36,7 +36,7 @@ fun ArabicText(
     fontSizeSp: Float,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
-    textAlign: TextAlign = TextAlign.End
+    textAlign: TextAlign = TextAlign.Right
 ) {
     val size: TextUnit = fontSizeSp.sp
     val lineHeight: TextUnit = (fontSizeSp * 2.15f).sp

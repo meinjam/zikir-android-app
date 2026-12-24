@@ -257,7 +257,7 @@ fun SettingsScreen(
                         ArabicText(
                             text = "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
                             fontSizeSp = settings.arabicFontSizeSp,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Right
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(

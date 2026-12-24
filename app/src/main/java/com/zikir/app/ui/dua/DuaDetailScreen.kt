@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -92,7 +93,7 @@ fun DuaDetailScreen(
                     ArabicText(
                         text = dua.ar,
                         fontSizeSp = settings.arabicFontSizeSp,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Right
                     )
                     Spacer(modifier = Modifier.height(18.dp))
                     Text(
@@ -103,7 +104,10 @@ fun DuaDetailScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     if (settings.showEnglishTranslation) {
-                        Spacer(modifier = Modifier.height(12.dp))
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = 10.dp),
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                        )
                         Text(
                             text = dua.en,
                             fontFamily = PlusJakartaFont,
