@@ -7,14 +7,21 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.UserSettings
+import com.zikir.app.notification.PrayerAlarmScheduler
 import com.zikir.app.ui.i18n.BnStrings
 import com.zikir.app.ui.i18n.EnStrings
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.navigation.ZikirNavHost
 import com.zikir.app.ui.theme.ZikirTheme
+import com.zikir.app.widget.PrayerWidget
+import com.zikir.app.widget.PrayerWidgetUpdateWorker
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +32,17 @@ class MainActivity : ComponentActivity() {
         }
 
         val container = (application as ZikirApp).container
+        val appContext = applicationContext
+        PrayerWidgetUpdateWorker.schedulePeriodic(appContext)
+
+        val syncAlarmsAndWidget: () -> Unit = {
+            lifecycleScope.launch {
+                val latest = container.settingsRepository.settings.first()
+                val districts = container.contentRepository.getDistricts()
+                PrayerAlarmScheduler.reschedule(appContext, latest, districts)
+                PrayerWidget().updateAll(appContext)
+            }
+        }
 
         setContent {
             val settings by container.settingsRepository.settings
@@ -36,7 +54,10 @@ class MainActivity : ComponentActivity() {
                     themeMode = settings.themeMode,
                     useBanglaFont = settings.appLanguage == AppLanguage.BANGLA
                 ) {
-                    ZikirNavHost(container = container)
+                    ZikirNavHost(
+                        container = container,
+                        onScheduleOrWidgetChanged = syncAlarmsAndWidget
+                    )
                 }
             }
         }

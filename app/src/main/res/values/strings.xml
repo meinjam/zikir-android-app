@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Zikir</string>
+    <string name="widget_description">Offline prayer times and Hijri date</string>
+    <string name="widget_error_text">Tap to open Zikir</string>
 </resources>
