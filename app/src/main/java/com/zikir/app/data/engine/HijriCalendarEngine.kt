@@ -4,6 +4,7 @@ import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.HijriTransition
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.chrono.HijrahDate
 import java.time.temporal.ChronoField
 
@@ -36,6 +37,29 @@ object HijriCalendarEngine {
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     )
 
+    private val GREGORIAN_MONTHS_FULL_EN = arrayOf(
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    )
+
+    private val WEEKDAYS_SHORT_BN = arrayOf(
+        "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি", "রবি"
+    )
+
+    private val WEEKDAYS_SHORT_EN = arrayOf(
+        "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+    )
+
+    fun fromGregorianDate(date: LocalDate, offsetDays: Int): HijriDate {
+        val effectiveDate = date.plusDays(offsetDays.coerceIn(-1, 1).toLong())
+        val hijrah = HijrahDate.from(effectiveDate)
+        return HijriDate(
+            year = hijrah.get(ChronoField.YEAR),
+            monthIndex = hijrah.get(ChronoField.MONTH_OF_YEAR) - 1,
+            day = hijrah.get(ChronoField.DAY_OF_MONTH)
+        )
+    }
+
     fun fromDateTime(
         date: LocalDate,
         now: Instant,
@@ -67,6 +91,32 @@ object HijriCalendarEngine {
         return NumberFormatter.localizeDigits(text, language)
     }
 
+    fun formatDateOnly(date: LocalDate, offsetDays: Int, language: AppLanguage): String {
+        val hd = fromGregorianDate(date, offsetDays)
+        val month = if (language == AppLanguage.BANGLA) MONTHS_BN[hd.monthIndex] else MONTHS_EN[hd.monthIndex]
+        val text = "${hd.day} $month ${hd.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatWeekdayAndHijriShort(
+        date: LocalDate,
+        now: Instant,
+        maghrib: Instant,
+        transition: HijriTransition,
+        offsetDays: Int,
+        language: AppLanguage
+    ): String {
+        val hd = fromDateTime(date, now, maghrib, transition, offsetDays)
+        val weekday = if (language == AppLanguage.BANGLA) {
+            WEEKDAYS_SHORT_BN[date.dayOfWeek.value - 1]
+        } else {
+            WEEKDAYS_SHORT_EN[date.dayOfWeek.value - 1]
+        }
+        val month = if (language == AppLanguage.BANGLA) MONTHS_BN[hd.monthIndex] else MONTHS_EN[hd.monthIndex]
+        val text = "$weekday, ${hd.day} $month"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
     fun formatGregorian(date: LocalDate, language: AppLanguage): String {
         val month = if (language == AppLanguage.BANGLA) {
             GREGORIAN_MONTHS_BN[date.monthValue - 1]
@@ -74,6 +124,40 @@ object HijriCalendarEngine {
             GREGORIAN_MONTHS_EN[date.monthValue - 1]
         }
         val text = "${date.dayOfMonth} $month ${date.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatGregorianShort(date: LocalDate, language: AppLanguage): String {
+        val month = if (language == AppLanguage.BANGLA) {
+            GREGORIAN_MONTHS_BN[date.monthValue - 1]
+        } else {
+            GREGORIAN_MONTHS_EN[date.monthValue - 1]
+        }
+        val text = "${date.dayOfMonth} $month"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatGregorianMonthYear(yearMonth: YearMonth, language: AppLanguage): String {
+        val month = if (language == AppLanguage.BANGLA) {
+            GREGORIAN_MONTHS_BN[yearMonth.monthValue - 1]
+        } else {
+            GREGORIAN_MONTHS_FULL_EN[yearMonth.monthValue - 1]
+        }
+        val text = "$month ${yearMonth.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatMonthSpan(yearMonth: YearMonth, offsetDays: Int, language: AppLanguage): String {
+        val first = fromGregorianDate(yearMonth.atDay(1), offsetDays)
+        val last = fromGregorianDate(yearMonth.atEndOfMonth(), offsetDays)
+        val months = if (language == AppLanguage.BANGLA) MONTHS_BN else MONTHS_EN
+        val text = if (first.monthIndex == last.monthIndex) {
+            "${months[first.monthIndex]} ${first.year}"
+        } else if (first.year == last.year) {
+            "${months[first.monthIndex]} - ${months[last.monthIndex]} ${last.year}"
+        } else {
+            "${months[first.monthIndex]} ${first.year} - ${months[last.monthIndex]} ${last.year}"
+        }
         return NumberFormatter.localizeDigits(text, language)
     }
 }

@@ -43,6 +43,17 @@ class SettingsRepository(private val context: Context) {
         val HIJRI_OFFSET_DAYS = intPreferencesKey("hijri_offset_days")
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         val ENABLED_PRAYERS = stringSetPreferencesKey("enabled_prayers")
+        val PRAYER_TRACKER_DATE = stringPreferencesKey("prayer_tracker_date")
+        val PRAYER_TRACKER_DONE = stringSetPreferencesKey("prayer_tracker_done")
+    }
+
+    val prayerTracker: Flow<Pair<String, Set<PrayerName>>> = context.zikirDataStore.data.map { prefs ->
+        val dateIso = prefs[Keys.PRAYER_TRACKER_DATE] ?: ""
+        val done = prefs[Keys.PRAYER_TRACKER_DONE]
+            ?.mapNotNull { runCatching { PrayerName.valueOf(it) }.getOrNull() }
+            ?.toSet()
+            ?: emptySet()
+        dateIso to done
     }
 
     val settings: Flow<UserSettings> = context.zikirDataStore.data.map { prefs ->
@@ -145,6 +156,25 @@ class SettingsRepository(private val context: Context) {
                 ?: ALL_OBLIGATORY_PRAYERS.toMutableSet()
             if (enabled) current.add(prayer) else current.remove(prayer)
             prefs[Keys.ENABLED_PRAYERS] = current.map { it.name }.toSet()
+        }
+    }
+
+    suspend fun togglePrayerCompleted(dateIso: String, prayer: PrayerName) {
+        context.zikirDataStore.edit { prefs ->
+            val savedDate = prefs[Keys.PRAYER_TRACKER_DATE]
+            val current = if (savedDate == dateIso) {
+                prefs[Keys.PRAYER_TRACKER_DONE]
+                    ?.mapNotNull { runCatching { PrayerName.valueOf(it) }.getOrNull() }
+                    ?.toMutableSet()
+                    ?: mutableSetOf()
+            } else {
+                mutableSetOf()
+            }
+            if (!current.add(prayer)) {
+                current.remove(prayer)
+            }
+            prefs[Keys.PRAYER_TRACKER_DATE] = dateIso
+            prefs[Keys.PRAYER_TRACKER_DONE] = current.map { it.name }.toSet()
         }
     }
 }

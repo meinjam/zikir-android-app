@@ -5,6 +5,7 @@ import com.zikir.app.data.model.AppLanguage
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.LocalDate
+import java.time.YearMonth
 
 class BanglaCalendarEngineTest {
     @Test
@@ -43,5 +44,8 @@ class BanglaCalendarEngineTest {
         val normalChoitro1 = BanglaCalendarEngine.fromGregorian(LocalDate.of(2025, 3, 15))
         assertEquals(11, normalChoitro1.monthIndex)
         assertEquals(1, normalChoitro1.day)
+        assertEquals("৯ পৌষ", BanglaCalendarEngine.formatShort(LocalDate.of(2026, 12, 24), AppLanguage.BANGLA))
+        val span = BanglaCalendarEngine.formatMonthSpan(YearMonth.of(2026, 12), AppLanguage.BANGLA)
+        assertEquals("অগ্রহায়ণ - পৌষ ১৪৩৩", span)
     }
 }

@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -42,6 +43,7 @@ import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.DuaItem
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.IndoPakFont
+import com.zikir.app.ui.theme.SolaimanLipiFont
 
 @Composable
 fun DuaListScreen(
@@ -87,7 +89,12 @@ fun DuaListScreen(
                         onClick = { onSelectCategory(cat.id) },
                         label = {
                             Text(if (lang == AppLanguage.BANGLA) cat.titleBn else cat.titleEn)
-                        }
+                        },
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = cat.id == state.selectedCategoryId,
+                            borderColor = MaterialTheme.colorScheme.outline
+                        )
                     )
                 }
             }
@@ -101,6 +108,7 @@ fun DuaListScreen(
             DuaRowCard(
                 dua = dua,
                 language = lang,
+                showBanglaPronunciation = state.settings.showBanglaPronunciation,
                 onClick = { onOpenDua(dua.id) }
             )
         }
@@ -111,6 +119,7 @@ fun DuaListScreen(
 private fun DuaRowCard(
     dua: DuaItem,
     language: AppLanguage,
+    showBanglaPronunciation: Boolean,
     onClick: () -> Unit
 ) {
     val title = if (language == AppLanguage.BANGLA) dua.titleBn else dua.titleEn
@@ -145,6 +154,17 @@ private fun DuaRowCard(
                         color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Right,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (showBanglaPronunciation && dua.bnPronunciation.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = dua.bnPronunciation,
+                        fontFamily = SolaimanLipiFont,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }

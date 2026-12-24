@@ -1,7 +1,10 @@
 package com.zikir.app.ui.home
 
+import android.app.Activity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,28 +27,54 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import com.zikir.app.R
+import com.zikir.app.data.engine.DailyPrayerSchedule
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.PrayerName
-import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
+import com.zikir.app.ui.theme.PrayerDotAmber
+import com.zikir.app.ui.theme.SkyAsr
+import com.zikir.app.ui.theme.SkyDhuhr
+import com.zikir.app.ui.theme.SkyFajr
+import com.zikir.app.ui.theme.SkyIsha
+import com.zikir.app.ui.theme.SkyMaghrib
+import com.zikir.app.ui.theme.SkyMorning
 
-private val ORDERED_PRAYERS = listOf(
+private val OBLIGATORY_PRAYERS = listOf(
     PrayerName.FAJR,
-    PrayerName.SUNRISE,
     PrayerName.DHUHR,
     PrayerName.ASR,
     PrayerName.MAGHRIB,
     PrayerName.ISHA
 )
+
+private val DARK_SKY_TINT = Color(0xFF0A1410)
 
 @Composable
 fun HomeScreen(
@@ -54,247 +82,338 @@ fun HomeScreen(
     contentPadding: PaddingValues,
     onOpenDua: () -> Unit,
     onOpenSurah: () -> Unit,
-    onOpenLocationSettings: () -> Unit
+    onOpenLocationSettings: () -> Unit,
+    onOpenCalendar: () -> Unit,
+    onTogglePrayerCompleted: (PrayerName) -> Unit
 ) {
     val strings = LocalAppStrings.current
     val schedule = state.schedule
+    val activeWaqt = schedule?.activeWaqt
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+
+    val baseSky = when (activeWaqt) {
+        PrayerName.FAJR -> SkyFajr
+        PrayerName.SUNRISE, null -> SkyMorning
+        PrayerName.DHUHR -> SkyDhuhr
+        PrayerName.ASR -> SkyAsr
+        PrayerName.MAGHRIB -> SkyMaghrib
+        PrayerName.ISHA -> SkyIsha
+    }
+    val skyColors = if (isDark) {
+        baseSky.map { lerp(it, DARK_SKY_TINT, 0.18f) }
+    } else {
+        baseSky
+    }
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+        }
+        DisposableEffect(view, isDark) {
+            onDispose {
+                val window = (view.context as? Activity)?.window ?: return@onDispose
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
+            }
+        }
+    }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .consumeWindowInsets(contentPadding),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = 16.dp,
-            end = 16.dp,
-            top = contentPadding.calculateTopPadding() + 12.dp,
             bottom = contentPadding.calculateBottomPadding() + 20.dp
-        ),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        )
     ) {
-        item(key = "header", contentType = "header") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+        item(key = "hero_and_sheet", contentType = "hero") {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Brush.verticalGradient(skyColors))
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_brand_mark),
-                        contentDescription = null,
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(30.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = strings.appName,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                Canvas(modifier = Modifier.matchParentSize()) {
+                    drawSkyIllustration(activeWaqt)
                 }
 
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20.dp))
-                        .clickable { onOpenLocationSettings() }
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            painter = painterResource(
-                                if (state.isGpsActive) R.drawable.ic_gps else R.drawable.ic_location
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = 16.dp,
+                                end = 16.dp,
+                                top = contentPadding.calculateTopPadding() + 12.dp,
+                                bottom = 18.dp
                             ),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = state.locationLabel,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                }
-            }
-        }
-
-        item(key = "dates", contentType = "dates") {
-            SectionCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    DateItem(
-                        label = strings.hijriDateLabel +
-                            if (state.hijriOffsetDays != 0) {
-                                val sign = if (state.hijriOffsetDays > 0) "+" else ""
-                                " (${NumberFormatter.localizeDigits("$sign${state.hijriOffsetDays}", state.language)})"
-                            } else "",
-                        value = state.hijriDate,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    DateItem(
-                        label = strings.banglaDateLabel,
-                        value = state.banglaDate,
-                        modifier = Modifier.weight(1f)
-                    )
-                    DateItem(
-                        label = strings.gregorianDateLabel,
-                        value = state.gregorianDate,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-
-        if (schedule != null) {
-            item(key = "hero", contentType = "hero") {
-                val nextTitle = when {
-                    schedule.nextEvent == PrayerName.SUNRISE -> strings.fajrEndsAtSunrise
-                    schedule.isNextEventTomorrow -> strings.tomorrowFajr
-                    else -> strings.prayerLabel(schedule.nextEvent)
-                }
-                val activeText = schedule.activeWaqt?.let {
-                    "${strings.currentWaqt}: ${strings.prayerLabel(it)}"
-                } ?: strings.morningTime
-
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(22.dp),
-                    color = MaterialTheme.colorScheme.primary
-                ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        // Top date + bell header
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(20.dp),
-                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.16f)
+                            Row(
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable { onOpenCalendar() }
+                                    .padding(end = 8.dp, top = 4.dp, bottom = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = activeText,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_calendar),
+                                    contentDescription = strings.calendarTitle,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
                                 )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = state.heroHijriHeader,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = state.heroSubDateHeader,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = Color.White.copy(alpha = 0.84f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
-                            Text(
-                                text = strings.hanafiStandard,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f)
-                            )
+
+                            Spacer(modifier = Modifier.width(8.dp))
+
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(alpha = 0.14f))
+                                    .clickable { onOpenLocationSettings() },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_bell),
+                                    contentDescription = strings.alarmAction,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                if (state.notificationsEnabled) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .padding(top = 7.dp, end = 7.dp)
+                                            .size(8.dp)
+                                            .clip(CircleShape)
+                                            .background(PrayerDotAmber)
+                                    )
+                                }
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        Text(
-                            text = nextTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
+                        // Arc gauge + active waqt + countdown
+                        val activeLabel = activeWaqt?.let { strings.prayerLabel(it) }
+                            ?: strings.morningTime
+                        val subLabel = when {
+                            schedule == null -> ""
+                            activeWaqt != null -> strings.remainingToEnd
+                            else -> "${strings.prayerLabel(schedule.nextEvent)} · ${strings.startsIn}"
+                        }
+
+                        ArcCountdownGauge(
+                            progress = state.waqtProgressFraction,
+                            title = activeLabel,
+                            subtitle = subLabel,
+                            countdown = NumberFormatter.formatCountdown(state.countdownSeconds, state.language)
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        // Location + sunrise/sunset pills
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Bottom
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = NumberFormatter.formatCountdown(state.countdownSeconds, state.language),
-                                style = MaterialTheme.typography.displaySmall,
-                                color = MaterialTheme.colorScheme.onPrimary
-                            )
-                            Text(
-                                text = PrayerTimeEngine.formatTime(
-                                    schedule.nextEventTime,
+                            Surface(
+                                shape = RoundedCornerShape(20.dp),
+                                color = Color.White.copy(alpha = 0.15f),
+                                modifier = Modifier
+                                    .weight(0.40f, fill = false)
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .clickable { onOpenLocationSettings() }
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painter = painterResource(
+                                            if (state.isGpsActive) R.drawable.ic_gps else R.drawable.ic_location
+                                        ),
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(
+                                        text = state.locationLabel,
+                                        color = Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+
+                            if (schedule != null) {
+                                val sunriseText = PrayerTimeEngine.formatTimeCompact(
+                                    schedule.sunrise,
                                     state.zoneId,
                                     state.language
-                                ),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.secondaryContainer
-                            )
+                                )
+                                val sunsetText = PrayerTimeEngine.formatTimeCompact(
+                                    schedule.maghrib,
+                                    state.zoneId,
+                                    state.language
+                                )
+                                Surface(
+                                    shape = RoundedCornerShape(20.dp),
+                                    color = Color.White.copy(alpha = 0.15f),
+                                    modifier = Modifier.weight(0.60f, fill = true)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_sunrise),
+                                            contentDescription = null,
+                                            tint = Color.White.copy(alpha = 0.92f),
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = "${strings.sunrise}: $sunriseText",
+                                            color = Color.White,
+                                            fontSize = 11.sp,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
+                                        Text(
+                                            text = " | ",
+                                            color = Color.White.copy(alpha = 0.45f),
+                                            fontSize = 11.sp
+                                        )
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_sunset),
+                                            contentDescription = null,
+                                            tint = Color.White.copy(alpha = 0.92f),
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = "${strings.sunset}: $sunsetText",
+                                            color = Color.White,
+                                            fontSize = 11.sp,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
-                }
-            }
 
-            item(key = "schedule", contentType = "schedule") {
-                SectionCard {
-                    Text(
-                        text = strings.todaysSchedule,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        ORDERED_PRAYERS.forEach { prayer ->
-                            val isActive = schedule.activeWaqt == prayer
-                            val isNext = schedule.nextEvent == prayer && !schedule.isNextEventTomorrow
-                            val rowBg = when {
-                                isActive -> MaterialTheme.colorScheme.primaryContainer
-                                isNext -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
-                                else -> Color.Transparent
+                    // Rounded top prayer sheet
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                        color = MaterialTheme.colorScheme.surface
+                    ) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            if (schedule != null) {
+                                OBLIGATORY_PRAYERS.forEach { prayer ->
+                                    PrayerTrackerRow(
+                                        prayer = prayer,
+                                        schedule = schedule,
+                                        state = state,
+                                        onToggleCompleted = { onTogglePrayerCompleted(prayer) }
+                                    )
+                                }
                             }
+
+                            Spacer(modifier = Modifier.height(6.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(rowBg)
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                    .height(52.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(8.dp)
-                                            .clip(CircleShape)
-                                            .background(
-                                                if (isActive) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-                                            )
+                                Row(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxSize()
+                                        .clickable { onOpenLocationSettings() },
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_bell),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = strings.prayerLabel(prayer),
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = if (isActive || isNext) FontWeight.SemiBold else FontWeight.Normal,
-                                        color = if (isActive) {
-                                            MaterialTheme.colorScheme.onPrimaryContainer
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface
-                                        }
+                                        text = strings.alarmAction,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
-                                Text(
-                                    text = PrayerTimeEngine.formatTime(
-                                        schedule.timeFor(prayer),
-                                        state.zoneId,
-                                        state.language
-                                    ),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    fontWeight = if (isActive || isNext) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = if (isActive) {
-                                        MaterialTheme.colorScheme.onPrimaryContainer
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    }
+
+                                Box(
+                                    modifier = Modifier
+                                        .width(1.dp)
+                                        .height(24.dp)
+                                        .background(MaterialTheme.colorScheme.outlineVariant)
                                 )
+
+                                Row(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxSize()
+                                        .clickable { onOpenCalendar() },
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_calendar),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = strings.calendarTitle,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
                             }
                         }
                     }
@@ -304,7 +423,9 @@ fun HomeScreen(
 
         item(key = "shortcuts", contentType = "shortcuts") {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 QuickShortcutCard(
@@ -326,25 +447,334 @@ fun HomeScreen(
     }
 }
 
+private fun DrawScope.drawSkyIllustration(activeWaqt: PrayerName?) {
+    // Gentle atmospheric curve behind the lower hero
+    drawCircle(
+        color = Color.White.copy(alpha = 0.045f),
+        radius = size.width * 0.65f,
+        center = Offset(size.width * 0.14f, size.height * 0.56f)
+    )
+
+    when (activeWaqt) {
+        PrayerName.FAJR -> {
+            // Soft dawn glow near bottom-right horizon + 3 fading stars
+            val glowCenter = Offset(size.width * 0.55f, size.height * 0.44f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(Color(0xFF9AD0C2).copy(alpha = 0.22f), Color.Transparent),
+                    center = glowCenter,
+                    radius = size.width * 0.48f
+                ),
+                center = glowCenter,
+                radius = size.width * 0.48f
+            )
+            drawStar(Offset(size.width * 0.18f, size.height * 0.20f), 2.0.dp.toPx(), 0.35f)
+            drawStar(Offset(size.width * 0.72f, size.height * 0.16f), 1.8.dp.toPx(), 0.30f)
+            drawStar(Offset(size.width * 0.85f, size.height * 0.24f), 2.2.dp.toPx(), 0.26f)
+        }
+        PrayerName.SUNRISE, null -> {
+            // Fresh morning rising sun glow
+            val sunCenter = Offset(size.width * 0.80f, size.height * 0.26f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFF3C4).copy(alpha = 0.26f),
+                        Color(0xFFFFE599).copy(alpha = 0.08f),
+                        Color.Transparent
+                    ),
+                    center = sunCenter,
+                    radius = size.width * 0.26f
+                ),
+                center = sunCenter,
+                radius = size.width * 0.26f
+            )
+            drawCircle(color = Color(0xFFFFF8DC).copy(alpha = 0.55f), radius = 11.dp.toPx(), center = sunCenter)
+        }
+        PrayerName.DHUHR -> {
+            // Crisp midday sun glow
+            val sunCenter = Offset(size.width * 0.78f, size.height * 0.20f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.24f),
+                        Color.White.copy(alpha = 0.07f),
+                        Color.Transparent
+                    ),
+                    center = sunCenter,
+                    radius = size.width * 0.28f
+                ),
+                center = sunCenter,
+                radius = size.width * 0.28f
+            )
+            drawCircle(color = Color.White.copy(alpha = 0.62f), radius = 12.dp.toPx(), center = sunCenter)
+        }
+        PrayerName.ASR -> {
+            // Warm golden afternoon sun lower on the right
+            val sunCenter = Offset(size.width * 0.82f, size.height * 0.30f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFD580).copy(alpha = 0.30f),
+                        Color(0xFFFFC14D).copy(alpha = 0.08f),
+                        Color.Transparent
+                    ),
+                    center = sunCenter,
+                    radius = size.width * 0.28f
+                ),
+                center = sunCenter,
+                radius = size.width * 0.28f
+            )
+            drawCircle(color = Color(0xFFFFE09E).copy(alpha = 0.65f), radius = 11.dp.toPx(), center = sunCenter)
+        }
+        PrayerName.MAGHRIB -> {
+            // Warm twilight amber horizon glow + first evening star
+            val glowCenter = Offset(size.width * 0.52f, size.height * 0.42f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFB070).copy(alpha = 0.28f),
+                        Color(0xFFFF8C5A).copy(alpha = 0.08f),
+                        Color.Transparent
+                    ),
+                    center = glowCenter,
+                    radius = size.width * 0.46f
+                ),
+                center = glowCenter,
+                radius = size.width * 0.46f
+            )
+            drawStar(Offset(size.width * 0.78f, size.height * 0.19f), 2.4.dp.toPx(), 0.60f)
+            drawStar(Offset(size.width * 0.22f, size.height * 0.21f), 1.6.dp.toPx(), 0.35f)
+        }
+        PrayerName.ISHA -> {
+            // Clean crescent moon (PathOperation.Difference) + radial aura + 5 stars
+            val moonCenter = Offset(size.width * 0.80f, size.height * 0.21f)
+            val moonR = 13.dp.toPx()
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFF8E1).copy(alpha = 0.22f),
+                        Color.White.copy(alpha = 0.05f),
+                        Color.Transparent
+                    ),
+                    center = moonCenter,
+                    radius = size.width * 0.22f
+                ),
+                center = moonCenter,
+                radius = size.width * 0.22f
+            )
+            val outerMoon = Path().apply {
+                addOval(Rect(center = moonCenter, radius = moonR))
+            }
+            val cutoutMoon = Path().apply {
+                addOval(
+                    Rect(
+                        center = Offset(moonCenter.x + moonR * 0.42f, moonCenter.y - moonR * 0.30f),
+                        radius = moonR * 0.84f
+                    )
+                )
+            }
+            val crescent = Path().apply {
+                op(outerMoon, cutoutMoon, PathOperation.Difference)
+            }
+            drawPath(crescent, color = Color(0xFFFFF8E1).copy(alpha = 0.90f))
+
+            drawStar(Offset(size.width * 0.16f, size.height * 0.20f), 1.8.dp.toPx(), 0.42f)
+            drawStar(Offset(size.width * 0.28f, size.height * 0.27f), 1.4.dp.toPx(), 0.28f)
+            drawStar(Offset(size.width * 0.67f, size.height * 0.17f), 1.5.dp.toPx(), 0.38f)
+            drawStar(Offset(size.width * 0.90f, size.height * 0.28f), 1.7.dp.toPx(), 0.48f)
+            drawStar(Offset(size.width * 0.12f, size.height * 0.31f), 1.3.dp.toPx(), 0.25f)
+        }
+    }
+}
+
+private fun DrawScope.drawStar(center: Offset, radius: Float, alpha: Float) {
+    drawCircle(color = Color.White.copy(alpha = alpha), radius = radius, center = center)
+}
+
 @Composable
-private fun DateItem(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier
+private fun ArcCountdownGauge(
+    progress: Float,
+    title: String,
+    subtitle: String,
+    countdown: String
 ) {
-    Column(modifier = modifier) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+    val clamped = progress.coerceIn(0f, 1f)
+    Box(
+        modifier = Modifier
+            .width(220.dp)
+            .height(166.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val strokeWidth = 11.dp.toPx()
+            val arcSize = minOf(186.dp.toPx(), size.width - strokeWidth)
+            val topLeft = Offset(
+                x = (size.width - arcSize) / 2f,
+                y = strokeWidth / 2f + 4.dp.toPx()
+            )
+            drawArc(
+                color = Color.White.copy(alpha = 0.18f),
+                startAngle = 145f,
+                sweepAngle = 250f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = Size(arcSize, arcSize),
+                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+            )
+            if (clamped > 0f) {
+                drawArc(
+                    color = Color.White,
+                    startAngle = 145f,
+                    sweepAngle = 250f * clamped,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = Size(arcSize, arcSize),
+                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                )
+            }
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(top = 12.dp)
+        ) {
+            Text(
+                text = title,
+                color = Color.White,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = subtitle,
+                color = Color.White.copy(alpha = 0.82f),
+                fontSize = 12.sp,
+                maxLines = 1
+            )
+            Spacer(modifier = Modifier.height(5.dp))
+            Text(
+                text = countdown,
+                color = Color.White,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.5.sp,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun PrayerTrackerRow(
+    prayer: PrayerName,
+    schedule: DailyPrayerSchedule,
+    state: HomeUiState,
+    onToggleCompleted: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val isActive = schedule.activeWaqt == prayer
+    val isCompleted = prayer in state.completedPrayers
+    val showNotifyDot = state.notificationsEnabled && prayer in state.enabledNotificationPrayers
+    val (start, end) = schedule.rangeFor(prayer)
+    val rangeText = "${PrayerTimeEngine.formatTimeCompact(start, state.zoneId, state.language)} - ${
+        PrayerTimeEngine.formatTimeCompact(end, state.zoneId, state.language)
+    }"
+
+    val iconRes = when (prayer) {
+        PrayerName.FAJR -> R.drawable.ic_prayer_fajr
+        PrayerName.DHUHR -> R.drawable.ic_prayer_dhuhr
+        PrayerName.ASR -> R.drawable.ic_prayer_asr
+        PrayerName.MAGHRIB -> R.drawable.ic_prayer_maghrib
+        PrayerName.ISHA -> R.drawable.ic_prayer_isha
+        PrayerName.SUNRISE -> R.drawable.ic_sunrise
+    }
+
+    val rowBg = if (isActive) {
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+    } else {
+        Color.Transparent
+    }
+    val contentColor = if (isActive) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val mutedColor = if (isActive) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(rowBg)
+            .clickable(role = Role.Checkbox, onClick = onToggleCompleted)
+            .padding(start = 18.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            tint = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp)
         )
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Text(
-            text = value,
+            text = strings.prayerLabel(prayer),
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
+            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
+            color = contentColor,
+            modifier = Modifier.weight(1f)
         )
+        if (showNotifyDot) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(PrayerDotAmber)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text(
+            text = rangeText,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+            color = mutedColor
+        )
+        Spacer(modifier = Modifier.width(6.dp))
+        Box(
+            modifier = Modifier.size(40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            if (isCompleted) {
+                Box(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_check),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .border(
+                            width = 2.dp,
+                            color = MaterialTheme.colorScheme.outline,
+                            shape = CircleShape
+                        )
+                )
+            }
+        }
     }
 }
 
@@ -360,7 +790,7 @@ private fun QuickShortcutCard(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         onClick = onClick
     ) {
         Column(modifier = Modifier.padding(16.dp)) {

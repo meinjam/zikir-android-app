@@ -8,6 +8,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.chrono.HijrahDate
 import java.time.temporal.ChronoField
@@ -45,5 +46,17 @@ class HijriCalendarEngineTest {
         val enText = HijriCalendarEngine.format(date, now, maghrib, HijriTransition.MAGHRIB, 0, AppLanguage.ENGLISH)
         assertTrue(bnText.any { it in '০'..'৯' })
         assertTrue(enText.any { it in '0'..'9' })
+
+        val shortHeaderBn = HijriCalendarEngine.formatWeekdayAndHijriShort(
+            date, now, maghrib, HijriTransition.MAGHRIB, 0, AppLanguage.BANGLA
+        )
+        assertTrue(shortHeaderBn.contains("বৃহঃ") && shortHeaderBn.contains(","))
+        val dec2026 = YearMonth.of(2026, 12)
+        val monthTitleEn = HijriCalendarEngine.formatGregorianMonthYear(dec2026, AppLanguage.ENGLISH)
+        assertEquals("December 2026", monthTitleEn)
+        val monthSpanBn = HijriCalendarEngine.formatMonthSpan(dec2026, 0, AppLanguage.BANGLA)
+        assertTrue(monthSpanBn.any { it in '০'..'৯' })
+        val directHd = HijriCalendarEngine.fromGregorianDate(date, 0)
+        assertEquals(zero, directHd)
     }
 }

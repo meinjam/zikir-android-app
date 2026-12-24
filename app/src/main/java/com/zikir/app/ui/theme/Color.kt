@@ -19,6 +19,7 @@ val SageOnSurfaceLight = Color(0xFF13211B)
 val SageSurfaceVariantLight = Color(0xFFEAF2ED)
 val SageOnSurfaceVariantLight = Color(0xFF4A5E54)
 val SageOutlineLight = Color(0xFFC5D6CC)
+val SageOutlineVariantLight = Color(0xFFD5E3DA)
 
 val SagePrimaryDark = Color(0xFF74C69D)
 val SageOnPrimaryDark = Color(0xFF0A291C)
@@ -34,7 +35,21 @@ val SageSurfaceDark = Color(0xFF16201C)
 val SageOnSurfaceDark = Color(0xFFEDF5F0)
 val SageSurfaceVariantDark = Color(0xFF1E2C26)
 val SageOnSurfaceVariantDark = Color(0xFF9AB0A5)
-val SageOutlineDark = Color(0xFF2E4239)
+val SageOutlineDark = Color(0xFF6B8578)
+val SageOutlineVariantDark = Color(0xFF2D4037)
+
+val HeroTopLight = Color(0xFF1B4332)
+val HeroBottomLight = Color(0xFF0E291F)
+val HeroTopDark = Color(0xFF143326)
+val HeroBottomDark = Color(0xFF0B1C15)
+val PrayerDotAmber = Color(0xFFE9A825)
+
+val SkyFajr = listOf(Color(0xFF142438), Color(0xFF234656), Color(0xFF355E58))
+val SkyMorning = listOf(Color(0xFF174E42), Color(0xFF236B58), Color(0xFF2F7C63))
+val SkyDhuhr = listOf(Color(0xFF14524B), Color(0xFF1F6A5F), Color(0xFF2A7A6B))
+val SkyAsr = listOf(Color(0xFF25453C), Color(0xFF43593E), Color(0xFF2F4A3B))
+val SkyMaghrib = listOf(Color(0xFF231F3A), Color(0xFF533447), Color(0xFF203533))
+val SkyIsha = listOf(Color(0xFF0C2019), Color(0xFF143529), Color(0xFF091A14))
 
 val ZikirLightColorScheme = lightColorScheme(
     primary = SagePrimaryLight,
@@ -52,6 +67,7 @@ val ZikirLightColorScheme = lightColorScheme(
     surfaceVariant = SageSurfaceVariantLight,
     onSurfaceVariant = SageOnSurfaceVariantLight,
     outline = SageOutlineLight,
+    outlineVariant = SageOutlineVariantLight,
     surfaceContainerLowest = SageSurfaceLight,
     surfaceContainerLow = Color(0xFFF3F8F5),
     surfaceContainer = SageSurfaceVariantLight,
@@ -75,6 +91,7 @@ val ZikirDarkColorScheme = darkColorScheme(
     surfaceVariant = SageSurfaceVariantDark,
     onSurfaceVariant = SageOnSurfaceVariantDark,
     outline = SageOutlineDark,
+    outlineVariant = SageOutlineVariantDark,
     surfaceContainerLowest = Color(0xFF0C1210),
     surfaceContainerLow = SageSurfaceDark,
     surfaceContainer = SageSurfaceVariantDark,

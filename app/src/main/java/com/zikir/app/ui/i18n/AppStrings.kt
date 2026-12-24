@@ -71,7 +71,15 @@ data class AppStrings(
     val enableNotifications: String,
     val notificationsSubtitle: String,
     val notificationPermissionDenied: String,
-    val offlinePrivacyNote: String
+    val offlinePrivacyNote: String,
+    val remainingToEnd: String,
+    val startsIn: String,
+    val sunset: String,
+    val alarmAction: String,
+    val calendarTitle: String,
+    val todayLabel: String,
+    val prayerTimesForDate: String,
+    val weekdaysSunFirst: List<String>
 ) {
     fun prayerLabel(prayer: PrayerName): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -151,7 +159,15 @@ val BnStrings = AppStrings(
     enableNotifications = "রিমাইন্ডার চালু করুন",
     notificationsSubtitle = "সিস্টেমের সাধারণ শব্দ ব্যবহার করে অফলাইনে নোটিফিকেশন",
     notificationPermissionDenied = "নোটিফিকেশন অনুমতি দেওয়া হয়নি",
-    offlinePrivacyNote = "১০০% অফলাইন · কোনো ইন্টারনেট পারমিশন নেই"
+    offlinePrivacyNote = "১০০% অফলাইন · কোনো ইন্টারনেট পারমিশন নেই",
+    remainingToEnd = "শেষ হতে বাকি",
+    startsIn = "শুরু হতে বাকি",
+    sunset = "সূর্যাস্ত",
+    alarmAction = "অ্যালার্ম",
+    calendarTitle = "ক্যালেন্ডার",
+    todayLabel = "আজ",
+    prayerTimesForDate = "নামাজের সময়",
+    weekdaysSunFirst = listOf("রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি")
 )
 
 val EnStrings = AppStrings(
@@ -222,7 +238,15 @@ val EnStrings = AppStrings(
     enableNotifications = "Enable reminders",
     notificationsSubtitle = "Offline reminders using default system sound",
     notificationPermissionDenied = "Notification permission denied",
-    offlinePrivacyNote = "100% offline · Zero internet permission"
+    offlinePrivacyNote = "100% offline · Zero internet permission",
+    remainingToEnd = "Remaining",
+    startsIn = "Starts in",
+    sunset = "Sunset",
+    alarmAction = "Alarm",
+    calendarTitle = "Calendar",
+    todayLabel = "Today",
+    prayerTimesForDate = "Prayer times",
+    weekdaysSunFirst = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

@@ -23,6 +23,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.zikir.app.R
 import com.zikir.app.di.AppContainer
+import com.zikir.app.ui.calendar.CalendarScreen
+import com.zikir.app.ui.calendar.CalendarViewModel
 import com.zikir.app.ui.dua.DuaDetailScreen
 import com.zikir.app.ui.dua.DuaListScreen
 import com.zikir.app.ui.dua.DuaViewModel
@@ -37,6 +39,7 @@ import com.zikir.app.ui.surah.SurahViewModel
 
 object Routes {
     const val HOME = "home"
+    const val CALENDAR = "calendar"
     const val DUA = "dua"
     const val DUA_DETAIL = "dua/{id}"
     const val SURAH = "surah"
@@ -72,6 +75,9 @@ fun ZikirNavHost(
 
     val homeVm: HomeViewModel = viewModel(
         factory = HomeViewModel.Factory(container.contentRepository, container.settingsRepository)
+    )
+    val calendarVm: CalendarViewModel = viewModel(
+        factory = CalendarViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
     val duaVm: DuaViewModel = viewModel(
         factory = DuaViewModel.Factory(container.contentRepository, container.settingsRepository)
@@ -137,7 +143,21 @@ fun ZikirNavHost(
                     contentPadding = innerPadding,
                     onOpenDua = { navigateTab(Routes.DUA) },
                     onOpenSurah = { navigateTab(Routes.SURAH) },
-                    onOpenLocationSettings = { navigateTab(Routes.SETTINGS) }
+                    onOpenLocationSettings = { navigateTab(Routes.SETTINGS) },
+                    onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
+                    onTogglePrayerCompleted = homeVm::togglePrayerCompleted
+                )
+            }
+
+            composable(Routes.CALENDAR) {
+                val state by calendarVm.uiState.collectAsStateWithLifecycle()
+                CalendarScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onPreviousMonth = calendarVm::previousMonth,
+                    onNextMonth = calendarVm::nextMonth,
+                    onSelectDate = calendarVm::selectDate,
+                    onJumpToToday = calendarVm::jumpToToday
                 )
             }
 

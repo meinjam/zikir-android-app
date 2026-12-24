@@ -75,5 +75,23 @@ class PrayerTimeEngineTest {
         assertEquals(PrayerName.FAJR, afterIsha.nextEvent)
         assertTrue(afterIsha.isNextEventTomorrow)
         assertTrue(afterIsha.nextEventTime.isAfter(afterIshaInstant))
+
+        // Verify rangeFor, progressFraction, and compact time formatting
+        assertEquals(base.fajr to base.sunrise.minusSeconds(60), base.rangeFor(PrayerName.FAJR))
+        assertEquals(base.isha to base.tomorrowFajr.minusSeconds(60), base.rangeFor(PrayerName.ISHA))
+        assertTrue(duringDhuhr.progressFraction(base.dhuhr.plusSeconds(60)) in 0f..1f)
+        assertTrue(beforeFajr.progressFraction(base.fajr.minusSeconds(60)) in 0f..1f)
+        val compactBn = PrayerTimeEngine.formatTimeCompact(
+            base.fajr,
+            dhakaZone,
+            com.zikir.app.data.model.AppLanguage.BANGLA
+        )
+        val compactEn = PrayerTimeEngine.formatTimeCompact(
+            base.fajr,
+            dhakaZone,
+            com.zikir.app.data.model.AppLanguage.ENGLISH
+        )
+        assertTrue(compactBn.contains(":") && compactBn.any { it in '০'..'৯' })
+        assertTrue(compactEn.contains(":") && compactEn.any { it in '0'..'9' })
     }
 }

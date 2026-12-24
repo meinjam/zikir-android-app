@@ -3,6 +3,7 @@ package com.zikir.app.data.engine
 import com.zikir.app.data.model.AppLanguage
 import java.time.LocalDate
 import java.time.Year
+import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 
 data class BanglaDate(
@@ -63,6 +64,27 @@ object BanglaCalendarEngine {
         val bd = fromGregorian(date)
         val month = if (language == AppLanguage.BANGLA) MONTHS_BN[bd.monthIndex] else MONTHS_EN[bd.monthIndex]
         val text = "${bd.day} $month ${bd.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatShort(date: LocalDate, language: AppLanguage): String {
+        val bd = fromGregorian(date)
+        val month = if (language == AppLanguage.BANGLA) MONTHS_BN[bd.monthIndex] else MONTHS_EN[bd.monthIndex]
+        val text = "${bd.day} $month"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatMonthSpan(yearMonth: YearMonth, language: AppLanguage): String {
+        val first = fromGregorian(yearMonth.atDay(1))
+        val last = fromGregorian(yearMonth.atEndOfMonth())
+        val months = if (language == AppLanguage.BANGLA) MONTHS_BN else MONTHS_EN
+        val text = if (first.monthIndex == last.monthIndex) {
+            "${months[first.monthIndex]} ${first.year}"
+        } else if (first.year == last.year) {
+            "${months[first.monthIndex]} - ${months[last.monthIndex]} ${last.year}"
+        } else {
+            "${months[first.monthIndex]} ${first.year} - ${months[last.monthIndex]} ${last.year}"
+        }
         return NumberFormatter.localizeDigits(text, language)
     }
 }

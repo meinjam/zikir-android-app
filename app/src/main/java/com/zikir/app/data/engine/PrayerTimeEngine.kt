@@ -5,7 +5,9 @@ import com.batoulapps.adhan2.Coordinates
 import com.batoulapps.adhan2.Madhab
 import com.batoulapps.adhan2.PrayerTimes
 import com.batoulapps.adhan2.data.DateComponents
+import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.PrayerName
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -20,7 +22,10 @@ data class DailyPrayerSchedule(
     val asr: Instant,
     val maghrib: Instant,
     val isha: Instant,
+    val tomorrowFajr: Instant,
     val activeWaqt: PrayerName?,
+    val activeWaqtStart: Instant,
+    val activeWaqtEnd: Instant,
     val nextEvent: PrayerName,
     val nextEventTime: Instant,
     val isNextEventTomorrow: Boolean
@@ -33,10 +38,26 @@ data class DailyPrayerSchedule(
         PrayerName.MAGHRIB -> maghrib
         PrayerName.ISHA -> isha
     }
+
+    fun rangeFor(prayer: PrayerName): Pair<Instant, Instant> = when (prayer) {
+        PrayerName.FAJR -> fajr to sunrise.minusSeconds(60)
+        PrayerName.DHUHR -> dhuhr to asr.minusSeconds(60)
+        PrayerName.ASR -> asr to maghrib.minusSeconds(60)
+        PrayerName.MAGHRIB -> maghrib to isha.minusSeconds(60)
+        PrayerName.ISHA -> isha to tomorrowFajr.minusSeconds(60)
+        PrayerName.SUNRISE -> sunrise to sunrise
+    }
+
+    fun progressFraction(now: Instant): Float {
+        val total = Duration.between(activeWaqtStart, activeWaqtEnd).seconds.coerceAtLeast(1L)
+        val elapsed = Duration.between(activeWaqtStart, now).seconds.coerceIn(0L, total)
+        return elapsed.toFloat() / total.toFloat()
+    }
 }
 
 object PrayerTimeEngine {
     private val TIME_FORMATTER = DateTimeFormatter.ofPattern("hh:mm a", Locale.US)
+    private val COMPACT_TIME_FORMATTER = DateTimeFormatter.ofPattern("hh:mm", Locale.US)
 
     fun calculate(
         date: LocalDate,
@@ -62,23 +83,31 @@ object PrayerTimeEngine {
         val maghrib = Instant.ofEpochMilli(todayTimes.maghrib.toEpochMilliseconds())
         val isha = Instant.ofEpochMilli(todayTimes.isha.toEpochMilliseconds())
 
-        val (activeWaqt, nextEvent, nextEventTime, isTomorrow) = when {
-            now.isBefore(fajr) -> Quad(PrayerName.ISHA, PrayerName.FAJR, fajr, false)
-            now.isBefore(sunrise) -> Quad(PrayerName.FAJR, PrayerName.SUNRISE, sunrise, false)
-            now.isBefore(dhuhr) -> Quad(null, PrayerName.DHUHR, dhuhr, false)
-            now.isBefore(asr) -> Quad(PrayerName.DHUHR, PrayerName.ASR, asr, false)
-            now.isBefore(maghrib) -> Quad(PrayerName.ASR, PrayerName.MAGHRIB, maghrib, false)
-            now.isBefore(isha) -> Quad(PrayerName.MAGHRIB, PrayerName.ISHA, isha, false)
-            else -> {
-                val tomorrow = date.plusDays(1)
-                val tomorrowTimes = PrayerTimes(
+        val tomorrow = date.plusDays(1)
+        val tomorrowTimes = PrayerTimes(
+            coordinates,
+            DateComponents(tomorrow.year, tomorrow.monthValue, tomorrow.dayOfMonth),
+            params
+        )
+        val tomorrowFajr = Instant.ofEpochMilli(tomorrowTimes.fajr.toEpochMilliseconds())
+
+        val phase = when {
+            now.isBefore(fajr) -> {
+                val yesterday = date.minusDays(1)
+                val yesterdayTimes = PrayerTimes(
                     coordinates,
-                    DateComponents(tomorrow.year, tomorrow.monthValue, tomorrow.dayOfMonth),
+                    DateComponents(yesterday.year, yesterday.monthValue, yesterday.dayOfMonth),
                     params
                 )
-                val tomorrowFajr = Instant.ofEpochMilli(tomorrowTimes.fajr.toEpochMilliseconds())
-                Quad(PrayerName.ISHA, PrayerName.FAJR, tomorrowFajr, true)
+                val yesterdayIsha = Instant.ofEpochMilli(yesterdayTimes.isha.toEpochMilliseconds())
+                Phase(PrayerName.ISHA, yesterdayIsha, fajr, PrayerName.FAJR, fajr, false)
             }
+            now.isBefore(sunrise) -> Phase(PrayerName.FAJR, fajr, sunrise, PrayerName.SUNRISE, sunrise, false)
+            now.isBefore(dhuhr) -> Phase(null, sunrise, dhuhr, PrayerName.DHUHR, dhuhr, false)
+            now.isBefore(asr) -> Phase(PrayerName.DHUHR, dhuhr, asr, PrayerName.ASR, asr, false)
+            now.isBefore(maghrib) -> Phase(PrayerName.ASR, asr, maghrib, PrayerName.MAGHRIB, maghrib, false)
+            now.isBefore(isha) -> Phase(PrayerName.MAGHRIB, maghrib, isha, PrayerName.ISHA, isha, false)
+            else -> Phase(PrayerName.ISHA, isha, tomorrowFajr, PrayerName.FAJR, tomorrowFajr, true)
         }
 
         return DailyPrayerSchedule(
@@ -89,21 +118,33 @@ object PrayerTimeEngine {
             asr = asr,
             maghrib = maghrib,
             isha = isha,
-            activeWaqt = activeWaqt,
-            nextEvent = nextEvent,
-            nextEventTime = nextEventTime,
-            isNextEventTomorrow = isTomorrow
+            tomorrowFajr = tomorrowFajr,
+            activeWaqt = phase.active,
+            activeWaqtStart = phase.activeStart,
+            activeWaqtEnd = phase.activeEnd,
+            nextEvent = phase.next,
+            nextEventTime = phase.nextTime,
+            isNextEventTomorrow = phase.isTomorrow
         )
+    }
+
+    fun formatTimeCompact(
+        instant: Instant,
+        zoneId: ZoneId,
+        language: AppLanguage
+    ): String {
+        val raw = COMPACT_TIME_FORMATTER.format(instant.atZone(zoneId))
+        return NumberFormatter.localizeDigits(raw, language)
     }
 
     fun formatTime(
         instant: Instant,
         zoneId: ZoneId,
-        language: com.zikir.app.data.model.AppLanguage
+        language: AppLanguage
     ): String {
         val local = instant.atZone(zoneId)
         val raw = TIME_FORMATTER.format(local)
-        if (language == com.zikir.app.data.model.AppLanguage.ENGLISH) return raw
+        if (language == AppLanguage.ENGLISH) return raw
         val hour = local.hour
         val periodBn = when {
             hour < 4 -> "রাত"
@@ -123,8 +164,10 @@ object PrayerTimeEngine {
         return NumberFormatter.localizeDigits(formatted, language)
     }
 
-    private data class Quad(
+    private data class Phase(
         val active: PrayerName?,
+        val activeStart: Instant,
+        val activeEnd: Instant,
         val next: PrayerName,
         val nextTime: Instant,
         val isTomorrow: Boolean
