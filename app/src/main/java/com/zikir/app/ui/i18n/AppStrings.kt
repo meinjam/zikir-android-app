@@ -104,8 +104,6 @@ data class AppStrings(
     val nextIftarLabel: String,
     val untilSehriLabel: String,
     val untilIftarLabel: String,
-    val naflBadge: String,
-    val forbiddenBadge: String,
     val forbiddenShortTitle: String
 ) {
     fun prayerLabel(prayer: PrayerName): String = when (prayer) {
@@ -205,7 +203,7 @@ val BnStrings = AppStrings(
     forbiddenEvening = "সন্ধ্যা",
     viewReference = "রেফারেন্স দেখুন",
     closeLabel = "বন্ধ করুন",
-    forbiddenReferenceBody = "উকবা ইবনে আমির (রা.) বর্ণনা করেন, রাসূলুল্লাহ (সা.) তিনটি সময়ে সালাত আদায় করতে নিষেধ করেছেন: সূর্যোদয়ের সময় যতক্ষণ না তা পরিপূর্ণভাবে উঠে যায়, ঠিক দুপুর বেলা যখন সূর্য মাথার ওপর স্থির থাকে এবং সূর্যাস্তের সময়। (সহীহ মুসলিম ৮৩১)\n\nব্যতিক্রম: কেউ যদি কোনো কারণে একই দিনের আসরের সালাত সময়মতো আদায় করতে না পারে, তবে সূর্যাস্তের আগে তা আদায় করতে পারবে। (সহীহ বুখারী ৫৭৯)",
+    forbiddenReferenceBody = "উকবা ইবনে আমির (রা.) বর্ণনা করেন, রাসূলুল্লাহ (সা.) তিনটি সময়ে সালাত আদায় করতে নিষেধ করেছেন: সূর্যোদয়ের সময় যতক্ষণ না তা পরিপূর্ণভাবে উঠে যায়, ঠিক দুপুর বেলা যখন সূর্য মাথার ওপর স্থির থাকে এবং সূর্যাস্তের সময়। — সহীহ মুসলিম ৮৩১\n\nব্যতিক্রম: কেউ যদি কোনো কারণে একই দিনের আসরের সালাত সময়মতো আদায় করতে না পারে, তবে সূর্যাস্তের আগে তা আদায় করতে পারবে। — সহীহ বুখারী ৫৭৯",
     naflTimesTitle = "নফল সালাতের সময়",
     duhaLabel = "দুহা",
     zawalStartLabel = "জাওয়াল শুরু",
@@ -214,13 +212,11 @@ val BnStrings = AppStrings(
     tahajjudLabel = "তাহাজ্জুদ",
     afterIsha = "ইশার পর",
     lastThirdNightStarts = "রাতের শেষ ১/৩ শুরু",
-    naflReferenceBody = "দুহা / ইশরাক: সূর্য পরিপূর্ণভাবে উদিত হওয়ার পর থেকে জাওয়ালের আগ পর্যন্ত দুহা সালাত পড়া যায়। (সহীহ বুখারী ১১৭৮, সহীহ মুসলিম ৭৪৮)\n\nআওয়াবিন: মাগরিবের ফরজ ও সুন্নতের পর ইশার আগ পর্যন্ত নফল সালাত আদায়ের ফযিলত বর্ণিত আছে। (সুনানে তিরমিযী / ইবনে মাজাহ)\n\nতাহাজ্জুদ: ইশার পর থেকে ফজরের আগ পর্যন্ত পড়া যায়; তবে রাতের শেষ তৃতীয়াংশে আদায় করা সবচেয়ে উত্তম। (সহীহ বুখারী ১১৪৫, সহীহ মুসলিম ৭৫৮)",
+    naflReferenceBody = "দুহা / ইশরাক: সূর্য পরিপূর্ণভাবে উদিত হওয়ার পর থেকে জাওয়ালের আগ পর্যন্ত দুহা সালাত পড়া যায়। — সহীহ বুখারী ১১৭৮, সহীহ মুসলিম ৭৪৮\n\nআওয়াবিন: মাগরিবের ফরজ ও সুন্নতের পর ইশার আগ পর্যন্ত নফল সালাত আদায়ের ফযিলত বর্ণিত আছে। — সুনানে তিরমিযী / ইবনে মাজাহ\n\nতাহাজ্জুদ: ইশার পর থেকে ফজরের আগ পর্যন্ত পড়া যায়; তবে রাতের শেষ তৃতীয়াংশে আদায় করা সবচেয়ে উত্তম। — সহীহ বুখারী ১১৪৫, সহীহ মুসলিম ৭৫৮",
     nextSehriLabel = "পরবর্তী সাহরি",
     nextIftarLabel = "পরবর্তী ইফতার",
     untilSehriLabel = "সাহরির বাকি",
     untilIftarLabel = "ইফতারের বাকি",
-    naflBadge = "নফল সালাত",
-    forbiddenBadge = "নিষিদ্ধ সময়",
     forbiddenShortTitle = "নিষিদ্ধ সময়"
 )
 
@@ -325,8 +321,6 @@ val EnStrings = AppStrings(
     nextIftarLabel = "Next Iftar",
     untilSehriLabel = "Until Sehri",
     untilIftarLabel = "Until Iftar",
-    naflBadge = "Nafl Prayer",
-    forbiddenBadge = "Forbidden",
     forbiddenShortTitle = "Forbidden Time"
 )
 

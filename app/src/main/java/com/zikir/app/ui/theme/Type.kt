@@ -32,21 +32,21 @@ fun zikirTypography(bodyFont: FontFamily): Typography = Typography(
     ),
     headlineSmall = TextStyle(
         fontFamily = bodyFont,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = if (bodyFont == SolaimanLipiFont) FontWeight.Medium else FontWeight.SemiBold,
         fontSize = 22.sp,
-        lineHeight = 30.sp
+        lineHeight = 34.sp
     ),
     titleLarge = TextStyle(
         fontFamily = bodyFont,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = if (bodyFont == SolaimanLipiFont) FontWeight.Medium else FontWeight.SemiBold,
         fontSize = 19.sp,
-        lineHeight = 26.sp
+        lineHeight = 30.sp
     ),
     titleMedium = TextStyle(
         fontFamily = bodyFont,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
-        lineHeight = 23.sp
+        lineHeight = 26.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = bodyFont,
