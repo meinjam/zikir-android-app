@@ -7,7 +7,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.zikir.app.data.model.AppLanguage
@@ -40,7 +39,7 @@ class MainActivity : ComponentActivity() {
                 val latest = container.settingsRepository.settings.first()
                 val districts = container.contentRepository.getDistricts()
                 PrayerAlarmScheduler.reschedule(appContext, latest, districts)
-                PrayerWidget().updateAll(appContext)
+                PrayerWidget.refreshAll(appContext)
             }
         }
 
@@ -60,6 +59,13 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch {
+            PrayerWidget.refreshAll(applicationContext)
         }
     }
 }

@@ -17,6 +17,7 @@ import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.PrayerName
 import com.zikir.app.ui.i18n.BnStrings
 import com.zikir.app.ui.i18n.EnStrings
+import com.zikir.app.widget.PrayerWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -78,6 +79,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 val settings = app.container.settingsRepository.settings.first()
                 val districts = app.container.contentRepository.getDistricts()
                 PrayerAlarmScheduler.reschedule(context.applicationContext, settings, districts)
+                PrayerWidget.refreshAll(context.applicationContext)
             } finally {
                 pendingResult.finish()
             }

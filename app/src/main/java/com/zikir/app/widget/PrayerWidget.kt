@@ -22,6 +22,7 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
@@ -216,6 +217,17 @@ class PrayerWidget : GlanceAppWidget() {
     companion object {
         val COMPACT_SIZE = DpSize(140.dp, 100.dp)
         val EXPANDED_SIZE = DpSize(250.dp, 110.dp)
+
+        suspend fun refreshAll(context: Context) {
+            val widget = PrayerWidget()
+            val tick = System.currentTimeMillis()
+            for (glanceId in GlanceAppWidgetManager(context).getGlanceIds(PrayerWidget::class.java)) {
+                updateAppWidgetState(context, glanceId) { prefs ->
+                    prefs[KEY_WIDGET_REFRESH_TICK] = tick
+                }
+                widget.update(context, glanceId)
+            }
+        }
     }
 }
 

@@ -73,11 +73,13 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains5VerifiedItemsWithDescriptiveTitles() = runTest {
+    fun duasDatasetContains19VerifiedItemsIncludingSalahCategory() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
-        assertEquals(5, duas.duas.size)
+        assertEquals(19, duas.duas.size)
         assertTrue(duas.categories.any { it.id == "all" })
+        assertTrue(duas.categories.any { it.id == "salah" })
+        assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
         for (dua in duas.duas) {
             assertTrue(dua.titleBn.isNotBlank())
             assertTrue(dua.titleEn.isNotBlank())

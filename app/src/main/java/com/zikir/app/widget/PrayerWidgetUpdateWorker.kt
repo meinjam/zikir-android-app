@@ -1,8 +1,6 @@
 package com.zikir.app.widget
 
 import android.content.Context
-import androidx.glance.appwidget.GlanceAppWidgetManager
-import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
@@ -23,15 +21,7 @@ class PrayerWidgetUpdateWorker(
         val settings = app.container.settingsRepository.settings.first()
         val districts = app.container.contentRepository.getDistricts()
         PrayerAlarmScheduler.reschedule(applicationContext, settings, districts)
-
-        val widget = PrayerWidget()
-        val tick = System.currentTimeMillis()
-        for (glanceId in GlanceAppWidgetManager(applicationContext).getGlanceIds(PrayerWidget::class.java)) {
-            updateAppWidgetState(applicationContext, glanceId) { prefs ->
-                prefs[KEY_WIDGET_REFRESH_TICK] = tick
-            }
-            widget.update(applicationContext, glanceId)
-        }
+        PrayerWidget.refreshAll(applicationContext)
         return Result.success()
     }
 
@@ -39,7 +29,7 @@ class PrayerWidgetUpdateWorker(
         private const val UNIQUE_WORK_NAME = "zikir_prayer_widget_periodic"
 
         fun schedulePeriodic(context: Context) {
-            val request = PeriodicWorkRequestBuilder<PrayerWidgetUpdateWorker>(30, TimeUnit.MINUTES).build()
+            val request = PeriodicWorkRequestBuilder<PrayerWidgetUpdateWorker>(15, TimeUnit.MINUTES).build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 UNIQUE_WORK_NAME,
                 ExistingPeriodicWorkPolicy.KEEP,
