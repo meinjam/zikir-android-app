@@ -1,0 +1,17 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+
+# Release signing (NEVER commit)
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+tmp/
