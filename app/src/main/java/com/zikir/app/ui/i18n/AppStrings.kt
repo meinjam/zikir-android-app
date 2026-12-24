@@ -82,7 +82,28 @@ data class AppStrings(
     val weekdaysSunFirst: List<String>,
     val sehri: String,
     val iftar: String,
-    val updatedLabel: String
+    val updatedLabel: String,
+    val forbiddenTimesTitle: String,
+    val forbiddenTimesNote: String,
+    val forbiddenMorning: String,
+    val forbiddenNoon: String,
+    val forbiddenEvening: String,
+    val viewReference: String,
+    val closeLabel: String,
+    val forbiddenReferenceBody: String,
+    val naflTimesTitle: String,
+    val duhaLabel: String,
+    val zawalStartLabel: String,
+    val awwabinLabel: String,
+    val afterMaghrib: String,
+    val tahajjudLabel: String,
+    val afterIsha: String,
+    val lastThirdNightStarts: String,
+    val naflReferenceBody: String,
+    val nextSehriLabel: String,
+    val nextIftarLabel: String,
+    val untilSehriLabel: String,
+    val untilIftarLabel: String
 ) {
     fun prayerLabel(prayer: PrayerName): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -173,7 +194,28 @@ val BnStrings = AppStrings(
     weekdaysSunFirst = listOf("রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"),
     sehri = "সাহরি",
     iftar = "ইফতার",
-    updatedLabel = "আপডেট"
+    updatedLabel = "আপডেট",
+    forbiddenTimesTitle = "সালাতের নিষিদ্ধ সময়",
+    forbiddenTimesNote = "এই সময়গুলোতে সালাত আদায় নিষিদ্ধ (ব্যতিক্রম: সূর্যাস্তকালীন একই দিনের আসর সালাত)",
+    forbiddenMorning = "সকাল",
+    forbiddenNoon = "দুপুর",
+    forbiddenEvening = "সন্ধ্যা",
+    viewReference = "রেফারেন্স দেখুন",
+    closeLabel = "বন্ধ করুন",
+    forbiddenReferenceBody = "উকবা ইবনে আমির (রা.) বর্ণনা করেন, রাসূলুল্লাহ (সা.) তিনটি সময়ে সালাত আদায় করতে নিষেধ করেছেন: সূর্যোদয়ের সময় যতক্ষণ না তা পরিপূর্ণভাবে উঠে যায়, ঠিক দুপুর বেলা যখন সূর্য মাথার ওপর স্থির থাকে এবং সূর্যাস্তের সময়। (সহীহ মুসলিম ৮৩১)\n\nব্যতিক্রম: কেউ যদি কোনো কারণে একই দিনের আসরের সালাত সময়মতো আদায় করতে না পারে, তবে সূর্যাস্তের আগে তা আদায় করতে পারবে। (সহীহ বুখারী ৫৭৯)",
+    naflTimesTitle = "নফল সালাতের সময়",
+    duhaLabel = "দুহা",
+    zawalStartLabel = "জাওয়াল শুরু",
+    awwabinLabel = "আওয়াবিন",
+    afterMaghrib = "মাগরিবের পর",
+    tahajjudLabel = "তাহাজ্জুদ",
+    afterIsha = "ইশার পর",
+    lastThirdNightStarts = "রাতের শেষ ১/৩ শুরু",
+    naflReferenceBody = "দুহা / ইশরাক: সূর্য পরিপূর্ণভাবে উদিত হওয়ার পর থেকে জাওয়ালের আগ পর্যন্ত দুহা সালাত পড়া যায়। (সহীহ বুখারী ১১৭৮, সহীহ মুসলিম ৭৪৮)\n\nআওয়াবিন: মাগরিবের ফরজ ও সুন্নতের পর ইশার আগ পর্যন্ত নফল সালাত আদায়ের ফযিলত বর্ণিত আছে। (সুনানে তিরমিযী / ইবনে মাজাহ)\n\nতাহাজ্জুদ: ইশার পর থেকে ফজরের আগ পর্যন্ত পড়া যায়; তবে রাতের শেষ তৃতীয়াংশে আদায় করা সবচেয়ে উত্তম। (সহীহ বুখারী ১১৪৫, সহীহ মুসলিম ৭৫৮)",
+    nextSehriLabel = "পরবর্তী সাহরি",
+    nextIftarLabel = "পরবর্তী ইফতার",
+    untilSehriLabel = "সাহরির বাকি",
+    untilIftarLabel = "ইফতারের বাকি"
 )
 
 val EnStrings = AppStrings(
@@ -255,7 +297,28 @@ val EnStrings = AppStrings(
     weekdaysSunFirst = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"),
     sehri = "Sehri",
     iftar = "Iftar",
-    updatedLabel = "Updated"
+    updatedLabel = "Updated",
+    forbiddenTimesTitle = "Forbidden Prayer Times",
+    forbiddenTimesNote = "Prayer is prohibited during these times (exception: the current day's Asr before sunset)",
+    forbiddenMorning = "Morning",
+    forbiddenNoon = "Noon",
+    forbiddenEvening = "Evening",
+    viewReference = "References",
+    closeLabel = "Close",
+    forbiddenReferenceBody = "Uqbah ibn Amir (RA) reported that the Messenger of Allah (SAW) forbade praying during three times: when the sun rises until it is fully up, when the sun is at its zenith at midday, and when the sun is setting. (Sahih Muslim 831)\n\nException: If one missed the current day's Asr prayer, it may be prayed before sunset. (Sahih al-Bukhari 579)",
+    naflTimesTitle = "Nafl Prayer Times",
+    duhaLabel = "Duha",
+    zawalStartLabel = "Zawal begins",
+    awwabinLabel = "Awwabin",
+    afterMaghrib = "After Maghrib",
+    tahajjudLabel = "Tahajjud",
+    afterIsha = "After Isha",
+    lastThirdNightStarts = "Last 1/3 of night",
+    naflReferenceBody = "Duha / Ishraq: May be prayed from after full sunrise until shortly before Zawal. (Sahih al-Bukhari 1178, Sahih Muslim 748)\n\nAwwabin: Optional prayers after Maghrib before Isha. (Sunan at-Tirmidhi / Ibn Majah)\n\nTahajjud: May be prayed after Isha until Fajr, and is best during the last third of the night. (Sahih al-Bukhari 1145, Sahih Muslim 758)",
+    nextSehriLabel = "Next Sehri",
+    nextIftarLabel = "Next Iftar",
+    untilSehriLabel = "Until Sehri",
+    untilIftarLabel = "Until Iftar"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

@@ -101,5 +101,29 @@ class PrayerTimeEngineTest {
             com.zikir.app.data.model.AppLanguage.ENGLISH
         )
         assertTrue(amPmEn.contains("PM"))
+
+        // Verify forbidden prayer windows
+        assertEquals(base.sunrise, base.forbiddenMorningStart)
+        assertEquals(base.sunrise.plusSeconds(15 * 60), base.forbiddenMorningEnd)
+        assertEquals(base.dhuhr.minusSeconds(9 * 60), base.forbiddenNoonStart)
+        assertEquals(base.dhuhr.minusSeconds(60), base.forbiddenNoonEnd)
+        assertEquals(base.maghrib.minusSeconds(15 * 60), base.forbiddenEveningStart)
+        assertEquals(base.maghrib.minusSeconds(60), base.forbiddenEveningEnd)
+
+        // Verify Nafl prayer windows and last third of night
+        assertEquals(base.sunrise.plusSeconds(16 * 60), base.duhaStart)
+        assertEquals(base.dhuhr.minusSeconds(10 * 60), base.duhaEnd)
+        assertTrue(base.duhaStart.isBefore(base.duhaEnd))
+        assertTrue(base.lastThirdOfNightStart.isAfter(base.maghrib))
+        assertTrue(base.lastThirdOfNightStart.isBefore(base.tomorrowFajr))
+        val nightSeconds = java.time.Duration.between(base.maghrib, base.tomorrowFajr).seconds
+        val lastThirdSeconds = java.time.Duration.between(base.lastThirdOfNightStart, base.tomorrowFajr).seconds
+        assertEquals(nightSeconds / 3L, lastThirdSeconds)
+
+        // Verify nextSehriEnd and nextIftar switch to tomorrow after today's passes
+        assertEquals(base.sehriEnd, base.nextSehriEnd(base.sehriEnd.minusSeconds(60)))
+        assertEquals(base.tomorrowFajr.minusSeconds(60), base.nextSehriEnd(base.sehriEnd.plusSeconds(60)))
+        assertEquals(base.iftar, base.nextIftar(base.iftar.minusSeconds(60)))
+        assertEquals(base.tomorrowMaghrib, base.nextIftar(base.iftar.plusSeconds(60)))
     }
 }

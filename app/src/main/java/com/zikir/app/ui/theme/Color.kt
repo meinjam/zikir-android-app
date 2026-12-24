@@ -51,6 +51,11 @@ val SkyAsr = listOf(Color(0xFF25453C), Color(0xFF43593E), Color(0xFF2F4A3B))
 val SkyMaghrib = listOf(Color(0xFF231F3A), Color(0xFF533447), Color(0xFF203533))
 val SkyIsha = listOf(Color(0xFF0C2019), Color(0xFF143529), Color(0xFF091A14))
 
+val ForbiddenTitleLight = Color(0xFFB33944)
+val ForbiddenPillBgLight = Color(0xFFFDF2F3)
+val ForbiddenTitleDark = Color(0xFFF28B94)
+val ForbiddenPillBgDark = Color(0xFF2B1C1E)
+
 val ZikirLightColorScheme = lightColorScheme(
     primary = SagePrimaryLight,
     onPrimary = SageOnPrimaryLight,

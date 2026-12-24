@@ -23,6 +23,7 @@ data class DailyPrayerSchedule(
     val maghrib: Instant,
     val isha: Instant,
     val tomorrowFajr: Instant,
+    val tomorrowMaghrib: Instant,
     val activeWaqt: PrayerName?,
     val activeWaqtStart: Instant,
     val activeWaqtEnd: Instant,
@@ -32,6 +33,30 @@ data class DailyPrayerSchedule(
 ) {
     val sehriEnd: Instant get() = fajr.minusSeconds(60)
     val iftar: Instant get() = maghrib
+
+    val forbiddenMorningStart: Instant get() = sunrise
+    val forbiddenMorningEnd: Instant get() = sunrise.plusSeconds(15 * 60)
+    val forbiddenNoonStart: Instant get() = dhuhr.minusSeconds(9 * 60)
+    val forbiddenNoonEnd: Instant get() = dhuhr.minusSeconds(60)
+    val forbiddenEveningStart: Instant get() = maghrib.minusSeconds(15 * 60)
+    val forbiddenEveningEnd: Instant get() = maghrib.minusSeconds(60)
+
+    val duhaStart: Instant get() = sunrise.plusSeconds(16 * 60)
+    val duhaEnd: Instant get() = dhuhr.minusSeconds(10 * 60)
+    val zawalStart: Instant get() = dhuhr
+    val awwabinEnd: Instant get() = isha.minusSeconds(60)
+    val tahajjudEnd: Instant get() = tomorrowFajr.minusSeconds(60)
+    val lastThirdOfNightStart: Instant
+        get() {
+            val nightSeconds = Duration.between(maghrib, tomorrowFajr).seconds.coerceAtLeast(3L)
+            return tomorrowFajr.minusSeconds(nightSeconds / 3L)
+        }
+
+    fun nextSehriEnd(now: Instant): Instant =
+        if (now.isBefore(sehriEnd)) sehriEnd else tomorrowFajr.minusSeconds(60)
+
+    fun nextIftar(now: Instant): Instant =
+        if (now.isBefore(iftar)) iftar else tomorrowMaghrib
 
     fun timeFor(prayer: PrayerName): Instant = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -93,6 +118,7 @@ object PrayerTimeEngine {
             params
         )
         val tomorrowFajr = Instant.ofEpochMilli(tomorrowTimes.fajr.toEpochMilliseconds())
+        val tomorrowMaghrib = Instant.ofEpochMilli(tomorrowTimes.maghrib.toEpochMilliseconds())
 
         val phase = when {
             now.isBefore(fajr) -> {
@@ -122,6 +148,7 @@ object PrayerTimeEngine {
             maghrib = maghrib,
             isha = isha,
             tomorrowFajr = tomorrowFajr,
+            tomorrowMaghrib = tomorrowMaghrib,
             activeWaqt = phase.active,
             activeWaqtStart = phase.activeStart,
             activeWaqtEnd = phase.activeEnd,

@@ -42,6 +42,10 @@ data class HomeUiState(
     val schedule: DailyPrayerSchedule? = null,
     val countdownSeconds: Long = 0L,
     val waqtProgressFraction: Float = 0f,
+    val nextSehriTime: Instant? = null,
+    val nextIftarTime: Instant? = null,
+    val sehriIftarCountdownSeconds: Long = 0L,
+    val isNextFastEventSehri: Boolean = true,
     val completedPrayers: Set<PrayerName> = emptySet(),
     val notificationsEnabled: Boolean = false,
     val enabledNotificationPrayers: Set<PrayerName> = emptySet(),
@@ -106,6 +110,11 @@ class HomeViewModel(
         )
 
         val remaining = Duration.between(now, schedule.nextEventTime).seconds.coerceAtLeast(0L)
+        val nextSehri = schedule.nextSehriEnd(now)
+        val nextIftar = schedule.nextIftar(now)
+        val isSehriNext = nextSehri.isBefore(nextIftar)
+        val targetFast = if (isSehriNext) nextSehri else nextIftar
+        val fastCountdown = Duration.between(now, targetFast).seconds.coerceAtLeast(0L)
         val (trackerDate, trackedDone) = tracker
         val completed = if (trackerDate == todayIso) trackedDone else emptySet()
 
@@ -141,6 +150,10 @@ class HomeViewModel(
             schedule = schedule,
             countdownSeconds = remaining,
             waqtProgressFraction = schedule.progressFraction(now),
+            nextSehriTime = nextSehri,
+            nextIftarTime = nextIftar,
+            sehriIftarCountdownSeconds = fastCountdown,
+            isNextFastEventSehri = isSehriNext,
             completedPrayers = completed,
             notificationsEnabled = settings.notificationsEnabled,
             enabledNotificationPrayers = settings.enabledPrayers,

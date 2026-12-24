@@ -21,14 +21,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +54,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,7 +64,12 @@ import com.zikir.app.data.engine.DailyPrayerSchedule
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.PrayerName
+import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
+import com.zikir.app.ui.theme.ForbiddenPillBgDark
+import com.zikir.app.ui.theme.ForbiddenPillBgLight
+import com.zikir.app.ui.theme.ForbiddenTitleDark
+import com.zikir.app.ui.theme.ForbiddenTitleLight
 import com.zikir.app.ui.theme.PrayerDotAmber
 import com.zikir.app.ui.theme.SkyAsr
 import com.zikir.app.ui.theme.SkyDhuhr
@@ -76,6 +88,11 @@ private val OBLIGATORY_PRAYERS = listOf(
 
 private val DARK_SKY_TINT = Color(0xFF0A1410)
 
+private enum class ReferenceDialogType {
+    FORBIDDEN,
+    NAFL
+}
+
 @Composable
 fun HomeScreen(
     state: HomeUiState,
@@ -90,6 +107,7 @@ fun HomeScreen(
     val schedule = state.schedule
     val activeWaqt = schedule?.activeWaqt
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    var activeReferenceDialog by remember { mutableStateOf<ReferenceDialogType?>(null) }
 
     val baseSky = when (activeWaqt) {
         PrayerName.FAJR -> SkyFajr
@@ -444,6 +462,58 @@ fun HomeScreen(
                 )
             }
         }
+
+        if (schedule != null) {
+            item(key = "sehri_iftar", contentType = "sehri_iftar") {
+                Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
+                    SehriIftarCard(state = state)
+                }
+            }
+
+            item(key = "forbidden_times", contentType = "forbidden_times") {
+                Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
+                    ForbiddenTimesCard(
+                        schedule = schedule,
+                        state = state,
+                        isDark = isDark,
+                        onOpenReference = { activeReferenceDialog = ReferenceDialogType.FORBIDDEN }
+                    )
+                }
+            }
+
+            item(key = "nafl_times", contentType = "nafl_times") {
+                Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
+                    NaflTimesCard(
+                        schedule = schedule,
+                        state = state,
+                        onOpenReference = { activeReferenceDialog = ReferenceDialogType.NAFL }
+                    )
+                }
+            }
+        }
+    }
+
+    activeReferenceDialog?.let { dialogType ->
+        val title = if (dialogType == ReferenceDialogType.FORBIDDEN) {
+            strings.forbiddenTimesTitle
+        } else {
+            strings.naflTimesTitle
+        }
+        val body = if (dialogType == ReferenceDialogType.FORBIDDEN) {
+            strings.forbiddenReferenceBody
+        } else {
+            strings.naflReferenceBody
+        }
+        AlertDialog(
+            onDismissRequest = { activeReferenceDialog = null },
+            title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+            text = { Text(body, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(onClick = { activeReferenceDialog = null }) {
+                    Text(strings.closeLabel)
+                }
+            }
+        )
     }
 }
 
@@ -775,6 +845,341 @@ private fun PrayerTrackerRow(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SehriIftarCard(state: HomeUiState) {
+    val strings = LocalAppStrings.current
+    val nextSehriText = state.nextSehriTime?.let {
+        PrayerTimeEngine.formatTimeCompact(it, state.zoneId, state.language)
+    } ?: "--:--"
+    val nextIftarText = state.nextIftarTime?.let {
+        PrayerTimeEngine.formatTimeCompact(it, state.zoneId, state.language)
+    } ?: "--:--"
+    val countdownText = NumberFormatter.formatCountdown(state.sehriIftarCountdownSeconds, state.language)
+    val countdownLabel = if (state.isNextFastEventSehri) {
+        strings.untilSehriLabel
+    } else {
+        strings.untilIftarLabel
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(78.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = nextSehriText,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = strings.nextSehriLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(42.dp)
+                    .background(MaterialTheme.colorScheme.outlineVariant)
+            )
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = nextIftarText,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = strings.nextIftarLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .weight(1.25f)
+                    .fillMaxSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
+                            )
+                        )
+                    )
+                    .padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = countdownText,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = countdownLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ForbiddenTimesCard(
+    schedule: DailyPrayerSchedule,
+    state: HomeUiState,
+    isDark: Boolean,
+    onOpenReference: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val titleColor = if (isDark) ForbiddenTitleDark else ForbiddenTitleLight
+    val pillBg = if (isDark) ForbiddenPillBgDark else ForbiddenPillBgLight
+
+    val morningRange = "${PrayerTimeEngine.formatTimeCompact(schedule.forbiddenMorningStart, state.zoneId, state.language)} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.forbiddenMorningEnd, state.zoneId, state.language)
+    }"
+    val noonRange = "${PrayerTimeEngine.formatTimeCompact(schedule.forbiddenNoonStart, state.zoneId, state.language)} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.forbiddenNoonEnd, state.zoneId, state.language)
+    }"
+    val eveningRange = "${PrayerTimeEngine.formatTimeCompact(schedule.forbiddenEveningStart, state.zoneId, state.language)} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.forbiddenEveningEnd, state.zoneId, state.language)
+    }"
+
+    SectionCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = strings.forbiddenTimesTitle,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = titleColor
+            )
+            Text(
+                text = strings.viewReference,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClick = onOpenReference)
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = strings.forbiddenTimesNote,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ForbiddenPill(strings.forbiddenMorning, morningRange, pillBg, Modifier.weight(1f))
+            ForbiddenPill(strings.forbiddenNoon, noonRange, pillBg, Modifier.weight(1f))
+            ForbiddenPill(strings.forbiddenEvening, eveningRange, pillBg, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun ForbiddenPill(
+    label: String,
+    range: String,
+    bgColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(bgColor)
+            .padding(vertical = 12.dp, horizontal = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = range,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
+}
+
+@Composable
+private fun NaflTimesCard(
+    schedule: DailyPrayerSchedule,
+    state: HomeUiState,
+    onOpenReference: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val duhaRange = "${PrayerTimeEngine.formatTimeCompact(schedule.duhaStart, state.zoneId, state.language)} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.duhaEnd, state.zoneId, state.language)
+    }"
+    val zawalTime = PrayerTimeEngine.formatTimeCompact(schedule.zawalStart, state.zoneId, state.language)
+    val awwabinRange = "${strings.afterMaghrib} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.awwabinEnd, state.zoneId, state.language)
+    }"
+    val tahajjudRange = "${strings.afterIsha} - ${
+        PrayerTimeEngine.formatTimeCompact(schedule.tahajjudEnd, state.zoneId, state.language)
+    }"
+    val lastThirdTime = PrayerTimeEngine.formatTimeCompact(schedule.lastThirdOfNightStart, state.zoneId, state.language)
+
+    SectionCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = strings.naflTimesTitle,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = strings.viewReference,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClick = onOpenReference)
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NaflTimeRow(R.drawable.ic_prayer_dhuhr, strings.duhaLabel, duhaRange)
+            NaflTimeRow(R.drawable.ic_prayer_zawal, strings.zawalStartLabel, zawalTime)
+            NaflTimeRow(R.drawable.ic_prayer_maghrib, strings.awwabinLabel, awwabinRange)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_prayer_isha),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp).size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = strings.tahajjudLabel,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = tahajjudRange,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "${strings.lastThirdNightStarts}: $lastThirdTime",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NaflTimeRow(
+    iconRes: Int,
+    label: String,
+    value: String
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

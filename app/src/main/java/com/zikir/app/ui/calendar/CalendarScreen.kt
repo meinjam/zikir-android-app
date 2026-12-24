@@ -288,6 +288,24 @@ fun CalendarScreen(
                             }
                         }
 
+                        Spacer(modifier = Modifier.height(4.dp))
+                        val sehriText = PrayerTimeEngine.formatTimeCompact(
+                            schedule.sehriEnd,
+                            state.zoneId,
+                            state.language
+                        )
+                        val iftarText = PrayerTimeEngine.formatTimeCompact(
+                            schedule.iftar,
+                            state.zoneId,
+                            state.language
+                        )
+                        Text(
+                            text = "${strings.sehri}: $sehriText   ·   ${strings.iftar}: $iftarText",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
                         Spacer(modifier = Modifier.height(10.dp))
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(modifier = Modifier.height(6.dp))
