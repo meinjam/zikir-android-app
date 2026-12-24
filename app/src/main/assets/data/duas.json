@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "all",
+      "titleBn": "সব দোয়া",
+      "titleEn": "All Duas"
+    },
+    {
+      "id": "dhikr",
+      "titleBn": "যিকির ও সাহায্য",
+      "titleEn": "Dhikr & Help"
+    },
+    {
+      "id": "protection",
+      "titleBn": "রক্ষা ও তাওয়াক্কুল",
+      "titleEn": "Protection & Trust"
+    },
+    {
+      "id": "provision",
+      "titleBn": "অনুগ্রহ ও কল্যাণ",
+      "titleEn": "Grace & Goodness"
+    }
+  ],
+  "duas": [
+    {
+      "id": "dua_ya_hayyu",
+      "categoryIds": [
+        "dhikr",
+        "protection"
+      ],
+      "titleBn": "বিপদ ও সাহায্যের দোয়া",
+      "titleEn": "Seeking Mercy & Relief",
+      "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+      "bn": "হে চিরঞ্জীব, হে সর্ব-পরিচালক! আমি আপনার রহমতের অসিলায় সাহায্য প্রার্থনা করছি।",
+      "en": "O Ever-Living, O Sustainer! In Your mercy I seek relief.",
+      "repeatCount": 1,
+      "referenceBn": "সুনানে তিরমিযী ৩৫২৪ / হিসনুল মুসলিম",
+      "referenceEn": "Jami' at-Tirmidhi 3524 / Hisn al-Muslim"
+    },
+    {
+      "id": "dua_ajirni_minannar",
+      "categoryIds": [
+        "protection"
+      ],
+      "titleBn": "জাহান্নাম থেকে মুক্তির দোয়া",
+      "titleEn": "Protection from Hellfire",
+      "ar": "اَللّٰهُمَّ أَجِرْنِي مِنَ النَّارِ",
+      "bn": "হে আল্লাহ! আমাকে জাহান্নামের আগুন থেকে রক্ষা করুন।",
+      "en": "O Allah, protect me from the Hellfire.",
+      "repeatCount": 7,
+      "referenceBn": "সুনানে আবু দাউদ ৫০৭৯",
+      "referenceEn": "Sunan Abi Dawud 5079"
+    },
+    {
+      "id": "dua_min_fadlik",
+      "categoryIds": [
+        "provision",
+        "dhikr"
+      ],
+      "titleBn": "আল্লাহর অনুগ্রহ প্রার্থনার দোয়া",
+      "titleEn": "Seeking Allah's Bounty",
+      "ar": "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      "bn": "হে আল্লাহ, আমি আপনার অনুগ্রহ প্রার্থনা করছি।",
+      "en": "O Allah, I ask You from Your bounty.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ মুসলিম ৭১৩ / হিসনুল মুসলিম",
+      "referenceEn": "Sahih Muslim 713 / Hisn al-Muslim"
+    },
+    {
+      "id": "dua_hasbiyallah",
+      "categoryIds": [
+        "protection",
+        "dhikr"
+      ],
+      "titleBn": "তাওয়াক্কুল ও নির্ভরতার দোয়া",
+      "titleEn": "Reliance on Allah",
+      "ar": "حَسۡبِىَ اللّٰهُ ۖ  لَاۤ اِلٰهَ اِلَّا هُوَ ؕ عَلَيۡهِ تَوَكَّلۡتُ​ ؕ وَهُوَ رَبُّ الۡعَرۡشِ الۡعَظِيۡمِ‏",
+      "bn": "আমার জন্য আল্লাহই যথেষ্ট। তিনি ছাড়া কোনো সত্য উপাস্য নেই। আমি তাঁরই ওপর ভরসা করেছি, আর তিনি মহান আরশের অধিপতি।",
+      "en": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.",
+      "repeatCount": 7,
+      "referenceBn": "সূরা আত-তাওবাহ ৯:১২৯ (আংশিক) / আবু দাউদ ৫০৮১",
+      "referenceEn": "Surah At-Tawbah 9:129 (excerpt) / Abi Dawud 5081"
+    },
+    {
+      "id": "dua_rabbi_inni_lima",
+      "categoryIds": [
+        "provision"
+      ],
+      "titleBn": "কল্যাণ ও রিযিক প্রার্থনার দোয়া",
+      "titleEn": "In Need of Allah's Good",
+      "ar": "رَبِّ اِنِّىۡ لِمَاۤ اَنۡزَلۡتَ اِلَىَّ مِنۡ خَيۡرٍ فَقِيۡرٌ‏",
+      "bn": "হে আমার প্রভু! তুমি আমার প্রতি যে অনুগ্রহ নাজিল করবে, নিশ্চয় আমি তার মুখাপেক্ষী।",
+      "en": "My Lord, indeed I am, for whatever good You would send down to me, in need.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-কাসাস ২৮:২৪ (আংশিক)",
+      "referenceEn": "Surah Al-Qasas 28:24 (excerpt)"
+    }
+  ]
+}

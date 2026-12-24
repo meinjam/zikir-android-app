@@ -1,0 +1,79 @@
+package com.zikir.app.data.engine
+
+import com.zikir.app.data.model.AppLanguage
+import com.zikir.app.data.model.HijriTransition
+import java.time.Instant
+import java.time.LocalDate
+import java.time.chrono.HijrahDate
+import java.time.temporal.ChronoField
+
+data class HijriDate(
+    val year: Int,
+    val monthIndex: Int,
+    val day: Int
+)
+
+object HijriCalendarEngine {
+    val MONTHS_BN = arrayOf(
+        "মুহররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি",
+        "জুমাদাল উলা", "জুমাদাস সানি", "রজব", "শাবান",
+        "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"
+    )
+
+    val MONTHS_EN = arrayOf(
+        "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+        "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Sha'ban",
+        "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+    )
+
+    private val GREGORIAN_MONTHS_BN = arrayOf(
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    )
+
+    private val GREGORIAN_MONTHS_EN = arrayOf(
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    )
+
+    fun fromDateTime(
+        date: LocalDate,
+        now: Instant,
+        maghrib: Instant,
+        transition: HijriTransition,
+        offsetDays: Int
+    ): HijriDate {
+        val afterMaghribShift = if (transition == HijriTransition.MAGHRIB && !now.isBefore(maghrib)) 1L else 0L
+        val effectiveDate = date.plusDays(afterMaghribShift + offsetDays.coerceIn(-1, 1).toLong())
+        val hijrah = HijrahDate.from(effectiveDate)
+        return HijriDate(
+            year = hijrah.get(ChronoField.YEAR),
+            monthIndex = hijrah.get(ChronoField.MONTH_OF_YEAR) - 1,
+            day = hijrah.get(ChronoField.DAY_OF_MONTH)
+        )
+    }
+
+    fun format(
+        date: LocalDate,
+        now: Instant,
+        maghrib: Instant,
+        transition: HijriTransition,
+        offsetDays: Int,
+        language: AppLanguage
+    ): String {
+        val hd = fromDateTime(date, now, maghrib, transition, offsetDays)
+        val month = if (language == AppLanguage.BANGLA) MONTHS_BN[hd.monthIndex] else MONTHS_EN[hd.monthIndex]
+        val text = "${hd.day} $month ${hd.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatGregorian(date: LocalDate, language: AppLanguage): String {
+        val month = if (language == AppLanguage.BANGLA) {
+            GREGORIAN_MONTHS_BN[date.monthValue - 1]
+        } else {
+            GREGORIAN_MONTHS_EN[date.monthValue - 1]
+        }
+        val text = "${date.dayOfMonth} $month ${date.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+}

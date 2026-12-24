@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "surahs": [
+    {
+      "id": "surah_001",
+      "surahNumber": 1,
+      "type": "surah",
+      "nameAr": "الفاتحة",
+      "nameBn": "সূরা আল-ফাতিহা",
+      "nameEn": "Surah Al-Fatihah",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-7",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ",
+          "bn": "(আরম্ভ করছি) পরম করুণাময় অসীম দয়াময় আল্লাহর নামে।",
+          "en": "In the name of Allāh, the Entirely Merciful, the Especially Merciful."
+        },
+        {
+          "number": 2,
+          "ar": "اَلۡحَمۡدُ لِلّٰهِ رَبِّ الۡعٰلَمِيۡنَۙ‏",
+          "bn": "যাবতীয় প্রশংসা জগৎসমূহের প্রতিপালক আল্লাহরই জন্য।",
+          "en": "[All] praise is [due] to Allāh, Lord of the worlds -"
+        },
+        {
+          "number": 3,
+          "ar": "الرَّحۡمٰنِ الرَّحِيۡمِۙ‏",
+          "bn": "যিনি পরম করুণাময় অতি দয়ালু।",
+          "en": "The Entirely Merciful, the Especially Merciful,"
+        },
+        {
+          "number": 4,
+          "ar": "مٰلِكِ يَوۡمِ الدِّيۡنِؕ‏",
+          "bn": "যিনি প্রতিফল দিবসের মালিক।",
+          "en": "Sovereign of the Day of Recompense."
+        },
+        {
+          "number": 5,
+          "ar": "اِيَّاكَ نَعۡبُدُ وَاِيَّاكَ نَسۡتَعِيۡنُؕ‏",
+          "bn": "আমরা কেবল তোমারই ‘ইবাদাত করি এবং কেবলমাত্র তোমারই সাহায্য প্রার্থনা করি।",
+          "en": "It is You we worship and You we ask for help."
+        },
+        {
+          "number": 6,
+          "ar": "اِهۡدِنَا الصِّرَاطَ الۡمُسۡتَقِيۡمَۙ‏",
+          "bn": "আমাদেরকে সরল সঠিক পথ প্রদর্শন কর ও তার প্রতি অটুট থাকার তাওফীক দান কর।",
+          "en": "Guide us to the straight path -"
+        },
+        {
+          "number": 7,
+          "ar": "صِرَاطَ الَّذِيۡنَ اَنۡعَمۡتَ عَلَيۡهِمۡ ۙ‏ غَيۡرِ الۡمَغۡضُوۡبِ عَلَيۡهِمۡ وَلَا الضَّآلِّيۡنَ‏",
+          "bn": "তাদের পথ, যাদের প্রতি তুমি অনুগ্রহ করেছ। তাদের পথ, যারা গযবপ্রাপ্ত (ইয়াহূদী) ও পথভ্রষ্ট (খ্রিস্টান) নয়।",
+          "en": "The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray."
+        }
+      ]
+    },
+    {
+      "id": "ayat_002_255",
+      "surahNumber": 2,
+      "type": "ayat",
+      "nameAr": "البقرة",
+      "nameBn": "আয়াতুল কুরসি",
+      "nameEn": "Ayatul Kursi",
+      "revelationBn": "মাদানী",
+      "revelationEn": "Medinan",
+      "ayahRange": "255",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 255,
+          "ar": "اللّٰهُ لَاۤ اِلٰهَ اِلَّا هُوَ الۡحَـىُّ الۡقَيُّوۡمُۚ لَا تَاۡخُذُهٗ سِنَةٌ وَّلَا نَوۡمٌ​ؕ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الۡاَرۡضِ​ؕ مَنۡ ذَا الَّذِىۡ يَشۡفَعُ عِنۡدَهٗۤ اِلَّا بِاِذۡنِهٖ​ؕ يَعۡلَمُ مَا بَيۡنَ اَيۡدِيۡهِمۡ وَمَا خَلۡفَهُمۡ​ۚ وَلَا يُحِيۡطُوۡنَ بِشَىۡءٍ مِّنۡ عِلۡمِهٖۤ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرۡسِيُّهُ السَّمٰوٰتِ وَالۡاَرۡضَ​​ۚ وَلَا يَـــُٔوۡدُهٗ حِفۡظُهُمَا ​ۚ وَ هُوَ الۡعَلِىُّ الۡعَظِيۡمُ‏",
+          "bn": "আল্লাহ, তিনি ছাড়া সত্যিকারের কোন উপাস্য নেই, তিনি চিরঞ্জীব, সর্বদা রক্ষণাবেক্ষণকারী। তাঁকে তন্দ্রা ও নিদ্রা স্পর্শ করে না। আকাশমন্ডলে ও ভূমন্ডলে যা কিছু আছে, তাঁরই। কে সেই ব্যক্তি যে তাঁর অনুমতি ছাড়া তাঁর নিকট সুপারিশ করে? তিনি লোকদের সমুদয় প্রকাশ্য ও অপ্রকাশ্য অবস্থা জানেন। পক্ষান্তরে মানুষ তাঁর জ্ঞানের কোনকিছুই আয়ত্ত করতে সক্ষম নয়, তিনি যে পরিমাণ ইচ্ছে করেন সেটুকু ছাড়া। তাঁর কুরসী আকাশ ও পৃথিবী পরিবেষ্টন করে আছে এবং এ দু’য়ের রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না, তিনি উচ্চ মর্যাদাশীল, মহান।",
+          "en": "Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursī extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great."
+        }
+      ]
+    },
+    {
+      "id": "ayat_037_180_182",
+      "surahNumber": 37,
+      "type": "ayat",
+      "nameAr": "الصافات",
+      "nameBn": "পবিত্রতা ও সালামের আয়াত",
+      "nameEn": "Glorification & Peace",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "180-182",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 180,
+          "ar": "سُبۡحٰنَ رَبِّكَ رَبِّ الۡعِزَّةِ عَمَّا يَصِفُوۡنَ​ۚ‏",
+          "bn": "সকল সম্মান ও ক্ষমতার রব্ব, তোমার প্রতিপালক পবিত্র ও মহান সে সকল কথাবার্তা হতে যা তারা আরোপ করে।",
+          "en": "Exalted is your Lord, the Lord of might, above what they describe."
+        },
+        {
+          "number": 181,
+          "ar": "وَسَلٰمٌ عَلَى الۡمُرۡسَلِيۡنَ​ۚ‏",
+          "bn": "শান্তি বর্ষিত হোক রসূলদের প্রতি।",
+          "en": "And peace upon the messengers."
+        },
+        {
+          "number": 182,
+          "ar": "وَالۡحَمۡدُ لِلّٰهِ رَبِّ الۡعٰلَمِيۡنَ​‏",
+          "bn": "আর যাবতীয় প্রশংসা বিশ্বজগতের প্রতিপালক আল্লাহর জন্যই।",
+          "en": "And praise to Allāh, Lord of the worlds."
+        }
+      ]
+    },
+    {
+      "id": "ayat_059_22_24",
+      "surahNumber": 59,
+      "type": "ayat",
+      "nameAr": "الحشر",
+      "nameBn": "সূরা আল-হাশর (শেষ ৩ আয়াত)",
+      "nameEn": "Surah Al-Hashr (Last 3 Ayat)",
+      "revelationBn": "মাদানী",
+      "revelationEn": "Medinan",
+      "ayahRange": "22-24",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 22,
+          "ar": "هُوَ اللّٰهُ الَّذِىۡ لَاۤ اِلٰهَ اِلَّا هُوَ​ ۚ عٰلِمُ الۡغَيۡبِ وَالشَّهَادَةِ​ ۚ هُوَ الرَّحۡمٰنُ الرَّحِيۡمُ‏",
+          "bn": "তিনিই আল্লাহ, যিনি ছাড়া সত্যিকারের কোন ইলাহ নেই, অদৃশ্য ও দৃশের জ্ঞানের অধিকারী, পরম দয়াময়, পরম দয়ালু।",
+          "en": "He is Allāh, other than whom there is no deity, Knower of the unseen and the witnessed. He is the Entirely Merciful, the Especially Merciful."
+        },
+        {
+          "number": 23,
+          "ar": "هُوَ اللّٰهُ الَّذِىۡ لَاۤ اِلٰهَ اِلَّا هُوَ​ۚ اَلۡمَلِكُ الۡقُدُّوۡسُ السَّلٰمُ الۡمُؤۡمِنُ الۡمُهَيۡمِنُ الۡعَزِيۡزُ الۡجَـبَّارُ الۡمُتَكَبِّرُ​ؕ سُبۡحٰنَ اللّٰهِ عَمَّا يُشۡرِكُوۡنَ‏",
+          "bn": "তিনিই আল্লাহ যিনি ছাড়া সত্যিকারের কোন ইলাহ নেই, তিনিই বাদশাহ, অতি পবিত্র, পূর্ণ শান্তিময়, নিরাপত্তা দানকারী, প্রতাপশালী, পর্যবেক্ষক, মহা পরাক্রমশালী, অপ্রতিরোধ্য, প্রকৃত গর্বের অধিকারী। তারা যাকে (তাঁর) শরীক করে তাত্থেকে তিনি পবিত্র, মহান।",
+          "en": "He is Allāh, other than whom there is no deity, the Sovereign, the Pure, the Perfection, the Grantor of Security, the Overseer, the Exalted in Might, the Compeller, the Superior. Exalted is Allāh above whatever they associate with Him."
+        },
+        {
+          "number": 24,
+          "ar": "هُوَ اللّٰهُ الۡخَـالِـقُ الۡبَارِئُ الۡمُصَوِّرُ​ لَـهُ الۡاَسۡمَآءُ الۡحُسۡنٰى​ؕ يُسَبِّحُ لَهٗ مَا فِى السَّمٰوٰتِ وَالۡاَرۡضِ​ۚ وَهُوَ الۡعَزِيۡزُ الۡحَكِيۡمُ‏ ﻿﻿",
+          "bn": "তিনিই আল্লাহ সৃষ্টিকারী, উদ্ভাবনকারী, আকার আকৃতি প্রদানকারী। সমস্ত উত্তম নামের অধিকারী। আসমান ও যমীনে যা আছে সবই তাঁর গৌরব ও মহিমা ঘোষণা করে। তিনি প্রবল পরাক্রান্ত মহা প্রজ্ঞাবান।",
+          "en": "He is Allāh, the Creator, the Producer, the Fashioner; to Him belong the best names. Whatever is in the heavens and earth is exalting Him. And He is the Exalted in Might, the Wise."
+        }
+      ]
+    },
+    {
+      "id": "ayat_089_27_30",
+      "surahNumber": 89,
+      "type": "ayat",
+      "nameAr": "الفجر",
+      "nameBn": "প্রশান্ত আত্মার আহ্বান",
+      "nameEn": "The Tranquil Soul",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "27-30",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 27,
+          "ar": "يٰۤاَيَّتُهَا النَّفۡسُ الۡمُطۡمَٮِٕنَّةُ  ۖ‏",
+          "bn": "(অপর দিকে নেককার লোককে বলা হবে) হে প্রশান্ত আত্মা!",
+          "en": "[To the righteous it will be said], \"O reassured soul,"
+        },
+        {
+          "number": 28,
+          "ar": "ارۡجِعِىۡۤ اِلٰى رَبِّكِ رَاضِيَةً مَّرۡضِيَّةً​ ۚ‏",
+          "bn": "তোমার রব-এর দিকে ফিরে এসো সন্তুষ্ট হয়ে এবং (তোমার রব-এর) সন্তুষ্টির পাত্র হয়ে।",
+          "en": "Return to your Lord, well-pleased and pleasing [to Him],"
+        },
+        {
+          "number": 29,
+          "ar": "فَادۡخُلِىۡ فِىۡ عِبٰدِىۙ‏",
+          "bn": "অতঃপর আমার (নেক) বান্দাহদের মধ্যে শামিল হও",
+          "en": "And enter among My [righteous] servants"
+        },
+        {
+          "number": 30,
+          "ar": "وَادۡخُلِىۡ جَنَّتِى‏",
+          "bn": "আর আমার জান্নাতে প্রবেশ কর।",
+          "en": "And enter My Paradise.\""
+        }
+      ]
+    },
+    {
+      "id": "surah_093",
+      "surahNumber": 93,
+      "type": "surah",
+      "nameAr": "الضحى",
+      "nameBn": "সূরা আদ-দুহা",
+      "nameEn": "Surah Ad-Duha",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-11",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "وَالضُّحٰىۙ‏",
+          "bn": "সকালের উজ্জ্বল আলোর শপথ,",
+          "en": "By the morning brightness"
+        },
+        {
+          "number": 2,
+          "ar": "وَالَّيۡلِ اِذَا سَجٰىۙ‏",
+          "bn": "রাতের শপথ যখন তা হয় শান্ত-নিঝুম,",
+          "en": "And [by] the night when it covers with darkness,"
+        },
+        {
+          "number": 3,
+          "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلٰىؕ‏",
+          "bn": "তোমার প্রতিপালক তোমাকে কক্ষনো পরিত্যাগ করেননি, আর তিনি অসন্তুষ্টও নন।",
+          "en": "Your Lord has not taken leave of you, [O Muḥammad], nor has He detested [you]."
+        },
+        {
+          "number": 4,
+          "ar": "وَلَـلۡاٰخِرَةُ خَيۡرٌ لَّكَ مِنَ الۡاُوۡلٰىؕ‏",
+          "bn": "অবশ্যই পরবর্তী সময় পূর্ববর্তী সময়ের চেয়ে তোমার জন্য হবে অধিক উৎকৃষ্ট।",
+          "en": "And the Hereafter is better for you than the first [life]."
+        },
+        {
+          "number": 5,
+          "ar": "وَلَسَوۡفَ يُعۡطِيۡكَ رَبُّكَ فَتَرۡضٰىؕ‏",
+          "bn": "শীঘ্রই তোমার প্রতিপালক তোমাকে (এত নি‘মাত) দিবেন যার ফলে তুমি সন্তুষ্ট হয়ে যাবে।",
+          "en": "And your Lord is going to give you, and you will be satisfied."
+        },
+        {
+          "number": 6,
+          "ar": "اَلَمۡ يَجِدۡكَ يَتِيۡمًا فَاٰوٰى‏",
+          "bn": "তিনি কি তোমাকে ইয়াতীম অবস্থায় পান নাই? অতঃপর তিনি আশ্রয় দিয়েছেন।",
+          "en": "Did He not find you an orphan and give [you] refuge?"
+        },
+        {
+          "number": 7,
+          "ar": "وَوَجَدَكَ ضَآ لًّا فَهَدٰى‏",
+          "bn": "তিনি তোমাকে পেয়েছিলেন পথের দিশা-হীন, অতঃপর দেখালেন সঠিক পথ।",
+          "en": "And He found you lost and guided [you],"
+        },
+        {
+          "number": 8,
+          "ar": "وَوَجَدَكَ عَآٮِٕلًا فَاَغۡنٰىؕ‏",
+          "bn": "তিনি তোমাকে পেলেন নিঃস্ব, অতঃপর করলেন অভাবমুক্ত।",
+          "en": "And He found you poor and made [you] self-sufficient."
+        },
+        {
+          "number": 9,
+          "ar": "فَاَمَّا الۡيَتِيۡمَ فَلَا تَقۡهَرۡؕ‏",
+          "bn": "কাজেই তুমি ইয়াতীমের প্রতি কঠোরতা করবে না।",
+          "en": "So as for the orphan, do not oppress [him]."
+        },
+        {
+          "number": 10,
+          "ar": "وَاَمَّا السَّآٮِٕلَ فَلَا تَنۡهَرۡؕ‏",
+          "bn": "এবং ভিক্ষুককে ধমক দিবে না।",
+          "en": "And as for the petitioner, do not repel [him]."
+        },
+        {
+          "number": 11,
+          "ar": "وَاَمَّا بِنِعۡمَةِ رَبِّكَ فَحَدِّثۡ‏",
+          "bn": "আর তুমি তোমার রব-এর নি‘মাতকে (তোমার কথা, কাজকর্ম ও আচরণের মাধ্যমে) প্রকাশ করতে থাক।",
+          "en": "But as for the favor of your Lord, report [it]."
+        }
+      ]
+    },
+    {
+      "id": "surah_095",
+      "surahNumber": 95,
+      "type": "surah",
+      "nameAr": "التين",
+      "nameBn": "সূরা আত-ত্বীন",
+      "nameEn": "Surah At-Tin",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-8",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "وَالتِّيۡنِ وَالزَّيۡتُوۡنِۙ‏",
+          "bn": "শপথ তীন ও যায়তূন-এর (যা জন্মে সিরিয়া ও ফিলিস্তিন এলাকায় যে স্থান বহু পুণ্যময় নবী ও রসূলের স্মৃতিতে ধন্য)।",
+          "en": "By the fig and the olive"
+        },
+        {
+          "number": 2,
+          "ar": "وَطُوۡرِ سِيۡنِيۡنَۙ‏",
+          "bn": "শপথ সিনাই পর্বতের (যা নবী মূসার স্মৃতি বিজড়িত),",
+          "en": "And [by] Mount Sinai"
+        },
+        {
+          "number": 3,
+          "ar": "وَهٰذَا الۡبَلَدِ الۡاَمِيۡنِۙ‏",
+          "bn": "আর (ইবরাহীম ও ইসমাঈল কর্তৃক নির্মিত কা‘বার) এই নিরাপদ নগরীর শপথ,",
+          "en": "And [by] this secure city [i.e., Makkah],"
+        },
+        {
+          "number": 4,
+          "ar": "لَقَدۡ خَلَقۡنَا الۡاِنۡسَانَ فِىۡۤ اَحۡسَنِ تَقۡوِيۡمٍ‏",
+          "bn": "আমি মানুষকে সৃষ্টি করেছি অতি উত্তম আকার আকৃতি দিয়ে, (এবং জ্ঞান ও যোগ্যতা দিয়ে যার সুন্দরতম নমুনা হল নবী রসূলগণ)।",
+          "en": "We have certainly created man in the best of stature;"
+        },
+        {
+          "number": 5,
+          "ar": "ثُمَّ رَدَدۡنٰهُ اَسۡفَلَ سَافِلِيۡنَۙ‏",
+          "bn": "আবার উল্টোদিকে তাকে করেছি হীনদের হীনমত (যেমন আল্লাহ বিদ্রোহী কাফির, অত্যাচারী রাজা-বাদশা-শাসক, খুনী, পুতুল পূজারী ইত্যাদি)।",
+          "en": "Then We return him to the lowest of the low,"
+        },
+        {
+          "number": 6,
+          "ar": "اِلَّا الَّذِيۡنَ اٰمَنُوۡا وَعَمِلُوا الصّٰلِحٰتِ فَلَهُمۡ اَجۡرٌ غَيۡرُ مَمۡنُوۡنٍؕ‏",
+          "bn": "কিন্তু তাদেরকে নয় যারা ঈমান আনে ও সৎ কাজ করে, তাদের জন্য তো আছে অফুরন্ত প্রতিদান।",
+          "en": "Except for those who believe and do righteous deeds, for they will have a reward uninterrupted."
+        },
+        {
+          "number": 7,
+          "ar": "فَمَا يُكَذِّبُكَ بَعۡدُ بِالدِّيۡنِ‏",
+          "bn": "(ভাল কাজের পুরস্কার দেয়া আর অন্যায় কাজের শাস্তি দেয়াই ইনসাফপূর্ণ কথা) কাজেই শেষ বিচারের দিনকে অস্বীকার করতে কিসে তোমাদেরকে উদ্বুদ্ধ করছে?",
+          "en": "So what yet causes you to deny the Recompense?"
+        },
+        {
+          "number": 8,
+          "ar": "اَلَيۡسَ اللّٰهُ بِاَحۡكَمِ الۡحٰكِمِيۡنَ‏",
+          "bn": "আল্লাহ কি বিচারকদের মধ্যে শ্রেষ্ঠতম (বিচারক) নন?",
+          "en": "Is not Allāh the most just of judges?"
+        }
+      ]
+    },
+    {
+      "id": "surah_097",
+      "surahNumber": 97,
+      "type": "surah",
+      "nameAr": "القدر",
+      "nameBn": "সূরা আল-ক্বদর",
+      "nameEn": "Surah Al-Qadr",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-5",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "اِنَّاۤ اَنۡزَلۡنٰهُ فِىۡ لَيۡلَةِ الۡقَدۡرِ ۖ ۚ‏",
+          "bn": "আমি কুরআনকে কাদরের রাতে নাযিল করেছি,",
+          "en": "Indeed, We sent it [i.e., the Qur’ān] down during the Night of Decree."
+        },
+        {
+          "number": 2,
+          "ar": "وَمَاۤ اَدۡرٰٮكَ مَا لَيۡلَةُ الۡقَدۡرِؕ‏",
+          "bn": "তুমি কি জান ক্বাদরের রাত কী?",
+          "en": "And what can make you know what is the Night of Decree?"
+        },
+        {
+          "number": 3,
+          "ar": "لَيۡلَةُ الۡقَدۡرِ ۙ خَيۡرٌ مِّنۡ اَلۡفِ شَهۡرٍؕ‏",
+          "bn": "ক্বাদরের রাত হাজার মাসের চেয়েও অধিক উত্তম,",
+          "en": "The Night of Decree is better than a thousand months."
+        },
+        {
+          "number": 4,
+          "ar": "تَنَزَّلُ الۡمَلٰٓٮِٕكَةُ وَالرُّوۡحُ فِيۡهَا بِاِذۡنِ رَبِّهِمۡ​ۚ مِّنۡ كُلِّ اَمۡرٍ ۛۙ‏",
+          "bn": "এ রাতে ফেরেশতা আর রূহ তাদের রব-এর অনুমতিক্রমে প্রত্যেক কাজে অবতীর্ণ হয়।",
+          "en": "The angels and the Spirit [i.e., Gabriel] descend therein by permission of their Lord for every matter."
+        },
+        {
+          "number": 5,
+          "ar": "سَلٰمٌ  ۛهِىَ حَتّٰى مَطۡلَعِ الۡفَجۡرِ‏",
+          "bn": "(এ রাতে বিরাজ করে) শান্তি আর শান্তি- ফজর উদয় হওয়া পর্যন্ত।",
+          "en": "Peace it is until the emergence of dawn."
+        }
+      ]
+    },
+    {
+      "id": "ayat_100_09_11",
+      "surahNumber": 100,
+      "type": "ayat",
+      "nameAr": "العاديات",
+      "nameBn": "সূরা আল-আদিয়াত (শেষ ৩ আয়াত)",
+      "nameEn": "Surah Al-Adiyat (Last 3 Ayat)",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "9-11",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 9,
+          "ar": "اَفَلَا يَعۡلَمُ اِذَا بُعۡثِرَ مَا فِى الۡقُبُوۡرِۙ‏",
+          "bn": "সে কি জানে না, কবরে যা আছে তা যখন উত্থিত হবে,",
+          "en": "But does he not know that when the contents of the graves are scattered"
+        },
+        {
+          "number": 10,
+          "ar": "وَحُصِّلَ مَا فِى الصُّدُوۡرِۙ‏",
+          "bn": "আর অন্তরে যা (কিছু লুকানো) আছে তা প্রকাশ করা হবে,",
+          "en": "And that within the breasts is obtained,"
+        },
+        {
+          "number": 11,
+          "ar": "اِنَّ رَبَّهُمۡ بِهِمۡ يَوۡمَٮِٕذٍ لَّخَبِيۡرٌ‏",
+          "bn": "নিঃসন্দেহে তাদের প্রতিপালক সেদিন তাদের সম্পর্কে পুরোপুরি অবহিত থাকবেন।",
+          "en": "Indeed, their Lord with them, that Day, is [fully] Aware."
+        }
+      ]
+    },
+    {
+      "id": "surah_103",
+      "surahNumber": 103,
+      "type": "surah",
+      "nameAr": "العصر",
+      "nameBn": "সূরা আল-আসর",
+      "nameEn": "Surah Al-Asr",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-3",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "وَالۡعَصۡرِۙ‏",
+          "bn": "কালের শপথ",
+          "en": "By time,"
+        },
+        {
+          "number": 2,
+          "ar": "اِنَّ الۡاِنۡسَانَ لَفِىۡ خُسۡرٍۙ‏",
+          "bn": "মানুষ অবশ্যই ক্ষতির মধ্যে (ডুবে) আছে,",
+          "en": "Indeed, mankind is in loss,"
+        },
+        {
+          "number": 3,
+          "ar": "اِلَّا الَّذِيۡنَ اٰمَنُوۡا وَ عَمِلُوا الصّٰلِحٰتِ وَتَوَاصَوۡا بِالۡحَقِّ ۙ وَتَوَاصَوۡا بِالصَّبۡرِ‏",
+          "bn": "কিন্তু তারা নয় যারা ঈমান আনে ও সৎকর্ম করে এবং পরস্পরকে সত্যের উপদেশ দেয় এবং পরস্পরকে ধৈর্য ধারণের উপদেশ দেয়।",
+          "en": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience."
+        }
+      ]
+    },
+    {
+      "id": "surah_105",
+      "surahNumber": 105,
+      "type": "surah",
+      "nameAr": "الفيل",
+      "nameBn": "সূরা আল-ফীল",
+      "nameEn": "Surah Al-Fil",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-5",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "اَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِاَصۡحٰبِ الۡفِيۡلِؕ‏",
+          "bn": "তুমি কি দেখনি (কা‘বা ঘর ধ্বংসের জন্য আগত) হাতীওয়ালাদের সঙ্গে তোমার প্রতিপালক কীরূপ ব্যবহার করেছিলেন?",
+          "en": "Have you not considered, [O Muḥammad], how your Lord dealt with the companions of the elephant?"
+        },
+        {
+          "number": 2,
+          "ar": "اَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِىۡ تَضۡلِيۡلٍۙ‏",
+          "bn": "তিনি কি তাদের চক্রান্ত ব্যর্থ করে দেননি?",
+          "en": "Did He not make their plan into misguidance?"
+        },
+        {
+          "number": 3,
+          "ar": "وَّاَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا اَبَابِيۡلَۙ‏",
+          "bn": "তিনি তাদের বিরুদ্ধে পাঠিয়েছিলেন ঝাঁকে ঝাঁকে পাখি।",
+          "en": "And He sent against them birds in flocks,"
+        },
+        {
+          "number": 4,
+          "ar": "تَرۡمِيۡهِمۡ بِحِجَارَةٍ مِّنۡ سِجِّيۡلٍۙ‏",
+          "bn": "যারা তাদের উপর পাথরের কাঁকর নিক্ষেপ করেছিল।",
+          "en": "Striking them with stones of hard clay,"
+        },
+        {
+          "number": 5,
+          "ar": "فَجَعَلَهُمۡ كَعَصۡفٍ مَّاۡكُوۡلٍ‏",
+          "bn": "অতঃপর তিনি তাদেরকে করে দিলেন ভক্ষিত তৃণ-ভুষির মত।",
+          "en": "And He made them like eaten straw."
+        }
+      ]
+    },
+    {
+      "id": "surah_106",
+      "surahNumber": 106,
+      "type": "surah",
+      "nameAr": "قريش",
+      "nameBn": "সূরা আল-কুরাইশ",
+      "nameEn": "Surah Quraysh",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-4",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "لِاِيۡلٰفِ قُرَيۡشٍۙ‏",
+          "bn": "কুরাইশদের অভ্যস্ত হওয়ার কারণে,",
+          "en": "For the accustomed security of the Quraysh -"
+        },
+        {
+          "number": 2,
+          "ar": "اٖلٰفِهِمۡ رِحۡلَةَ الشِّتَآءِ وَالصَّيۡفِ​ۚ‏",
+          "bn": "(অর্থাৎ) শীত ও গ্রীষ্মে তাদের বিদেশ সফরে অভ্যস্ত হওয়ার (কারণে)",
+          "en": "Their accustomed security [in] the caravan of winter and summer -"
+        },
+        {
+          "number": 3,
+          "ar": "فَلۡيَـعۡبُدُوۡا رَبَّ هٰذَا الۡبَيۡتِۙ‏",
+          "bn": "তাদের কর্তব্য হল এই (কা‘বা) ঘরের রবের ‘ইবাদাত করা,",
+          "en": "Let them worship the Lord of this House,"
+        },
+        {
+          "number": 4,
+          "ar": "الَّذِىۡۤ اَطۡعَمَهُمۡ مِّنۡ جُوۡعٍ  ۙ وَّاٰمَنَهُمۡ مِّنۡ خَوۡفٍ‏",
+          "bn": "যিনি তাদেরকে (কা‘বা ঘরের খাদিম হওয়ার কারণে নির্বিঘ্নে ব্যবসা-বাণিজ্যের মাধ্যমে) ক্ষুধায় খাদ্য দিচ্ছেন এবং তাদেরকে ভয়-ভীতি হতে নিরাপদ করেছেন।",
+          "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear."
+        }
+      ]
+    },
+    {
+      "id": "surah_107",
+      "surahNumber": 107,
+      "type": "surah",
+      "nameAr": "الماعون",
+      "nameBn": "সূরা আল-মাঊন",
+      "nameEn": "Surah Al-Ma'un",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-7",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "اَرَءَيۡتَ الَّذِىۡ يُكَذِّبُ بِالدِّيۡنِؕ‏",
+          "bn": "তুমি কি তাকে দেখেছ, যে কর্মফল (দিবসকে) অস্বীকার করে?",
+          "en": "Have you seen the one who denies the Recompense?"
+        },
+        {
+          "number": 2,
+          "ar": "فَذٰلِكَ الَّذِىۡ يَدُعُّ الۡيَتِيۡمَۙ‏",
+          "bn": "সে তো সেই (লোক) যে ইয়াতীমকে ধাক্কা দিয়ে সরিয়ে দেয়,",
+          "en": "For that is the one who drives away the orphan"
+        },
+        {
+          "number": 3,
+          "ar": "وَ لَا يَحُضُّ عَلٰى طَعَامِ الۡمِسۡكِيۡنِؕ‏",
+          "bn": "এবং মিসকীনকে অন্ন দিতে উৎসাহ দেয় না",
+          "en": "And does not encourage the feeding of the poor."
+        },
+        {
+          "number": 4,
+          "ar": "فَوَيۡلٌ لِّلۡمُصَلِّيۡنَۙ‏",
+          "bn": "অতএব দুর্ভোগ সে সব নামায আদায়কারীর",
+          "en": "So woe to those who pray"
+        },
+        {
+          "number": 5,
+          "ar": "الَّذِيۡنَ هُمۡ عَنۡ صَلَاتِهِمۡ سَاهُوۡنَۙ‏",
+          "bn": "যারা নিজেদের নামাযের ব্যাপারে উদাসীন,",
+          "en": "[But] who are heedless of their prayer -"
+        },
+        {
+          "number": 6,
+          "ar": "الَّذِيۡنَ هُمۡ يُرَآءُوۡنَۙ‏",
+          "bn": "যারা লোক দেখানোর জন্য তা করে,",
+          "en": "Those who make show [of their deeds]"
+        },
+        {
+          "number": 7,
+          "ar": "وَيَمۡنَعُوۡنَ الۡمَاعُوۡنَ‏",
+          "bn": "এবং প্রয়োজনীয় গৃহসামগ্রী দানের ছোট খাট সাহায্য করা থেকেও বিরত থাকে।",
+          "en": "And withhold [simple] assistance."
+        }
+      ]
+    },
+    {
+      "id": "surah_108",
+      "surahNumber": 108,
+      "type": "surah",
+      "nameAr": "الكوثر",
+      "nameBn": "সূরা আল-কাওসার",
+      "nameEn": "Surah Al-Kawthar",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-3",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "اِنَّاۤ اَعۡطَيۡنٰكَ الۡكَوۡثَرَؕ‏",
+          "bn": "আমি তোমাকে (হাওযে) কাওসার দান করেছি।",
+          "en": "Indeed, We have granted you, [O Muḥammad], al-Kawthar."
+        },
+        {
+          "number": 2,
+          "ar": "فَصَلِّ لِرَبِّكَ وَانۡحَرۡ ؕ‏",
+          "bn": "কাজেই তুমি তোমার প্রতিপালকের উদ্দেশ্যে নামায আদায় কর এবং কুরবানী কর,",
+          "en": "So pray to your Lord and offer sacrifice [to Him alone]."
+        },
+        {
+          "number": 3,
+          "ar": "اِنَّ شَانِئَكَ هُوَ الۡاَبۡتَرُ‏",
+          "bn": "(তোমার নাম-চিহ্ন কোন দিন মুছবে না, বরং) তোমার প্রতি বিদ্বেষ পোষণকারীরাই নাম চিহ্নহীন- নির্মূল।",
+          "en": "Indeed, your enemy is the one cut off."
+        }
+      ]
+    },
+    {
+      "id": "surah_109",
+      "surahNumber": 109,
+      "type": "surah",
+      "nameAr": "الكافرون",
+      "nameBn": "সূরা আল-কাফিরুন",
+      "nameEn": "Surah Al-Kafirun",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-6",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "قُلۡ يٰۤاَيُّهَا الۡكٰفِرُوۡنَۙ‏",
+          "bn": "বল, ‘হে কাফিররা!’",
+          "en": "Say, \"O disbelievers,"
+        },
+        {
+          "number": 2,
+          "ar": "لَاۤ اَعۡبُدُ مَا تَعۡبُدُوۡنَۙ‏",
+          "bn": "তোমরা যার ‘ইবাদাত কর, আমি তার ‘ইবাদাত করি না,",
+          "en": "I do not worship what you worship."
+        },
+        {
+          "number": 3,
+          "ar": "وَلَاۤ اَنۡـتُمۡ عٰبِدُوۡنَ مَاۤ اَعۡبُدُ​ ۚ‏",
+          "bn": "আর আমি যার ‘ইবাদাত করি তোমরা তার ‘ইবাদাতকারী নও,",
+          "en": "Nor are you worshippers of what I worship."
+        },
+        {
+          "number": 4,
+          "ar": "وَلَاۤ اَنَا عَابِدٌ مَّا عَبَدۡتُّمۡۙ‏",
+          "bn": "আর আমি তার ‘ইবাদাতকারী নই তোমরা যার ‘ইবাদাত করে থাক,",
+          "en": "Nor will I be a worshipper of what you worship."
+        },
+        {
+          "number": 5,
+          "ar": "وَ لَاۤ اَنۡـتُمۡ عٰبِدُوۡنَ مَاۤ اَعۡبُدُ ؕ‏",
+          "bn": "আর আমি যার ‘ইবাদাত করি তোমরা তার ‘ইবাদাতকারী নও,",
+          "en": "Nor will you be worshippers of what I worship."
+        },
+        {
+          "number": 6,
+          "ar": "لَـكُمۡ دِيۡنُكُمۡ وَلِىَ دِيۡنِ‏",
+          "bn": "তোমাদের পথ ও পন্থা তোমাদের জন্য (সে পথে চলার পরিণতি তোমাদেরকেই ভোগ করতে হবে) আর আমার জন্য আমার পথ (যে সত্য পথে চলার জন্য আল্লাহ আমাকে নির্দেশ দিয়েছেন, এ পথ ছেড়ে আমি অন্য কোন পথ গ্রহণ করতে মোটেই প্রস্তুত নই)।",
+          "en": "For you is your religion, and for me is my religion.\""
+        }
+      ]
+    },
+    {
+      "id": "surah_110",
+      "surahNumber": 110,
+      "type": "surah",
+      "nameAr": "النصر",
+      "nameBn": "সূরা আন-নাসর",
+      "nameEn": "Surah An-Nasr",
+      "revelationBn": "মাদানী",
+      "revelationEn": "Medinan",
+      "ayahRange": "1-3",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "اِذَا جَآءَ نَصۡرُ اللّٰهِ وَالۡفَتۡحُۙ‏",
+          "bn": "যখন আসবে আল্লাহর সাহায্য ও (ইসলামের চূড়ান্ত) বিজয়,",
+          "en": "When the victory of Allāh has come and the conquest,"
+        },
+        {
+          "number": 2,
+          "ar": "وَرَاَيۡتَ النَّاسَ يَدۡخُلُوۡنَ فِىۡ دِيۡنِ اللّٰهِ اَفۡوَاجًا ۙ‏",
+          "bn": "আর তুমি মানুষদের দেখবে দলে দলে আল্লাহর দীনে প্রবেশ করতে,",
+          "en": "And you see the people entering into the religion of Allāh in multitudes,"
+        },
+        {
+          "number": 3,
+          "ar": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَاسۡتَغۡفِرۡهُ​ ؕ اِنَّهٗ كَانَ تَوَّابًا‏",
+          "bn": "তখন তুমি (শুকরিয়া আদায়ের উদ্দেশ্যে) তোমার প্রতিপালকের প্রশংসা সহকারে তাঁর পবিত্রতা ও মহিমা ঘোষণা করবে আর তাঁর কাছে ক্ষমা প্রার্থনা করবে। তিনি বড়ই তাওবা কবূলকারী।",
+          "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of Repentance."
+        }
+      ]
+    },
+    {
+      "id": "surah_111",
+      "surahNumber": 111,
+      "type": "surah",
+      "nameAr": "المسد",
+      "nameBn": "সূরা আল-মাসাদ",
+      "nameEn": "Surah Al-Masad",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-5",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "تَبَّتۡ يَدَاۤ اَبِىۡ لَهَبٍ وَّتَبَّؕ‏",
+          "bn": "আবূ লাহাবের হাত দু‘টো ধ্বংস হোক, ধ্বংস হোক সে নিজে,",
+          "en": "May the hands of Abū Lahab be ruined, and ruined is he."
+        },
+        {
+          "number": 2,
+          "ar": "مَاۤ اَغۡنٰى عَنۡهُ مَالُهٗ وَمَا كَسَبَؕ‏",
+          "bn": "তার ধন-সম্পদ আর সে যা অর্জন করেছে তা তার কোন কাজে আসল না,",
+          "en": "His wealth will not avail him or that which he gained."
+        },
+        {
+          "number": 3,
+          "ar": "سَيَصۡلٰى نَارًا ذَاتَ لَهَبٍ ۖۚ‏",
+          "bn": "অচিরে সে প্রবেশ করবে লেলিহান শিখাযুক্ত আগুনে,",
+          "en": "He will [enter to] burn in a Fire of [blazing] flame"
+        },
+        {
+          "number": 4,
+          "ar": "وَّامۡرَاَ تُهٗ ؕ حَمَّالَةَ الۡحَطَبِ​ۚ‏",
+          "bn": "আর তার স্ত্রীও- যে কাঠবহনকারিণী (যে কাঁটার সাহায্যে নবী-কে কষ্ট দিত এবং একজনের কথা অন্যজনকে ব’লে পারস্পরিক বিবাদের আগুন জ্বালাত)।",
+          "en": "And his wife [as well] - the carrier of firewood."
+        },
+        {
+          "number": 5,
+          "ar": "فِىۡ جِيۡدِهَا حَبۡلٌ مِّنۡ مَّسَدٍ‏",
+          "bn": "আর (দুনিয়াতে তার বহনকৃত কাঠ-খড়ির পরিবর্তে জাহান্নামে) তার গলায় শক্ত পাকানো রশি বাঁধা থাকবে।",
+          "en": "Around her neck is a rope of [twisted] fiber."
+        }
+      ]
+    },
+    {
+      "id": "surah_112",
+      "surahNumber": 112,
+      "type": "surah",
+      "nameAr": "الإخلاص",
+      "nameBn": "সূরা আল-ইখলাস",
+      "nameEn": "Surah Al-Ikhlas",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-4",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "قُلۡ هُوَ اللّٰهُ اَحَدٌ​ ۚ‏",
+          "bn": "বল, তিনি আল্লাহ, এক অদ্বিতীয়,",
+          "en": "Say, \"He is Allāh, [who is] One,"
+        },
+        {
+          "number": 2,
+          "ar": "اَللّٰهُ الصَّمَدُ​ ۚ‏",
+          "bn": "আল্লাহ কোন কিছুর মুখাপেক্ষী নন, সবই তাঁর মুখাপেক্ষী,",
+          "en": "Allāh, the Eternal Refuge."
+        },
+        {
+          "number": 3,
+          "ar": "لَمۡ يَلِدۡ ۙ وَلَمۡ يُوۡلَدۡ ۙ‏",
+          "bn": "তিনি কাউকে জন্ম দেন না, আর তাঁকেও জন্ম দেয়া হয়নি।",
+          "en": "He neither begets nor is born,"
+        },
+        {
+          "number": 4,
+          "ar": "وَلَمۡ يَكُنۡ لَّهٗ كُفُوًا اَحَدٌ‏",
+          "bn": "তাঁর সমকক্ষ কেউ নয়।",
+          "en": "Nor is there to Him any equivalent.\""
+        }
+      ]
+    },
+    {
+      "id": "surah_113",
+      "surahNumber": 113,
+      "type": "surah",
+      "nameAr": "الفلق",
+      "nameBn": "সূরা আল-ফালাক",
+      "nameEn": "Surah Al-Falaq",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-5",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "قُلۡ اَعُوۡذُ بِرَبِّ الۡفَلَقِۙ‏",
+          "bn": "বল, ‘আমি আশ্রয় চাচ্ছি সকাল বেলার রব-এর,",
+          "en": "Say, \"I seek refuge in the Lord of daybreak"
+        },
+        {
+          "number": 2,
+          "ar": "مِنۡ شَرِّ مَا خَلَقَۙ‏",
+          "bn": "তিনি যা সৃষ্টি করেছেন তার অনিষ্ট হতে,",
+          "en": "From the evil of that which He created"
+        },
+        {
+          "number": 3,
+          "ar": "وَمِنۡ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ‏",
+          "bn": "আর অন্ধকার রাতের অনিষ্ট হতে যখন তা আচ্ছন্ন হয়ে যায়।",
+          "en": "And from the evil of darkness when it settles"
+        },
+        {
+          "number": 4,
+          "ar": "وَمِنۡ شَرِّ النَّفّٰثٰتِ فِى الۡعُقَدِۙ‏",
+          "bn": "এবং (জাদু করার উদ্দেশ্যে) গিরায় ফুৎকারকারিণীদের অনিষ্ট হতে,",
+          "en": "And from the evil of the blowers in knots"
+        },
+        {
+          "number": 5,
+          "ar": "وَمِنۡ شَرِّ حَاسِدٍ اِذَا حَسَدَ‏",
+          "bn": "এবং হিংসুকের অনিষ্ট হতে, যখন সে হিংসা করে।",
+          "en": "And from the evil of an envier when he envies.\""
+        }
+      ]
+    },
+    {
+      "id": "surah_114",
+      "surahNumber": 114,
+      "type": "surah",
+      "nameAr": "الناس",
+      "nameBn": "সূরা আন-নাস",
+      "nameEn": "Surah An-Nas",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "1-6",
+      "showBismillah": true,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "قُلۡ اَعُوۡذُ بِرَبِّ النَّاسِۙ‏",
+          "bn": "বল, ‘আমি আশ্রয় চাচ্ছি মানুষের প্রতিপালকের,",
+          "en": "Say, \"I seek refuge in the Lord of mankind,"
+        },
+        {
+          "number": 2,
+          "ar": "مَلِكِ النَّاسِۙ‏",
+          "bn": "মানুষের অধিপতির,",
+          "en": "The Sovereign of mankind,"
+        },
+        {
+          "number": 3,
+          "ar": "اِلٰهِ النَّاسِۙ‏",
+          "bn": "মানুষের প্রকৃত ইলাহর,",
+          "en": "The God of mankind,"
+        },
+        {
+          "number": 4,
+          "ar": "مِنۡ شَرِّ الۡوَسۡوَاسِ ۙ الۡخَـنَّاسِ ۙ‏",
+          "bn": "যে নিজেকে লুকিয়ে রেখে বার বার এসে কুমন্ত্রণা দেয় তার অনিষ্ট হতে,",
+          "en": "From the evil of the retreating whisperer -"
+        },
+        {
+          "number": 5,
+          "ar": "الَّذِىۡ يُوَسۡوِسُ فِىۡ صُدُوۡرِ النَّاسِۙ‏",
+          "bn": "যে কুমন্ত্রণা দেয় মানুষের অন্তরে",
+          "en": "Who whispers [evil] into the breasts of mankind -"
+        },
+        {
+          "number": 6,
+          "ar": "مِنَ الۡجِنَّةِ وَالنَّاسِ‏",
+          "bn": "(এই কুমন্ত্রণাদাতা হচ্ছে) জিন্নের মধ্য হতে এবং মানুষের মধ্য হতে।",
+          "en": "From among the jinn and mankind\"."
+        }
+      ]
+    }
+  ]
+}

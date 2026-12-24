@@ -1,0 +1,69 @@
+package com.zikir.app.data.model
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class SurahDataset(
+    val version: Int,
+    val surahs: List<SurahItem>
+)
+
+@Serializable
+data class SurahItem(
+    val id: String,
+    val surahNumber: Int,
+    val type: String,
+    val nameAr: String,
+    val nameBn: String,
+    val nameEn: String,
+    val revelationBn: String,
+    val revelationEn: String,
+    val ayahRange: String,
+    val showBismillah: Boolean,
+    val ayahs: List<AyahItem>
+)
+
+@Serializable
+data class AyahItem(
+    val number: Int,
+    val ar: String,
+    val bn: String,
+    val en: String
+)
+
+@Serializable
+data class DuaDataset(
+    val version: Int,
+    val categories: List<DuaCategory>,
+    val duas: List<DuaItem>
+)
+
+@Serializable
+data class DuaCategory(
+    val id: String,
+    val titleBn: String,
+    val titleEn: String
+)
+
+@Serializable
+data class DuaItem(
+    val id: String,
+    val categoryIds: List<String>,
+    val titleBn: String,
+    val titleEn: String,
+    val ar: String,
+    val bn: String,
+    val en: String,
+    val repeatCount: Int,
+    val referenceBn: String,
+    val referenceEn: String
+)
+
+@Serializable
+data class District(
+    val id: String,
+    val nameBn: String,
+    val nameEn: String,
+    val lat: Double,
+    val lng: Double
+)

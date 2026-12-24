@@ -1,0 +1,97 @@
+package com.zikir.app
+
+import com.zikir.app.data.repository.AssetReader
+import com.zikir.app.data.repository.ContentRepository
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class ContentRepositoryTest {
+    private val fileReader = AssetReader { path ->
+        val candidates = listOf(
+            File("src/main/assets/$path"),
+            File("app/src/main/assets/$path")
+        )
+        val file = candidates.firstOrNull { it.exists() }
+            ?: error("Asset file not found: $path (cwd=${File(".").absolutePath})")
+        file.readText(Charsets.UTF_8)
+    }
+
+    private val expectedCounts = mapOf(
+        "surah_001" to 7,
+        "ayat_002_255" to 1,
+        "ayat_037_180_182" to 3,
+        "ayat_059_22_24" to 3,
+        "ayat_089_27_30" to 4,
+        "surah_093" to 11,
+        "surah_095" to 8,
+        "surah_097" to 5,
+        "ayat_100_09_11" to 3,
+        "surah_103" to 3,
+        "surah_105" to 5,
+        "surah_106" to 4,
+        "surah_107" to 7,
+        "surah_108" to 3,
+        "surah_109" to 6,
+        "surah_110" to 3,
+        "surah_111" to 5,
+        "surah_112" to 4,
+        "surah_113" to 5,
+        "surah_114" to 6
+    )
+
+    @Test
+    fun surahsDatasetContainsExact20VerifiedItems() = runTest {
+        val repo = ContentRepository(fileReader)
+        val surahs = repo.getSurahs()
+        assertEquals(20, surahs.size)
+        for (item in surahs) {
+            assertEquals("Count mismatch for ${item.id}", expectedCounts[item.id], item.ayahs.size)
+            if (item.id == "surah_001" || item.type == "ayat") {
+                assertFalse("Unexpected bismillah on ${item.id}", item.showBismillah)
+            } else {
+                assertTrue("Expected bismillah on ${item.id}", item.showBismillah)
+            }
+            for (ayah in item.ayahs) {
+                assertTrue(ayah.ar.isNotBlank())
+                assertTrue(ayah.bn.isNotBlank())
+                assertTrue(ayah.en.isNotBlank())
+                assertFalse("HTML leaked in ${item.id}:${ayah.number}", ayah.bn.contains("<") || ayah.en.contains("<"))
+            }
+        }
+    }
+
+    @Test
+    fun duasDatasetContains5VerifiedItemsWithDescriptiveTitles() = runTest {
+        val repo = ContentRepository(fileReader)
+        val duas = repo.getDuas()
+        assertEquals(5, duas.duas.size)
+        assertTrue(duas.categories.any { it.id == "all" })
+        for (dua in duas.duas) {
+            assertTrue(dua.titleBn.isNotBlank())
+            assertTrue(dua.titleEn.isNotBlank())
+            assertTrue(dua.ar.isNotBlank())
+            assertTrue(dua.bn.isNotBlank())
+            assertTrue(dua.en.isNotBlank())
+            assertTrue(dua.repeatCount >= 1)
+            assertFalse(dua.titleBn.contains("আল্লাহুম্মা"))
+            assertFalse(dua.titleBn.contains("ইয়া হাইয়্যু"))
+        }
+    }
+
+    @Test
+    fun districtsDatasetContainsAll64BangladeshDistricts() = runTest {
+        val repo = ContentRepository(fileReader)
+        val districts = repo.getDistricts()
+        assertEquals(64, districts.size)
+        assertEquals(64, districts.map { it.id }.toSet().size)
+        assertTrue(districts.any { it.id == "dhaka" })
+        for (d in districts) {
+            assertTrue("lat out of BD bounds: $d", d.lat in 20.5..26.7)
+            assertTrue("lng out of BD bounds: $d", d.lng in 88.0..92.7)
+        }
+    }
+}
