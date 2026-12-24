@@ -35,6 +35,7 @@ import com.zikir.app.R
 import com.zikir.app.ZikirApp
 import com.zikir.app.data.engine.DailyPrayerSchedule
 import com.zikir.app.data.engine.HijriCalendarEngine
+import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.LocationSource
@@ -254,11 +255,14 @@ private fun ExpandedWidgetContent(snapshot: WidgetSnapshot) {
         ) {
             for (prayer in WIDGET_FARD_PRAYERS) {
                 val isActive = snapshot.schedule.activeWaqt == prayer
-                val timeLabel = PrayerTimeEngine.formatTime(
-                    snapshot.schedule.timeFor(prayer),
-                    snapshot.zoneId,
-                    AppLanguage.ENGLISH
-                ).substringBefore(" ")
+                val timeLabel = NumberFormatter.localizeDigits(
+                    PrayerTimeEngine.formatTime(
+                        snapshot.schedule.timeFor(prayer),
+                        snapshot.zoneId,
+                        AppLanguage.ENGLISH
+                    ).substringBefore(" "),
+                    snapshot.language
+                )
                 Column(
                     modifier = GlanceModifier
                         .defaultWeight()
