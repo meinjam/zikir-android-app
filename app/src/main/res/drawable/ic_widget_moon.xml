@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Soft outer glow -->
+    <path
+        android:fillColor="#30FFF8E1"
+        android:pathData="M16,2a14,14 0,1 0,0.01 0z" />
+    <!-- Smooth cream crescent moon -->
+    <path
+        android:fillColor="#F2FFF8E1"
+        android:pathData="M23.2,18.8A9.5,9.5 0,0 1,13.2 8.8a9.5,9.5 0,1 0,10 10z" />
+    <!-- Crisp star -->
+    <path
+        android:fillColor="#E6FFF8E1"
+        android:pathData="M21.5,8.5l0.7,1.8 1.8,0.7 -1.8,0.7 -0.7,1.8 -0.7,-1.8 -1.8,-0.7 1.8,-0.7z" />
+</vector>

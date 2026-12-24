@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#14524B"
+                android:centerColor="#1F6A5F"
+                android:endColor="#2A7A6B"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:gravity="bottom|fill_horizontal"
+        android:height="44dp"
+        android:drawable="@drawable/widget_horizon_overlay" />
+</layer-list>

@@ -50,6 +50,14 @@ object HijriCalendarEngine {
         "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
     )
 
+    private val WEEKDAYS_FULL_BN = arrayOf(
+        "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"
+    )
+
+    private val WEEKDAYS_FULL_EN = arrayOf(
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+    )
+
     fun fromGregorianDate(date: LocalDate, offsetDays: Int): HijriDate {
         val effectiveDate = date.plusDays(offsetDays.coerceIn(-1, 1).toLong())
         val hijrah = HijrahDate.from(effectiveDate)
@@ -96,6 +104,30 @@ object HijriCalendarEngine {
         val month = if (language == AppLanguage.BANGLA) MONTHS_BN[hd.monthIndex] else MONTHS_EN[hd.monthIndex]
         val text = "${hd.day} $month ${hd.year}"
         return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatHijriShort(
+        date: LocalDate,
+        now: Instant,
+        maghrib: Instant,
+        transition: HijriTransition,
+        offsetDays: Int,
+        language: AppLanguage
+    ): String {
+        val hd = fromDateTime(date, now, maghrib, transition, offsetDays)
+        val month = if (language == AppLanguage.BANGLA) MONTHS_BN[hd.monthIndex] else MONTHS_EN[hd.monthIndex]
+        val text = "${hd.day} $month"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatFullWeekdayAndGregorian(date: LocalDate, language: AppLanguage): String {
+        val weekday = if (language == AppLanguage.BANGLA) {
+            WEEKDAYS_FULL_BN[date.dayOfWeek.value - 1]
+        } else {
+            WEEKDAYS_FULL_EN[date.dayOfWeek.value - 1]
+        }
+        val shortDate = formatGregorianShort(date, language)
+        return "$weekday, $shortDate"
     }
 
     fun formatWeekdayAndHijriShort(

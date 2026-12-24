@@ -79,7 +79,10 @@ data class AppStrings(
     val calendarTitle: String,
     val todayLabel: String,
     val prayerTimesForDate: String,
-    val weekdaysSunFirst: List<String>
+    val weekdaysSunFirst: List<String>,
+    val sehri: String,
+    val iftar: String,
+    val updatedLabel: String
 ) {
     fun prayerLabel(prayer: PrayerName): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -167,7 +170,10 @@ val BnStrings = AppStrings(
     calendarTitle = "ক্যালেন্ডার",
     todayLabel = "আজ",
     prayerTimesForDate = "নামাজের সময়",
-    weekdaysSunFirst = listOf("রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি")
+    weekdaysSunFirst = listOf("রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"),
+    sehri = "সাহরি",
+    iftar = "ইফতার",
+    updatedLabel = "আপডেট"
 )
 
 val EnStrings = AppStrings(
@@ -246,7 +252,10 @@ val EnStrings = AppStrings(
     calendarTitle = "Calendar",
     todayLabel = "Today",
     prayerTimesForDate = "Prayer times",
-    weekdaysSunFirst = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+    weekdaysSunFirst = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"),
+    sehri = "Sehri",
+    iftar = "Iftar",
+    updatedLabel = "Updated"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

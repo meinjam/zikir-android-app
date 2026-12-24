@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="44dp"
+    android:viewportWidth="320"
+    android:viewportHeight="44">
+    <!-- Subtle distant rolling horizon ridge -->
+    <path
+        android:fillColor="#28040C0A"
+        android:pathData="M0,26 Q60,16 125,24 T250,20 Q290,17 320,24 L320,44 L0,44 Z" />
+    <!-- Subtle foreground tree/horizon silhouette -->
+    <path
+        android:fillColor="#44030A08"
+        android:pathData="M0,34 L12,34 L18,28 L24,34 L42,34 L48,29 L55,34 L76,34 Q120,29 165,33 T255,30 L264,25 L272,30 L288,30 L296,24 L305,30 L320,31 L320,44 L0,44 Z" />
+</vector>

@@ -93,5 +93,13 @@ class PrayerTimeEngineTest {
         )
         assertTrue(compactBn.contains(":") && compactBn.any { it in '০'..'৯' })
         assertTrue(compactEn.contains(":") && compactEn.any { it in '0'..'9' })
+        assertEquals(base.fajr.minusSeconds(60), base.sehriEnd)
+        assertEquals(base.maghrib, base.iftar)
+        val amPmEn = PrayerTimeEngine.formatTime12hAmPm(
+            base.isha,
+            dhakaZone,
+            com.zikir.app.data.model.AppLanguage.ENGLISH
+        )
+        assertTrue(amPmEn.contains("PM"))
     }
 }

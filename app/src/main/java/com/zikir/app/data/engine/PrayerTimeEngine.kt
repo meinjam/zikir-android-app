@@ -30,6 +30,9 @@ data class DailyPrayerSchedule(
     val nextEventTime: Instant,
     val isNextEventTomorrow: Boolean
 ) {
+    val sehriEnd: Instant get() = fajr.minusSeconds(60)
+    val iftar: Instant get() = maghrib
+
     fun timeFor(prayer: PrayerName): Instant = when (prayer) {
         PrayerName.FAJR -> fajr
         PrayerName.SUNRISE -> sunrise
@@ -135,6 +138,19 @@ object PrayerTimeEngine {
     ): String {
         val raw = COMPACT_TIME_FORMATTER.format(instant.atZone(zoneId))
         return NumberFormatter.localizeDigits(raw, language)
+    }
+
+    fun formatTime12hAmPm(
+        instant: Instant,
+        zoneId: ZoneId,
+        language: AppLanguage
+    ): String {
+        val local = instant.atZone(zoneId)
+        return if (language == AppLanguage.ENGLISH) {
+            TIME_FORMATTER.format(local)
+        } else {
+            NumberFormatter.localizeDigits(COMPACT_TIME_FORMATTER.format(local), language)
+        }
     }
 
     fun formatTime(

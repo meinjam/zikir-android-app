@@ -1,7 +1,8 @@
 package com.zikir.app.widget
 
 import android.content.Context
-import androidx.glance.appwidget.updateAll
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
@@ -22,7 +23,15 @@ class PrayerWidgetUpdateWorker(
         val settings = app.container.settingsRepository.settings.first()
         val districts = app.container.contentRepository.getDistricts()
         PrayerAlarmScheduler.reschedule(applicationContext, settings, districts)
-        PrayerWidget().updateAll(applicationContext)
+
+        val widget = PrayerWidget()
+        val tick = System.currentTimeMillis()
+        for (glanceId in GlanceAppWidgetManager(applicationContext).getGlanceIds(PrayerWidget::class.java)) {
+            updateAppWidgetState(applicationContext, glanceId) { prefs ->
+                prefs[KEY_WIDGET_REFRESH_TICK] = tick
+            }
+            widget.update(applicationContext, glanceId)
+        }
         return Result.success()
     }
 

@@ -58,5 +58,11 @@ class HijriCalendarEngineTest {
         assertTrue(monthSpanBn.any { it in '০'..'৯' })
         val directHd = HijriCalendarEngine.fromGregorianDate(date, 0)
         assertEquals(zero, directHd)
+        val hijriShortBn = HijriCalendarEngine.formatHijriShort(
+            date, now, maghrib, HijriTransition.MAGHRIB, 0, AppLanguage.BANGLA
+        )
+        assertTrue(hijriShortBn.any { it in '০'..'৯' } && !hijriShortBn.contains(","))
+        val fullWeekdayEn = HijriCalendarEngine.formatFullWeekdayAndGregorian(date, AppLanguage.ENGLISH)
+        assertEquals("Thursday, 24 Dec", fullWeekdayEn)
     }
 }

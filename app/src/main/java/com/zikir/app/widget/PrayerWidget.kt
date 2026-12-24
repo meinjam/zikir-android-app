@@ -4,22 +4,34 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.Image
+import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
+import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.action.ActionCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.background
-import androidx.glance.color.ColorProvider
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -27,19 +39,23 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import com.zikir.app.MainActivity
 import com.zikir.app.R
 import com.zikir.app.ZikirApp
 import com.zikir.app.data.engine.DailyPrayerSchedule
 import com.zikir.app.data.engine.HijriCalendarEngine
-import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.AppLanguage
+import com.zikir.app.data.model.District
 import com.zikir.app.data.model.LocationSource
 import com.zikir.app.data.model.PrayerName
+import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.i18n.BnStrings
 import com.zikir.app.ui.i18n.EnStrings
 import kotlinx.coroutines.flow.first
@@ -47,27 +63,40 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-private val WIDGET_FARD_PRAYERS = listOf(
-    PrayerName.FAJR,
-    PrayerName.DHUHR,
-    PrayerName.ASR,
-    PrayerName.MAGHRIB,
-    PrayerName.ISHA
-)
+internal val KEY_WIDGET_REFRESH_TICK = longPreferencesKey("widget_refresh_tick")
 
-private val BgColor = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF16201C))
-private val PrimaryColor = ColorProvider(day = Color(0xFF2D6A4F), night = Color(0xFF74C69D))
-private val HighlightBgColor = ColorProvider(day = Color(0xFFD8F3DC), night = Color(0xFF1D4231))
-private val OnSurfaceColor = ColorProvider(day = Color(0xFF13211B), night = Color(0xFFEDF5F0))
-private val OnSurfaceMutedColor = ColorProvider(day = Color(0xFF4A5E54), night = Color(0xFF9AB0A5))
+private val WhiteText = ColorProvider(Color.White)
+private val WhiteText90 = ColorProvider(Color(0xE6FFFFFF))
+private val WhiteText82 = ColorProvider(Color(0xD1FFFFFF))
 
 private data class WidgetSnapshot(
     val language: AppLanguage,
-    val locationLabel: String,
-    val hijriDate: String,
+    val hijriShort: String,
+    val weekdayGregorian: String,
+    val updatedTime: String,
     val schedule: DailyPrayerSchedule,
-    val zoneId: ZoneId
+    val activeWaqtTitle: String,
+    val activeRange: String,
+    val sunriseCompact: String,
+    val sunsetCompact: String,
+    val sehriCompact: String,
+    val iftarCompact: String,
+    val bgResId: Int,
+    val celestialResId: Int
 )
+
+class RefreshPrayerWidgetAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters
+    ) {
+        updateAppWidgetState(context, glanceId) { prefs ->
+            prefs[KEY_WIDGET_REFRESH_TICK] = System.currentTimeMillis()
+        }
+        PrayerWidget().update(context, glanceId)
+    }
+}
 
 class PrayerWidget : GlanceAppWidget() {
 
@@ -76,9 +105,23 @@ class PrayerWidget : GlanceAppWidget() {
     )
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val snapshot = loadSnapshot(context.applicationContext)
+        val app = context.applicationContext as? ZikirApp
+        if (app == null) {
+            provideContent { EmptyWidgetContent() }
+            return
+        }
+        val initialSettings = app.container.settingsRepository.settings.first()
+        val districts = app.container.contentRepository.getDistricts()
+
         provideContent {
             val size = LocalSize.current
+            val prefs = currentState<Preferences>()
+            val refreshTick = prefs[KEY_WIDGET_REFRESH_TICK] ?: 0L
+            val settings by app.container.settingsRepository.settings.collectAsState(initial = initialSettings)
+            val snapshot = remember(refreshTick, settings, districts) {
+                if (districts.isEmpty()) null else computeSnapshot(settings, districts, Instant.now())
+            }
+
             if (snapshot == null) {
                 EmptyWidgetContent()
             } else if (size.width >= EXPANDED_SIZE.width) {
@@ -99,15 +142,16 @@ class PrayerWidget : GlanceAppWidget() {
         AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, fallback)
     }
 
-    private suspend fun loadSnapshot(appContext: Context): WidgetSnapshot? {
-        val app = appContext as? ZikirApp ?: return null
-        val settings = app.container.settingsRepository.settings.first()
-        val districts = app.container.contentRepository.getDistricts()
-        if (districts.isEmpty()) return null
-
+    private fun computeSnapshot(
+        settings: UserSettings,
+        districts: List<District>,
+        now: Instant
+    ): WidgetSnapshot {
         val zoneId = runCatching { ZoneId.systemDefault() }.getOrElse { ZoneId.of("Asia/Dhaka") }
-        val now = Instant.now()
         val today = LocalDate.now(zoneId)
+        val lang = settings.appLanguage
+        val strings = if (lang == AppLanguage.BANGLA) BnStrings else EnStrings
+
         val defaultDistrict = districts.firstOrNull { it.id == "dhaka" } ?: districts.first()
         val selectedDistrict = districts.firstOrNull { it.id == settings.selectedDistrictId } ?: defaultDistrict
         val useGps = settings.locationSource == LocationSource.GPS &&
@@ -115,15 +159,20 @@ class PrayerWidget : GlanceAppWidget() {
             settings.gpsLng != null
         val lat = if (useGps) settings.gpsLat!! else selectedDistrict.lat
         val lng = if (useGps) settings.gpsLng!! else selectedDistrict.lng
-        val lang = settings.appLanguage
-        val label = if (useGps) {
-            if (lang == AppLanguage.BANGLA) settings.gpsLabelBn ?: selectedDistrict.nameBn
-            else settings.gpsLabelEn ?: selectedDistrict.nameEn
-        } else {
-            if (lang == AppLanguage.BANGLA) selectedDistrict.nameBn else selectedDistrict.nameEn
-        }
+
         val schedule = PrayerTimeEngine.calculate(today, now, lat, lng, zoneId)
-        val hijri = HijriCalendarEngine.format(
+        val activeWaqt = schedule.activeWaqt
+        val activeWaqtTitle = activeWaqt?.let { strings.prayerLabel(it) } ?: strings.morningTime
+        val (rangeStart, rangeEnd) = if (activeWaqt != null) {
+            schedule.rangeFor(activeWaqt)
+        } else {
+            schedule.sunrise to schedule.dhuhr.minusSeconds(60)
+        }
+        val activeRange = "${PrayerTimeEngine.formatTimeCompact(rangeStart, zoneId, lang)} - ${
+            PrayerTimeEngine.formatTimeCompact(rangeEnd, zoneId, lang)
+        }"
+
+        val hijriShort = HijriCalendarEngine.formatHijriShort(
             date = today,
             now = now,
             maghrib = schedule.maghrib,
@@ -131,12 +180,42 @@ class PrayerWidget : GlanceAppWidget() {
             offsetDays = settings.hijriOffsetDays,
             language = lang
         )
-        return WidgetSnapshot(lang, label, hijri, schedule, zoneId)
+        val weekdayGregorian = HijriCalendarEngine.formatFullWeekdayAndGregorian(today, lang)
+        val updatedTime = PrayerTimeEngine.formatTime12hAmPm(now, zoneId, lang)
+
+        val bgResId = when (activeWaqt) {
+            PrayerName.FAJR -> R.drawable.widget_bg_fajr
+            PrayerName.SUNRISE, null -> R.drawable.widget_bg_morning
+            PrayerName.DHUHR -> R.drawable.widget_bg_dhuhr
+            PrayerName.ASR -> R.drawable.widget_bg_asr
+            PrayerName.MAGHRIB -> R.drawable.widget_bg_maghrib
+            PrayerName.ISHA -> R.drawable.widget_bg_isha
+        }
+        val celestialResId = when (activeWaqt) {
+            PrayerName.FAJR, PrayerName.MAGHRIB, PrayerName.ISHA -> R.drawable.ic_widget_moon
+            PrayerName.SUNRISE, PrayerName.DHUHR, PrayerName.ASR, null -> R.drawable.ic_widget_sun
+        }
+
+        return WidgetSnapshot(
+            language = lang,
+            hijriShort = hijriShort,
+            weekdayGregorian = weekdayGregorian,
+            updatedTime = updatedTime,
+            schedule = schedule,
+            activeWaqtTitle = activeWaqtTitle,
+            activeRange = activeRange,
+            sunriseCompact = PrayerTimeEngine.formatTimeCompact(schedule.sunrise, zoneId, lang),
+            sunsetCompact = PrayerTimeEngine.formatTimeCompact(schedule.maghrib, zoneId, lang),
+            sehriCompact = PrayerTimeEngine.formatTimeCompact(schedule.sehriEnd, zoneId, lang),
+            iftarCompact = PrayerTimeEngine.formatTimeCompact(schedule.iftar, zoneId, lang),
+            bgResId = bgResId,
+            celestialResId = celestialResId
+        )
     }
 
     companion object {
         val COMPACT_SIZE = DpSize(140.dp, 100.dp)
-        val EXPANDED_SIZE = DpSize(250.dp, 120.dp)
+        val EXPANDED_SIZE = DpSize(250.dp, 110.dp)
     }
 }
 
@@ -145,57 +224,63 @@ private fun EmptyWidgetContent() {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(BgColor)
-            .cornerRadius(18.dp)
+            .background(ImageProvider(R.drawable.widget_bg_isha))
+            .cornerRadius(22.dp)
             .clickable(actionStartActivity<MainActivity>())
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Zikir",
-            style = TextStyle(color = PrimaryColor, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            text = "যিকির",
+            style = TextStyle(color = WhiteText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         )
     }
 }
 
 @Composable
 private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
-    val strings = if (snapshot.language == AppLanguage.BANGLA) BnStrings else EnStrings
-    val nextTitle = when {
-        snapshot.schedule.nextEvent == PrayerName.SUNRISE -> strings.sunrise
-        snapshot.schedule.isNextEventTomorrow -> strings.tomorrowFajr
-        else -> strings.prayerLabel(snapshot.schedule.nextEvent)
-    }
-    val nextTime = PrayerTimeEngine.formatTime(
-        snapshot.schedule.nextEventTime,
-        snapshot.zoneId,
-        snapshot.language
-    )
-
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(BgColor)
-            .cornerRadius(20.dp)
+            .background(ImageProvider(snapshot.bgResId))
+            .cornerRadius(22.dp)
             .clickable(actionStartActivity<MainActivity>())
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(14.dp)
     ) {
+        Row(
+            modifier = GlanceModifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = snapshot.hijriShort,
+                style = TextStyle(color = WhiteText90, fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                maxLines = 1,
+                modifier = GlanceModifier.defaultWeight()
+            )
+            Box(
+                modifier = GlanceModifier
+                    .size(28.dp)
+                    .background(ImageProvider(R.drawable.widget_refresh_circle_bg))
+                    .clickable(actionRunCallback<RefreshPrayerWidgetAction>()),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_refresh),
+                    contentDescription = "Refresh",
+                    modifier = GlanceModifier.size(15.dp)
+                )
+            }
+        }
+        Spacer(modifier = GlanceModifier.defaultWeight())
         Text(
-            text = "${strings.appName} · ${snapshot.locationLabel}",
-            style = TextStyle(color = OnSurfaceMutedColor, fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            text = snapshot.activeWaqtTitle,
+            style = TextStyle(color = WhiteText, fontSize = 20.sp, fontWeight = FontWeight.Bold),
             maxLines = 1
         )
-        Spacer(modifier = GlanceModifier.height(6.dp))
         Text(
-            text = nextTitle,
-            style = TextStyle(color = PrimaryColor, fontSize = 14.sp, fontWeight = FontWeight.Bold),
-            maxLines = 1
-        )
-        Text(
-            text = nextTime,
-            style = TextStyle(color = OnSurfaceColor, fontSize = 18.sp, fontWeight = FontWeight.Bold),
+            text = snapshot.activeRange,
+            style = TextStyle(color = WhiteText90, fontSize = 12.sp, fontWeight = FontWeight.Medium),
             maxLines = 1
         )
     }
@@ -204,92 +289,157 @@ private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
 @Composable
 private fun ExpandedWidgetContent(snapshot: WidgetSnapshot) {
     val strings = if (snapshot.language == AppLanguage.BANGLA) BnStrings else EnStrings
-    val nextTitle = when {
-        snapshot.schedule.nextEvent == PrayerName.SUNRISE -> strings.fajrEndsAtSunrise
-        snapshot.schedule.isNextEventTomorrow -> strings.tomorrowFajr
-        else -> strings.prayerLabel(snapshot.schedule.nextEvent)
-    }
-    val nextTime = PrayerTimeEngine.formatTime(
-        snapshot.schedule.nextEventTime,
-        snapshot.zoneId,
-        snapshot.language
-    )
 
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(BgColor)
-            .cornerRadius(20.dp)
+            .background(ImageProvider(snapshot.bgResId))
+            .cornerRadius(22.dp)
             .clickable(actionStartActivity<MainActivity>())
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
+        // Top row: brand + dates on left, updated timestamp + celestial icon + refresh button on right
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Top
         ) {
-            Column(modifier = GlanceModifier.defaultWeight()) {
-                Text(
-                    text = "${snapshot.locationLabel} · ${snapshot.hijriDate}",
-                    style = TextStyle(color = OnSurfaceMutedColor, fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                    maxLines = 1
+            Row(
+                modifier = GlanceModifier.defaultWeight(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_widget_brand),
+                    contentDescription = strings.appName,
+                    modifier = GlanceModifier.size(38.dp)
                 )
-                Text(
-                    text = nextTitle,
-                    style = TextStyle(color = PrimaryColor, fontSize = 14.sp, fontWeight = FontWeight.Bold),
-                    maxLines = 1
-                )
-            }
-            Text(
-                text = nextTime,
-                style = TextStyle(color = OnSurfaceColor, fontSize = 16.sp, fontWeight = FontWeight.Bold),
-                maxLines = 1
-            )
-        }
-
-        Spacer(modifier = GlanceModifier.height(10.dp))
-
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            for (prayer in WIDGET_FARD_PRAYERS) {
-                val isActive = snapshot.schedule.activeWaqt == prayer
-                val timeLabel = NumberFormatter.localizeDigits(
-                    PrayerTimeEngine.formatTime(
-                        snapshot.schedule.timeFor(prayer),
-                        snapshot.zoneId,
-                        AppLanguage.ENGLISH
-                    ).substringBefore(" "),
-                    snapshot.language
-                )
-                Column(
-                    modifier = GlanceModifier
-                        .defaultWeight()
-                        .background(if (isActive) HighlightBgColor else BgColor)
-                        .cornerRadius(10.dp)
-                        .padding(vertical = 6.dp, horizontal = 2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+                Spacer(modifier = GlanceModifier.width(10.dp))
+                Column {
                     Text(
-                        text = strings.prayerLabel(prayer),
+                        text = snapshot.hijriShort,
                         style = TextStyle(
-                            color = if (isActive) PrimaryColor else OnSurfaceMutedColor,
-                            fontSize = 10.sp,
-                            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
+                            color = WhiteText,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
                         ),
                         maxLines = 1
                     )
                     Text(
-                        text = timeLabel,
+                        text = snapshot.weekdayGregorian,
                         style = TextStyle(
-                            color = OnSurfaceColor,
-                            fontSize = 11.sp,
-                            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal
+                            color = WhiteText82,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Normal
                         ),
                         maxLines = 1
                     )
                 }
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = "${strings.updatedLabel}: ${snapshot.updatedTime}",
+                    style = TextStyle(
+                        color = WhiteText82,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Normal
+                    ),
+                    maxLines = 1
+                )
+                Spacer(modifier = GlanceModifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        provider = ImageProvider(snapshot.celestialResId),
+                        contentDescription = null,
+                        modifier = GlanceModifier.size(28.dp)
+                    )
+                    Spacer(modifier = GlanceModifier.width(6.dp))
+                    Box(
+                        modifier = GlanceModifier
+                            .size(34.dp)
+                            .background(ImageProvider(R.drawable.widget_refresh_circle_bg))
+                            .clickable(actionRunCallback<RefreshPrayerWidgetAction>()),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            provider = ImageProvider(R.drawable.ic_refresh),
+                            contentDescription = "Refresh",
+                            modifier = GlanceModifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = GlanceModifier.defaultWeight())
+
+        // Bottom row: active waqt + range on left, Sunrise/Sunset/Sehri/Iftar on right
+        Row(
+            modifier = GlanceModifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom
+        ) {
+            Column(
+                modifier = GlanceModifier.defaultWeight(),
+                horizontalAlignment = Alignment.Start
+            ) {
+                Text(
+                    text = snapshot.activeWaqtTitle,
+                    style = TextStyle(
+                        color = WhiteText,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    maxLines = 1
+                )
+                Spacer(modifier = GlanceModifier.height(2.dp))
+                Text(
+                    text = snapshot.activeRange,
+                    style = TextStyle(
+                        color = WhiteText90,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    ),
+                    maxLines = 1
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = "${strings.sunrise}: ${snapshot.sunriseCompact}",
+                    style = TextStyle(
+                        color = WhiteText82,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Normal
+                    ),
+                    maxLines = 1
+                )
+                Text(
+                    text = "${strings.sunset}: ${snapshot.sunsetCompact}",
+                    style = TextStyle(
+                        color = WhiteText82,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Normal
+                    ),
+                    maxLines = 1
+                )
+                Spacer(modifier = GlanceModifier.height(2.dp))
+                Text(
+                    text = "${strings.sehri}: ${snapshot.sehriCompact}",
+                    style = TextStyle(
+                        color = WhiteText,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    maxLines = 1
+                )
+                Text(
+                    text = "${strings.iftar}: ${snapshot.iftarCompact}",
+                    style = TextStyle(
+                        color = WhiteText,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    maxLines = 1
+                )
             }
         }
     }
