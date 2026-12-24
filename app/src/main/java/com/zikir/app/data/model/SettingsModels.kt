@@ -37,6 +37,7 @@ val ALL_OBLIGATORY_PRAYERS: Set<PrayerName> = setOf(
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val appLanguage: AppLanguage = AppLanguage.BANGLA,
+    val showBanglaPronunciation: Boolean = true,
     val showEnglishTranslation: Boolean = false,
     val showRepeatCounter: Boolean = true,
     val arabicFontSizeSp: Float = 30f,

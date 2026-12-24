@@ -27,6 +27,7 @@ data class SurahItem(
 data class AyahItem(
     val number: Int,
     val ar: String,
+    val bnPronunciation: String = "",
     val bn: String,
     val en: String
 )
@@ -52,6 +53,7 @@ data class DuaItem(
     val titleBn: String,
     val titleEn: String,
     val ar: String,
+    val bnPronunciation: String = "",
     val bn: String,
     val en: String,
     val repeatCount: Int,

@@ -144,13 +144,29 @@ fun SurahDetailScreen(
                         shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.surface
                     ) {
-                        ArabicText(
-                            text = BISMILLAH_AR,
-                            fontSizeSp = (settings.arabicFontSizeSp - 2f).coerceAtLeast(22f),
-                            color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(vertical = 12.dp, horizontal = 16.dp)
-                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp, horizontal = 16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            ArabicText(
+                                text = BISMILLAH_AR,
+                                fontSizeSp = (settings.arabicFontSizeSp - 2f).coerceAtLeast(22f),
+                                color = MaterialTheme.colorScheme.primary,
+                                textAlign = TextAlign.Center
+                            )
+                            if (settings.showBanglaPronunciation) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "বিসমিল্লাহির রাহমানির রাহীম",
+                                    fontFamily = SolaimanLipiFont,
+                                    fontSize = (settings.translationFontSizeSp - 2f).coerceAtLeast(13f).sp,
+                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -182,6 +198,16 @@ fun SurahDetailScreen(
                         textAlign = TextAlign.Right
                     )
                     Spacer(modifier = Modifier.height(14.dp))
+                    if (settings.showBanglaPronunciation && ayah.bnPronunciation.isNotBlank()) {
+                        Text(
+                            text = ayah.bnPronunciation,
+                            fontFamily = SolaimanLipiFont,
+                            fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
+                            lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
                     Text(
                         text = ayah.bn,
                         fontFamily = SolaimanLipiFont,

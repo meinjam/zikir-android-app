@@ -183,6 +183,15 @@ fun SettingsScreen(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 ToggleRow(
+                    title = strings.showBanglaPronunciation,
+                    checked = settings.showBanglaPronunciation,
+                    onCheckedChange = viewModel::setShowBanglaPronunciation
+                )
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                )
+                ToggleRow(
                     title = strings.showEnglishTranslation,
                     checked = settings.showEnglishTranslation,
                     onCheckedChange = viewModel::setShowEnglishTranslation
@@ -259,6 +268,16 @@ fun SettingsScreen(
                             fontSizeSp = settings.arabicFontSizeSp,
                             textAlign = TextAlign.Right
                         )
+                        if (settings.showBanglaPronunciation) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "${strings.pronunciationLabel}: আলহামদু লিল্লাহি রাব্বিল আলামীন।",
+                                fontFamily = SolaimanLipiFont,
+                                fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
+                                lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।",

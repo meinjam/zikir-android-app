@@ -68,6 +68,10 @@ class SettingsViewModel(
         onScheduleOrWidgetChanged()
     }
 
+    fun setShowBanglaPronunciation(show: Boolean) = viewModelScope.launch {
+        settingsRepository.setShowBanglaPronunciation(show)
+    }
+
     fun setShowEnglishTranslation(show: Boolean) = viewModelScope.launch {
         settingsRepository.setShowEnglishTranslation(show)
     }

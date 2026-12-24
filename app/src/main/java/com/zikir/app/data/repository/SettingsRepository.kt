@@ -28,6 +28,7 @@ class SettingsRepository(private val context: Context) {
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val APP_LANGUAGE = stringPreferencesKey("app_language")
+        val SHOW_BANGLA_PRONUNCIATION = booleanPreferencesKey("show_bangla_pronunciation")
         val SHOW_ENGLISH_TRANSLATION = booleanPreferencesKey("show_english_translation")
         val SHOW_REPEAT_COUNTER = booleanPreferencesKey("show_repeat_counter")
         val ARABIC_FONT_SIZE = floatPreferencesKey("arabic_font_size")
@@ -61,6 +62,7 @@ class SettingsRepository(private val context: Context) {
         UserSettings(
             themeMode = theme,
             appLanguage = language,
+            showBanglaPronunciation = prefs[Keys.SHOW_BANGLA_PRONUNCIATION] ?: true,
             showEnglishTranslation = prefs[Keys.SHOW_ENGLISH_TRANSLATION] ?: false,
             showRepeatCounter = prefs[Keys.SHOW_REPEAT_COUNTER] ?: true,
             arabicFontSizeSp = (prefs[Keys.ARABIC_FONT_SIZE] ?: 30f).coerceIn(22f, 40f),
@@ -84,6 +86,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setAppLanguage(language: AppLanguage) {
         context.zikirDataStore.edit { it[Keys.APP_LANGUAGE] = language.name }
+    }
+
+    suspend fun setShowBanglaPronunciation(show: Boolean) {
+        context.zikirDataStore.edit { it[Keys.SHOW_BANGLA_PRONUNCIATION] = show }
     }
 
     suspend fun setShowEnglishTranslation(show: Boolean) {

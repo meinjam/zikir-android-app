@@ -96,6 +96,16 @@ fun DuaDetailScreen(
                         textAlign = TextAlign.Right
                     )
                     Spacer(modifier = Modifier.height(18.dp))
+                    if (settings.showBanglaPronunciation && dua.bnPronunciation.isNotBlank()) {
+                        Text(
+                            text = dua.bnPronunciation,
+                            fontFamily = SolaimanLipiFont,
+                            fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
+                            lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
                     Text(
                         text = dua.bn,
                         fontFamily = SolaimanLipiFont,

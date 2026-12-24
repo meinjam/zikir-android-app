@@ -57,6 +57,11 @@ class ContentRepositoryTest {
             }
             for (ayah in item.ayahs) {
                 assertTrue(ayah.ar.isNotBlank())
+                assertTrue("Missing bnPronunciation in ${item.id}:${ayah.number}", ayah.bnPronunciation.isNotBlank())
+                assertTrue(
+                    "bnPronunciation has no Bangla chars in ${item.id}:${ayah.number}",
+                    ayah.bnPronunciation.any { it in '\u0980'..'\u09FF' }
+                )
                 assertTrue(ayah.bn.isNotBlank())
                 assertTrue(ayah.en.isNotBlank())
                 assertFalse("HTML leaked in ${item.id}:${ayah.number}", ayah.bn.contains("<") || ayah.en.contains("<"))
@@ -77,6 +82,11 @@ class ContentRepositoryTest {
             assertTrue(dua.titleBn.isNotBlank())
             assertTrue(dua.titleEn.isNotBlank())
             assertTrue(dua.ar.isNotBlank())
+            assertTrue("Missing bnPronunciation in ${dua.id}", dua.bnPronunciation.isNotBlank())
+            assertTrue(
+                "bnPronunciation has no Bangla chars in ${dua.id}",
+                dua.bnPronunciation.any { it in '\u0980'..'\u09FF' }
+            )
             assertTrue(dua.bn.isNotBlank())
             assertTrue(dua.en.isNotBlank())
             assertTrue(dua.repeatCount >= 1)
