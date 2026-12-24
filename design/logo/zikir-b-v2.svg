@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept B: Mihrab Star (v2)</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd"
+          d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 92 136 A 72 72 0 0 1 128 73.6 A 72 72 0 0 1 164 136 L 164 182 L 92 182 Z"/>
+  </g>
+</svg>

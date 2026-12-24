@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — App Icon Preview (Midnight Teal &amp; Sand Gold)</title>
+
+  <!-- Soft outer background -->
+  <rect x="0" y="0" width="960" height="440" fill="#F2F6F6"/>
+
+  <!-- Header -->
+  <text x="48" y="48" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0B1316">Zikir — App Icon Color Preview</text>
+  <text x="48" y="72" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#4A5D63">Midnight Teal (#0D4F5C) · Sand Gold (#D4A359) · Off-White (#F7FAFA) · Dark Surface (#0B1316)</text>
+
+  <!-- Card A -->
+  <rect x="48" y="96" width="272" height="260" rx="20" fill="#FFFFFF" stroke="#DFE7E8" stroke-width="1"/>
+  <rect x="94" y="122" width="180" height="180" rx="40" fill="#0D4F5C"/>
+  <g transform="translate(120, 148) scale(0.5)">
+    <path fill="#F7FAFA" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
+    <polygon fill="#D4A359" points="164,30 190,56 164,82 138,56"/>
+  </g>
+  <text x="184" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B1316">A · Nuqta Dhal</text>
+  <text x="184" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#5A6E74">Arabic letter Dhal (ذ) + Gold dot</text>
+
+  <!-- Card B -->
+  <rect x="344" y="96" width="272" height="260" rx="20" fill="#FFFFFF" stroke="#DFE7E8" stroke-width="1"/>
+  <rect x="390" y="122" width="180" height="180" rx="40" fill="#0D4F5C"/>
+  <g transform="translate(416, 148) scale(0.5)">
+    <path fill="#F7FAFA" fill-rule="evenodd"
+          d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 92 136 A 72 72 0 0 1 128 73.6 A 72 72 0 0 1 164 136 L 164 182 L 92 182 Z"/>
+    <path fill="#D4A359"
+          d="M 104 136 A 48 48 0 0 1 128 94.4 A 48 48 0 0 1 152 136 L 152 170 L 104 170 Z"/>
+  </g>
+  <text x="480" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B1316">B · Mihrab Star</text>
+  <text x="480" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#5A6E74">Rub el Hizb + Gold Mihrab arch</text>
+
+  <!-- Card C -->
+  <rect x="640" y="96" width="272" height="260" rx="20" fill="#FFFFFF" stroke="#DFE7E8" stroke-width="1"/>
+  <rect x="686" y="122" width="180" height="180" rx="40" fill="#0D4F5C"/>
+  <g transform="translate(712, 148) scale(0.5)">
+    <circle fill="#D4A359" cx="62" cy="57" r="18"/>
+    <path fill="#F7FAFA" d="M 104 40 L 212 40 L 212 74 L 104 182 L 212 182 L 212 216 L 52 216 L 52 182 L 160 74 L 104 74 Z"/>
+  </g>
+  <text x="776" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B1316">C · Tasbih Z</text>
+  <text x="776" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#5A6E74">Geometric Z + Gold tasbih bead</text>
+
+  <!-- Bottom Dark-Mode & Palette Strip -->
+  <rect x="48" y="372" width="864" height="52" rx="14" fill="#0B1316"/>
+  <text x="68" y="403" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#DCE8EA">Palette Tokens:</text>
+
+  <circle cx="192" cy="398" r="10" fill="#0D4F5C" stroke="#2D6E7B" stroke-width="1"/>
+  <text x="210" y="402" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11.5" fill="#DCE8EA">Primary #0D4F5C</text>
+
+  <circle cx="348" cy="398" r="10" fill="#5BA8B5"/>
+  <text x="366" y="402" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11.5" fill="#DCE8EA">Dark Primary #5BA8B5</text>
+
+  <circle cx="534" cy="398" r="10" fill="#D4A359"/>
+  <text x="552" y="402" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11.5" fill="#DCE8EA">Accent #D4A359</text>
+
+  <circle cx="688" cy="398" r="10" fill="#F7FAFA"/>
+  <text x="706" y="402" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11.5" fill="#DCE8EA">Light #F7FAFA</text>
+
+  <!-- Mini Dark-Mode Icon Hints -->
+  <rect x="814" y="384" width="28" height="28" rx="7" fill="#132227" stroke="#2B4850" stroke-width="1"/>
+  <g transform="translate(817, 387) scale(0.085)">
+    <path fill="#5BA8B5" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
+    <polygon fill="#D4A359" points="164,30 190,56 164,82 138,56"/>
+  </g>
+  <rect x="846" y="384" width="28" height="28" rx="7" fill="#132227" stroke="#2B4850" stroke-width="1"/>
+  <g transform="translate(849, 387) scale(0.085)">
+    <path fill="#5BA8B5" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 92 136 A 72 72 0 0 1 128 73.6 A 72 72 0 0 1 164 136 L 164 182 L 92 182 Z"/>
+    <path fill="#D4A359" d="M 104 136 A 48 48 0 0 1 128 94.4 A 48 48 0 0 1 152 136 L 152 170 L 104 170 Z"/>
+  </g>
+  <rect x="878" y="384" width="28" height="28" rx="7" fill="#132227" stroke="#2B4850" stroke-width="1"/>
+  <g transform="translate(881, 387) scale(0.085)">
+    <circle fill="#D4A359" cx="62" cy="57" r="18"/>
+    <path fill="#5BA8B5" d="M 104 40 L 212 40 L 212 74 L 104 182 L 212 182 L 212 216 L 52 216 L 52 182 L 160 74 L 104 74 Z"/>
+  </g>
+</svg>

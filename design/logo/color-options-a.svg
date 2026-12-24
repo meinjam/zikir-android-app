@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 780" width="1080" height="780"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept A (Nuqta Dhal) Color Palette Options</title>
+
+  <defs>
+    <!-- Concept A symbol geometry (256x256 source) -->
+    <path id="dhal-body" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
+    <polygon id="dhal-dot" points="164,30 190,56 164,82 138,56"/>
+    <!-- ZIKIR custom outlined wordmark (exact path geometry from zikir-a-lockup-v3) -->
+    <g id="zikir-word" fill-rule="evenodd" transform="translate(-16, 0)">
+      <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
+      <path d="M 382 80 H 400 V 176 H 382 Z"/>
+      <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>
+      <path d="M 538 80 H 556 V 176 H 538 Z"/>
+      <path d="M 582 80 H 628 A 30 30 0 0 1 638 138.3 L 659.8 176 H 638.8 L 618 140 H 600 V 176 H 582 Z M 600 96 H 628 A 14 14 0 0 1 628 124 H 600 Z"/>
+    </g>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="1080" height="780" fill="#F2F4F7"/>
+
+  <!-- Header -->
+  <text x="36" y="44" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Zikir — Concept A (Nuqta Dhal) · Color Options</text>
+  <text x="36" y="68" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#475569">App Icon, Light-mode Lockup, Dark-mode UI Preview, and HEX Tokens — pick 1–6 or mix &amp; match.</text>
+
+  <!-- ==================== CARD 1: Classic Emerald ==================== -->
+  <g transform="translate(36, 94)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">1 · Classic Emerald</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Fresh, calm, classic Islamic green</text>
+
+    <!-- App Icon -->
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#146C43"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FFFFFF"/>
+      <use href="#dhal-dot" fill="#6EE7B7"/>
+    </g>
+
+    <!-- Light Lockup Pill -->
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#F6FBF8" stroke="#D1E7DC" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#146C43"/>
+        <use href="#dhal-dot" fill="#0F9D58"/>
+      </g>
+      <use href="#zikir-word" fill="#146C43"/>
+    </g>
+
+    <!-- Dark Mode Preview Pill -->
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#0E1512"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#17241E" stroke="#263D32" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#52C48C"/>
+      <use href="#dhal-dot" fill="#6EE7B7"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#8EA89B">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#1B3B2D" stroke="#52C48C" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#52C48C">Dhaka</text>
+
+    <!-- Swatches -->
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#146C43"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#146C43</text>
+
+      <circle cx="81" cy="0" r="8" fill="#6EE7B7"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Nuqta</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#6EE7B7</text>
+
+      <circle cx="153" cy="0" r="8" fill="#52C48C"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#52C48C</text>
+
+      <circle cx="225" cy="0" r="8" fill="#0E1512"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0E1512</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #F6FBF8 · Light Accent #0F9D58</text>
+  </g>
+
+  <!-- ==================== CARD 2: Forest & Champagne Gold ==================== -->
+  <g transform="translate(380, 94)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">2 · Forest &amp; Champagne Gold</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Serene deep green + warm reading paper</text>
+
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#164234"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FAF8F4"/>
+      <use href="#dhal-dot" fill="#D4A843"/>
+    </g>
+
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#FAF8F4" stroke="#E6E0D3" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#164234"/>
+        <use href="#dhal-dot" fill="#B88A28"/>
+      </g>
+      <use href="#zikir-word" fill="#164234"/>
+    </g>
+
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#0F1412"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#19221E" stroke="#2D3D35" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#68B393"/>
+      <use href="#dhal-dot" fill="#D4A843"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FAF8F4">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#9AA59F">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#1F332A" stroke="#D4A843" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#D4A843">Dhaka</text>
+
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#164234"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#164234</text>
+
+      <circle cx="81" cy="0" r="8" fill="#D4A843"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Nuqta</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#D4A843</text>
+
+      <circle cx="153" cy="0" r="8" fill="#68B393"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#68B393</text>
+
+      <circle cx="225" cy="0" r="8" fill="#0F1412"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0F1412</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #FAF8F4 · Light Accent #B88A28</text>
+  </g>
+
+  <!-- ==================== CARD 3: Royal Navy & Lantern Gold ==================== -->
+  <g transform="translate(724, 94)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">3 · Royal Navy &amp; Lantern Gold</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Dignified night-sky navy + warm gold</text>
+
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#1B365D"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FFFFFF"/>
+      <use href="#dhal-dot" fill="#E2AE4E"/>
+    </g>
+
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#F7F9FC" stroke="#DCE3EE" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#1B365D"/>
+        <use href="#dhal-dot" fill="#C9922E"/>
+      </g>
+      <use href="#zikir-word" fill="#1B365D"/>
+    </g>
+
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#0C121D"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#151F31" stroke="#283854" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#7AA7E5"/>
+      <use href="#dhal-dot" fill="#E2AE4E"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#F1F5F9">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#8C9DB5">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#1A2942" stroke="#E2AE4E" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#E2AE4E">Dhaka</text>
+
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#1B365D"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#1B365D</text>
+
+      <circle cx="81" cy="0" r="8" fill="#E2AE4E"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Nuqta</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#E2AE4E</text>
+
+      <circle cx="153" cy="0" r="8" fill="#7AA7E5"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#7AA7E5</text>
+
+      <circle cx="225" cy="0" r="8" fill="#0C121D"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0C121D</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #F7F9FC · Light Accent #C9922E</text>
+  </g>
+
+  <!-- ==================== CARD 4: Pure Monochrome Ink ==================== -->
+  <g transform="translate(36, 438)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">4 · Pure Monochrome Ink</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Ultra-minimal, timeless black &amp; white</text>
+
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#141414"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FFFFFF"/>
+      <use href="#dhal-dot" fill="#FFFFFF"/>
+    </g>
+
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#141414"/>
+        <use href="#dhal-dot" fill="#525252"/>
+      </g>
+      <use href="#zikir-word" fill="#141414"/>
+    </g>
+
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#0D0D0D"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#1C1C1C" stroke="#333333" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#F5F5F5"/>
+      <use href="#dhal-dot" fill="#F5F5F5"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#F5F5F5">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#9E9E9E">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#242424" stroke="#F5F5F5" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#F5F5F5">Dhaka</text>
+
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#141414"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#141414</text>
+
+      <circle cx="81" cy="0" r="8" fill="#525252"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Accent</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#525252</text>
+
+      <circle cx="153" cy="0" r="8" fill="#F5F5F5" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#F5F5F5</text>
+
+      <circle cx="225" cy="0" r="8" fill="#0D0D0D"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0D0D0D</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #FAFAFA · Zero distraction reading</text>
+  </g>
+
+  <!-- ==================== CARD 5: Obsidian & Emerald Dot ==================== -->
+  <g transform="translate(380, 438)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">5 · Obsidian &amp; Emerald Dot</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Modern dark icon + crisp emerald UI</text>
+
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#14181A"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FFFFFF"/>
+      <use href="#dhal-dot" fill="#10B981"/>
+    </g>
+
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#0F172A"/>
+        <use href="#dhal-dot" fill="#059669"/>
+      </g>
+      <use href="#zikir-word" fill="#0F172A"/>
+    </g>
+
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#0B0F11"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#151C20" stroke="#26333A" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#F8FAFC"/>
+      <use href="#dhal-dot" fill="#34D399"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#8C9CA4">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#102C24" stroke="#34D399" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">Dhaka</text>
+
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#0F172A"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0F172A</text>
+
+      <circle cx="81" cy="0" r="8" fill="#10B981"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Nuqta</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#10B981</text>
+
+      <circle cx="153" cy="0" r="8" fill="#34D399"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#34D399</text>
+
+      <circle cx="225" cy="0" r="8" fill="#0B0F11"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#0B0F11</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #F8FAFC · Light Accent #059669</text>
+  </g>
+
+  <!-- ==================== CARD 6: Soft Botanical Sage ==================== -->
+  <g transform="translate(724, 438)">
+    <rect width="320" height="320" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="18" y="30" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">6 · Soft Botanical Sage</text>
+    <text x="18" y="47" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Gentle, peaceful, eye-friendly tone</text>
+
+    <rect x="18" y="64" width="100" height="100" rx="22" fill="#2D6A4F"/>
+    <g transform="translate(30.9, 76.9) scale(0.29)">
+      <use href="#dhal-body" fill="#FFFFFF"/>
+      <use href="#dhal-dot" fill="#B7E4C7"/>
+    </g>
+
+    <rect x="130" y="64" width="172" height="100" rx="14" fill="#F7FAF8" stroke="#D8E8DE" stroke-width="1"/>
+    <g transform="translate(126.6, 82) scale(0.25)">
+      <g transform="translate(36, 26) scale(0.8)">
+        <use href="#dhal-body" fill="#2D6A4F"/>
+        <use href="#dhal-dot" fill="#40916C"/>
+      </g>
+      <use href="#zikir-word" fill="#2D6A4F"/>
+    </g>
+
+    <rect x="18" y="180" width="284" height="62" rx="12" fill="#101714"/>
+    <rect x="30" y="193" width="36" height="36" rx="9" fill="#1A2621" stroke="#2D4239" stroke-width="1"/>
+    <g transform="translate(34.6, 197.6) scale(0.105)">
+      <use href="#dhal-body" fill="#74C69D"/>
+      <use href="#dhal-dot" fill="#B7E4C7"/>
+    </g>
+    <text x="76" y="208" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#F0F7F4">Fajr · 05:14 AM</text>
+    <text x="76" y="224" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" fill="#92A89C">Next prayer · 2h 18m</text>
+    <rect x="224" y="199" width="64" height="24" rx="12" fill="#1C3328" stroke="#74C69D" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="256" y="215" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#74C69D">Dhaka</text>
+
+    <line x1="18" y1="256" x2="302" y2="256" stroke="#EEF2F6" stroke-width="1"/>
+    <g transform="translate(18, 276)">
+      <circle cx="9" cy="0" r="8" fill="#2D6A4F"/>
+      <text x="22" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Primary</text>
+      <text x="22" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#2D6A4F</text>
+
+      <circle cx="81" cy="0" r="8" fill="#B7E4C7"/>
+      <text x="94" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Nuqta</text>
+      <text x="94" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#B7E4C7</text>
+
+      <circle cx="153" cy="0" r="8" fill="#74C69D"/>
+      <text x="166" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Pri</text>
+      <text x="166" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#74C69D</text>
+
+      <circle cx="225" cy="0" r="8" fill="#101714"/>
+      <text x="238" y="-1" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Dark Bg</text>
+      <text x="238" y="11" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">#101714</text>
+    </g>
+    <text x="18" y="306" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Light Surface #F7FAF8 · Light Accent #40916C</text>
+  </g>
+</svg>

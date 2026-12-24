@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept C: Tasbih Z (v2)</title>
+  <g id="symbol" fill="#111111">
+    <circle cx="62" cy="57" r="18"/>
+    <path d="M 104 40 L 212 40 L 212 74 L 104 182 L 212 182 L 212 216 L 52 216 L 52 182 L 160 74 L 104 74 Z"/>
+  </g>
+</svg>

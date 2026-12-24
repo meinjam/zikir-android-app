@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept C Lockup (v2)</title>
+  <g id="symbol" fill="#111111" transform="translate(46, 26) scale(0.8)">
+    <circle cx="62" cy="57" r="18"/>
+    <path d="M 104 40 L 212 40 L 212 74 L 104 182 L 212 182 L 212 216 L 52 216 L 52 182 L 160 74 L 104 74 Z"/>
+  </g>
+  <g id="wordmark" fill="#111111" fill-rule="evenodd">
+    <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
+    <path d="M 382 80 H 400 V 176 H 382 Z"/>
+    <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>
+    <path d="M 538 80 H 556 V 176 H 538 Z"/>
+    <path d="M 582 80 H 628 A 30 30 0 0 1 638 138.3 L 664 176 H 642 L 619 140 H 600 V 176 H 582 Z M 600 96 H 628 A 14 14 0 0 1 628 124 H 600 Z"/>
+  </g>
+</svg>
