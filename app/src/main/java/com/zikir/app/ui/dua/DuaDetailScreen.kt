@@ -1,0 +1,145 @@
+package com.zikir.app.ui.dua
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.zikir.app.R
+import com.zikir.app.data.model.AppLanguage
+import com.zikir.app.data.model.DuaItem
+import com.zikir.app.data.model.UserSettings
+import com.zikir.app.ui.components.ArabicText
+import com.zikir.app.ui.components.RepeatCounterCard
+import com.zikir.app.ui.components.SectionCard
+import com.zikir.app.ui.theme.PlusJakartaFont
+import com.zikir.app.ui.theme.SolaimanLipiFont
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DuaDetailScreen(
+    dua: DuaItem,
+    settings: UserSettings,
+    onBack: () -> Unit
+) {
+    val lang = settings.appLanguage
+    val title = if (lang == AppLanguage.BANGLA) dua.titleBn else dua.titleEn
+    val reference = if (lang == AppLanguage.BANGLA) dua.referenceBn else dua.referenceEn
+    var count by rememberSaveable(dua.id) { mutableIntStateOf(0) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_back),
+                            contentDescription = "Back",
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .consumeWindowInsets(innerPadding),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = innerPadding.calculateTopPadding() + 12.dp,
+                bottom = innerPadding.calculateBottomPadding() + 28.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item(key = "content", contentType = "content") {
+                SectionCard {
+                    ArabicText(
+                        text = dua.ar,
+                        fontSizeSp = settings.arabicFontSizeSp,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(18.dp))
+                    Text(
+                        text = dua.bn,
+                        fontFamily = SolaimanLipiFont,
+                        fontSize = settings.translationFontSizeSp.sp,
+                        lineHeight = (settings.translationFontSizeSp * 1.5f).sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (settings.showEnglishTranslation) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = dua.en,
+                            fontFamily = PlusJakartaFont,
+                            fontSize = (settings.translationFontSizeSp - 1f).coerceAtLeast(12f).sp,
+                            lineHeight = (settings.translationFontSizeSp * 1.4f).sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                            Text(
+                                text = reference,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (settings.showRepeatCounter) {
+                item(key = "counter", contentType = "counter") {
+                    RepeatCounterCard(
+                        count = count,
+                        target = dua.repeatCount,
+                        language = lang,
+                        onIncrement = { count += 1 },
+                        onReset = { count = 0 }
+                    )
+                }
+            }
+        }
+    }
+}
