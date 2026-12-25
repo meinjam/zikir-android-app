@@ -1,0 +1,8 @@
+<svg fill="#0b7091" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title"><title>Zikir logo</title>
+  <title id="title">Zikir symbol (light mode)</title>
+  <g id="symbol">
+    <path fill="#0b7091" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
+    <polygon fill="#0b7091" points="164,30 190,56 164,82 138,56"/>
+  </g>
+</svg>

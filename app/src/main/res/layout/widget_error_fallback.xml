@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/app_name"
-        android:textColor="#2D6A4F"
+        android:textColor="#0B7091"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -19,6 +19,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_error_text"
-        android:textColor="#4A5E54"
+        android:textColor="#4E6570"
         android:textSize="12sp" />
 </LinearLayout>

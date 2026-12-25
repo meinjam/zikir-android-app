@@ -5,9 +5,9 @@
             <corners android:radius="22dp" />
             <gradient
                 android:angle="270"
-                android:startColor="#142438"
-                android:centerColor="#234656"
-                android:endColor="#355E58"
+                android:startColor="#10283D"
+                android:centerColor="#174863"
+                android:endColor="#1C657D"
                 android:type="linear" />
         </shape>
     </item>

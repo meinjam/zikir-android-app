@@ -99,7 +99,7 @@ private val OBLIGATORY_PRAYERS = listOf(
     PrayerName.ISHA
 )
 
-private val DARK_SKY_TINT = Color(0xFF0A1410)
+private val DARK_SKY_TINT = Color(0xFF07131D)
 
 private enum class ReferenceDialogType {
     FORBIDDEN,
@@ -647,7 +647,7 @@ private fun DrawScope.drawSkyIllustration(activeWaqt: PrayerName?) {
             val glowCenter = Offset(size.width * 0.55f, size.height * 0.44f)
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0xFF9AD0C2).copy(alpha = 0.22f), Color.Transparent),
+                    colors = listOf(Color(0xFF8FD4E6).copy(alpha = 0.22f), Color.Transparent),
                     center = glowCenter,
                     radius = size.width * 0.48f
                 ),

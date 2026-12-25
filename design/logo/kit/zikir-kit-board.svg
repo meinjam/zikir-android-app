@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" width="1080" height="760"
      role="img" aria-labelledby="title">
-  <title id="title">Zikir — Final Brand &amp; Logo Kit (Soft Botanical Sage)</title>
+  <title id="title">Zikir — Final Brand &amp; Logo Kit (Ocean Cyan-Teal)</title>
 
   <defs>
     <path id="dhal-body" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
@@ -15,207 +15,207 @@
   </defs>
 
   <!-- Canvas background -->
-  <rect width="1080" height="760" fill="#EFF4F1"/>
+  <rect width="1080" height="760" fill="#EEF5F8"/>
 
   <!-- Header -->
-  <text x="36" y="42" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#13211B">Zikir — Final Brand &amp; Logo Kit</text>
-  <text x="36" y="65" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#4A5E54">Concept A (Nuqta Dhal) · Soft Botanical Sage · Android Adaptive Icons · Light / Dark Theme Tokens</text>
-  <rect x="916" y="28" width="128" height="28" rx="14" fill="#D8F3DC"/>
-  <text x="980" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0F3524">APPROVED · v1.0</text>
+  <text x="36" y="42" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F2530">Zikir — Final Brand &amp; Logo Kit</text>
+  <text x="36" y="65" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#4E6570">Concept A (Nuqta Dhal) · Ocean Cyan-Teal · Android Adaptive Icons · Light / Dark Theme Tokens</text>
+  <rect x="916" y="28" width="128" height="28" rx="14" fill="#D8F0F8"/>
+  <text x="980" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#063547">APPROVED · v2.0</text>
 
   <!-- ==================== ROW 1: LOCKUPS ==================== -->
   <!-- Light Horizontal Lockup -->
-  <rect x="36" y="88" width="380" height="190" rx="18" fill="#F7FAF8" stroke="#D5E3DB" stroke-width="1"/>
-  <text x="56" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4A5E54" letter-spacing="0.06em">HORIZONTAL · LIGHT</text>
+  <rect x="36" y="88" width="380" height="190" rx="18" fill="#F5FAFC" stroke="#D8E7EE" stroke-width="1"/>
+  <text x="56" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">HORIZONTAL · LIGHT</text>
   <g transform="translate(56, 124) scale(0.46)">
     <g transform="translate(36, 26) scale(0.8)">
-      <use href="#dhal-body" fill="#2D6A4F"/>
-      <use href="#dhal-dot" fill="#40916C"/>
+      <use href="#dhal-body" fill="#0B7091"/>
+      <use href="#dhal-dot" fill="#189AB4"/>
     </g>
-    <use href="#zikir-word" fill="#2D6A4F"/>
+    <use href="#zikir-word" fill="#0B7091"/>
   </g>
-  <text x="56" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#6B7F75">zikir-horizontal-color.svg · 720×256</text>
+  <text x="56" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">zikir-horizontal-color.svg · 720×256</text>
 
   <!-- Dark Horizontal Lockup -->
-  <rect x="436" y="88" width="380" height="190" rx="18" fill="#101714" stroke="#24342D" stroke-width="1"/>
-  <text x="456" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#9AB0A5" letter-spacing="0.06em">HORIZONTAL · DARK</text>
+  <rect x="436" y="88" width="380" height="190" rx="18" fill="#0A131A" stroke="#203442" stroke-width="1"/>
+  <text x="456" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#8FAAB8" letter-spacing="0.06em">HORIZONTAL · DARK</text>
   <g transform="translate(456, 124) scale(0.46)">
     <g transform="translate(36, 26) scale(0.8)">
-      <use href="#dhal-body" fill="#74C69D"/>
-      <use href="#dhal-dot" fill="#B7E4C7"/>
+      <use href="#dhal-body" fill="#4DC4E0"/>
+      <use href="#dhal-dot" fill="#7AD8EC"/>
     </g>
-    <use href="#zikir-word" fill="#EDF5F0"/>
+    <use href="#zikir-word" fill="#E6F2F7"/>
   </g>
-  <text x="456" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#7D968A">zikir-horizontal-dark.svg · 720×256</text>
+  <text x="456" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#7191A1">zikir-horizontal-dark.svg · 720×256</text>
 
   <!-- Stacked Lockup -->
-  <rect x="836" y="88" width="208" height="190" rx="18" fill="#FFFFFF" stroke="#D5E3DB" stroke-width="1"/>
-  <text x="854" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4A5E54" letter-spacing="0.06em">STACKED</text>
+  <rect x="836" y="88" width="208" height="190" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+  <text x="854" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">STACKED</text>
   <g transform="translate(869, 118) scale(0.37)">
     <g transform="translate(86.6, 27.2) scale(0.85)">
-      <use href="#dhal-body" fill="#2D6A4F"/>
-      <use href="#dhal-dot" fill="#40916C"/>
+      <use href="#dhal-body" fill="#0B7091"/>
+      <use href="#dhal-dot" fill="#189AB4"/>
     </g>
     <g transform="translate(-124.8, 209) scale(0.68)">
-      <use href="#zikir-word" fill="#2D6A4F"/>
+      <use href="#zikir-word" fill="#0B7091"/>
     </g>
   </g>
-  <text x="940" y="260" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6B7F75">zikir-stacked-color.svg</text>
+  <text x="940" y="260" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">zikir-stacked-color.svg</text>
 
   <!-- ==================== ROW 2: ANDROID ADAPTIVE ICONS ==================== -->
-  <rect x="36" y="298" width="1008" height="176" rx="18" fill="#FFFFFF" stroke="#D5E3DB" stroke-width="1"/>
-  <text x="58" y="325" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4A5E54" letter-spacing="0.06em">ANDROID ADAPTIVE ICONS (108DP · 66DP SAFE ZONE) &amp; SMALL-SIZE CHECK</text>
+  <rect x="36" y="298" width="1008" height="176" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+  <text x="58" y="325" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">ANDROID ADAPTIVE ICONS (108DP · 66DP SAFE ZONE) &amp; SMALL-SIZE CHECK</text>
 
   <!-- Squircle -->
-  <rect x="64" y="344" width="96" height="96" rx="24" fill="#2D6A4F"/>
+  <rect x="64" y="344" width="96" height="96" rx="24" fill="#0B7091"/>
   <g transform="translate(82.3, 362.1) scale(0.235)">
     <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="112" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#374C42">Squircle</text>
+  <text x="112" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Squircle</text>
 
   <!-- Circle -->
-  <circle cx="242" cy="392" r="48" fill="#2D6A4F"/>
+  <circle cx="242" cy="392" r="48" fill="#0B7091"/>
   <g transform="translate(212.3, 362.1) scale(0.235)">
     <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="242" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#374C42">Circle Mask</text>
+  <text x="242" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Circle Mask</text>
 
   <!-- Android 13+ Monochrome Themed -->
-  <rect x="324" y="344" width="96" height="96" rx="24" fill="#DCECE3"/>
+  <rect x="324" y="344" width="96" height="96" rx="24" fill="#D8F0F8"/>
   <g transform="translate(342.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#1B4332"/>
-    <use href="#dhal-dot" fill="#1B4332"/>
+    <use href="#dhal-body" fill="#063547"/>
+    <use href="#dhal-dot" fill="#063547"/>
   </g>
-  <text x="372" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#374C42">Themed (API 33+)</text>
+  <text x="372" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Themed (API 33+)</text>
 
   <!-- Dark Mode Icon -->
-  <rect x="454" y="344" width="96" height="96" rx="24" fill="#16201C" stroke="#2E4239" stroke-width="1.5"/>
+  <rect x="454" y="344" width="96" height="96" rx="24" fill="#101D26" stroke="#203442" stroke-width="1.5"/>
   <g transform="translate(472.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#74C69D"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-body" fill="#4DC4E0"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="502" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#374C42">Dark Surface</text>
+  <text x="502" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Dark Surface</text>
 
   <!-- One-color white on black -->
-  <rect x="584" y="344" width="96" height="96" rx="24" fill="#13211B"/>
+  <rect x="584" y="344" width="96" height="96" rx="24" fill="#0F2530"/>
   <g transform="translate(602.3, 362.1) scale(0.235)">
     <use href="#dhal-body" fill="#FFFFFF"/>
     <use href="#dhal-dot" fill="#FFFFFF"/>
   </g>
-  <text x="632" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#374C42">1-Color White</text>
+  <text x="632" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">1-Color White</text>
 
   <!-- Divider -->
-  <line x1="718" y1="342" x2="718" y2="448" stroke="#E2ECE6" stroke-width="1"/>
+  <line x1="718" y1="342" x2="718" y2="448" stroke="#E0EDF3" stroke-width="1"/>
 
   <!-- Scale Test Ladder -->
-  <text x="748" y="352" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6B7F75" letter-spacing="0.05em">SCALE TEST</text>
+  <text x="748" y="352" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#68808C" letter-spacing="0.05em">SCALE TEST</text>
 
-  <rect x="748" y="370" width="48" height="48" rx="11" fill="#2D6A4F"/>
+  <rect x="748" y="370" width="48" height="48" rx="11" fill="#0B7091"/>
   <g transform="translate(756.7, 378.5) scale(0.12)">
     <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="772" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6B7F75">48px</text>
+  <text x="772" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">48px</text>
 
-  <rect x="822" y="382" width="24" height="24" rx="6" fill="#2D6A4F"/>
+  <rect x="822" y="382" width="24" height="24" rx="6" fill="#0B7091"/>
   <g transform="translate(826.3, 386.2) scale(0.06)">
     <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="834" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6B7F75">24px</text>
+  <text x="834" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">24px</text>
 
-  <rect x="874" y="386" width="16" height="16" rx="4" fill="#2D6A4F"/>
+  <rect x="874" y="386" width="16" height="16" rx="4" fill="#0B7091"/>
   <g transform="translate(876.9, 388.8) scale(0.04)">
     <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#B7E4C7"/>
+    <use href="#dhal-dot" fill="#7AD8EC"/>
   </g>
-  <text x="882" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6B7F75">16px</text>
+  <text x="882" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">16px</text>
 
   <!-- Clear space mini diagram -->
-  <rect x="926" y="362" width="90" height="66" rx="8" fill="#F7FAF8" stroke="#9AB0A5" stroke-width="1" stroke-dasharray="3 3"/>
-  <rect x="945" y="375" width="52" height="40" rx="4" fill="#D8F3DC" fill-opacity="0.45"/>
+  <rect x="926" y="362" width="90" height="66" rx="8" fill="#F5FAFC" stroke="#8FAAB8" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="945" y="375" width="52" height="40" rx="4" fill="#D8F0F8" fill-opacity="0.55"/>
   <g transform="translate(949, 375) scale(0.16)">
-    <use href="#dhal-body" fill="#2D6A4F"/>
-    <use href="#dhal-dot" fill="#40916C"/>
+    <use href="#dhal-body" fill="#0B7091"/>
+    <use href="#dhal-dot" fill="#189AB4"/>
   </g>
-  <text x="971" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6B7F75">Clear space ≥ 1× dot</text>
+  <text x="971" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#68808C">Clear space ≥ 1× dot</text>
 
   <!-- ==================== ROW 3: LIGHT & DARK THEME PREVIEW ==================== -->
   <!-- Light Mode Mini UI -->
-  <rect x="36" y="494" width="492" height="174" rx="18" fill="#F7FAF8" stroke="#C5D6CC" stroke-width="1"/>
+  <rect x="36" y="494" width="492" height="174" rx="18" fill="#F5FAFC" stroke="#B8CFD9" stroke-width="1"/>
   <g transform="translate(56, 514)">
-    <rect width="26" height="26" rx="7" fill="#2D6A4F"/>
+    <rect width="26" height="26" rx="7" fill="#0B7091"/>
     <g transform="translate(4.8, 4.6) scale(0.065)">
       <use href="#dhal-body" fill="#FFFFFF"/>
-      <use href="#dhal-dot" fill="#B7E4C7"/>
+      <use href="#dhal-dot" fill="#7AD8EC"/>
     </g>
-    <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#13211B">Zikir · Light Mode</text>
+    <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2530">Zikir · Light Mode</text>
     <!-- Theme switcher pill -->
-    <rect x="336" y="0" width="116" height="26" rx="13" fill="#EAF2ED"/>
-    <rect x="338" y="2" width="56" height="22" rx="11" fill="#2D6A4F"/>
+    <rect x="336" y="0" width="116" height="26" rx="13" fill="#E9F3F7"/>
+    <rect x="338" y="2" width="56" height="22" rx="11" fill="#0B7091"/>
     <text x="366" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Light</text>
-    <text x="422" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#4A5E54">Dark</text>
+    <text x="422" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#4E6570">Dark</text>
   </g>
-  <rect x="56" y="556" width="452" height="70" rx="14" fill="#FFFFFF" stroke="#DCE8E1" stroke-width="1"/>
-  <text x="74" y="582" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#40916C">NEXT PRAYER · HANAFĪ</text>
-  <text x="74" y="608" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#13211B">Asr · 04:08 PM</text>
-  <rect x="384" y="576" width="106" height="30" rx="15" fill="#D8F3DC"/>
-  <text x="437" y="595" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0F3524">Dhaka · GPS</text>
-  <text x="58" y="650" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#4A5E54">Bangla · English · Hijri (-1 / 0 / +1 offset) · Bg #F7FAF8 · Surface #FFFFFF</text>
+  <rect x="56" y="556" width="452" height="70" rx="14" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+  <text x="74" y="582" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#189AB4">NEXT PRAYER · HANAFĪ</text>
+  <text x="74" y="608" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F2530">Asr · 04:08 PM</text>
+  <rect x="384" y="576" width="106" height="30" rx="15" fill="#D8F0F8"/>
+  <text x="437" y="595" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#063547">Dhaka · GPS</text>
+  <text x="58" y="650" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#4E6570">Bangla · English · Hijri (-1 / 0 / +1 offset) · Bg #F5FAFC · Surface #FFFFFF</text>
 
   <!-- Dark Mode Mini UI -->
-  <rect x="552" y="494" width="492" height="174" rx="18" fill="#101714" stroke="#2E4239" stroke-width="1"/>
+  <rect x="552" y="494" width="492" height="174" rx="18" fill="#0A131A" stroke="#203442" stroke-width="1"/>
   <g transform="translate(572, 514)">
-    <rect width="26" height="26" rx="7" fill="#1D4231"/>
+    <rect width="26" height="26" rx="7" fill="#123E52"/>
     <g transform="translate(4.8, 4.6) scale(0.065)">
-      <use href="#dhal-body" fill="#74C69D"/>
-      <use href="#dhal-dot" fill="#B7E4C7"/>
+      <use href="#dhal-body" fill="#4DC4E0"/>
+      <use href="#dhal-dot" fill="#7AD8EC"/>
     </g>
-    <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#EDF5F0">Zikir · Dark Mode</text>
+    <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E6F2F7">Zikir · Dark Mode</text>
     <!-- Theme switcher pill -->
-    <rect x="336" y="0" width="116" height="26" rx="13" fill="#1E2C26"/>
-    <rect x="394" y="2" width="56" height="22" rx="11" fill="#74C69D"/>
-    <text x="366" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#9AB0A5">Light</text>
-    <text x="422" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#0A291C">Dark</text>
+    <rect x="336" y="0" width="116" height="26" rx="13" fill="#182A36"/>
+    <rect x="394" y="2" width="56" height="22" rx="11" fill="#4DC4E0"/>
+    <text x="366" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#8FAAB8">Light</text>
+    <text x="422" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#032D3A">Dark</text>
   </g>
-  <rect x="572" y="556" width="452" height="70" rx="14" fill="#16201C" stroke="#2E4239" stroke-width="1"/>
-  <text x="590" y="582" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#B7E4C7">NEXT PRAYER · HANAFĪ</text>
-  <text x="590" y="608" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#EDF5F0">Asr · 04:08 PM</text>
-  <rect x="900" y="576" width="106" height="30" rx="15" fill="#1D4231"/>
-  <text x="953" y="595" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#D8F3DC">Dhaka · GPS</text>
-  <text x="574" y="650" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#9AB0A5">System / Light / Dark switch via DataStore · Bg #101714 · Surface #16201C</text>
+  <rect x="572" y="556" width="452" height="70" rx="14" fill="#101D26" stroke="#203442" stroke-width="1"/>
+  <text x="590" y="582" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#7AD8EC">NEXT PRAYER · HANAFĪ</text>
+  <text x="590" y="608" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#E6F2F7">Asr · 04:08 PM</text>
+  <rect x="900" y="576" width="106" height="30" rx="15" fill="#123E52"/>
+  <text x="953" y="595" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#C5EEF9">Dhaka · GPS</text>
+  <text x="574" y="650" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#8FAAB8">System / Light / Dark switch via DataStore · Bg #0A131A · Surface #101D26</text>
 
   <!-- ==================== PALETTE STRIP ==================== -->
-  <rect x="36" y="684" width="1008" height="56" rx="14" fill="#FFFFFF" stroke="#D5E3DB" stroke-width="1"/>
+  <rect x="36" y="684" width="1008" height="56" rx="14" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
   <g transform="translate(56, 712)">
-    <circle cx="8" cy="0" r="10" fill="#2D6A4F"/>
-    <text x="24" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Primary</text>
-    <text x="24" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#2D6A4F</text>
+    <circle cx="8" cy="0" r="10" fill="#0B7091"/>
+    <text x="24" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Primary</text>
+    <text x="24" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#0B7091</text>
 
-    <circle cx="146" cy="0" r="10" fill="#40916C"/>
-    <text x="162" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Secondary</text>
-    <text x="162" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#40916C</text>
+    <circle cx="146" cy="0" r="10" fill="#189AB4"/>
+    <text x="162" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Secondary</text>
+    <text x="162" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#189AB4</text>
 
-    <circle cx="284" cy="0" r="10" fill="#D8F3DC" stroke="#B7DEC0" stroke-width="1"/>
-    <text x="300" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Container</text>
-    <text x="300" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#D8F3DC</text>
+    <circle cx="284" cy="0" r="10" fill="#D8F0F8" stroke="#B8CFD9" stroke-width="1"/>
+    <text x="300" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Container</text>
+    <text x="300" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#D8F0F8</text>
 
-    <circle cx="422" cy="0" r="10" fill="#F7FAF8" stroke="#C5D6CC" stroke-width="1"/>
-    <text x="438" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Light Bg</text>
-    <text x="438" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#F7FAF8</text>
+    <circle cx="422" cy="0" r="10" fill="#F5FAFC" stroke="#B8CFD9" stroke-width="1"/>
+    <text x="438" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Light Bg</text>
+    <text x="438" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#F5FAFC</text>
 
-    <circle cx="560" cy="0" r="10" fill="#74C69D"/>
-    <text x="576" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Dark Pri</text>
-    <text x="576" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#74C69D</text>
+    <circle cx="560" cy="0" r="10" fill="#4DC4E0"/>
+    <text x="576" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Dark Pri</text>
+    <text x="576" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#4DC4E0</text>
 
-    <circle cx="698" cy="0" r="10" fill="#B7E4C7"/>
-    <text x="714" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Dark Sec</text>
-    <text x="714" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#B7E4C7</text>
+    <circle cx="698" cy="0" r="10" fill="#7AD8EC"/>
+    <text x="714" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Dark Sec</text>
+    <text x="714" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#7AD8EC</text>
 
-    <circle cx="836" cy="0" r="10" fill="#101714"/>
-    <text x="852" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#13211B">Dark Bg</text>
-    <text x="852" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4A5E54">#101714</text>
+    <circle cx="836" cy="0" r="10" fill="#0A131A"/>
+    <text x="852" y="-2" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F2530">Dark Bg</text>
+    <text x="852" y="10" font-family="ui-monospace, monospace" font-size="9.5" fill="#4E6570">#0A131A</text>
   </g>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 144" width="480" height="144"
      role="img" aria-labelledby="title">
   <title id="title">Zikir wordmark (light mode)</title>
-  <g id="wordmark" fill="#2D6A4F" fill-rule="evenodd" transform="translate(-225.9, -56)">
+  <g id="wordmark" fill="#0B7091" fill-rule="evenodd" transform="translate(-225.9, -56)">
     <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
     <path d="M 382 80 H 400 V 176 H 382 Z"/>
     <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>

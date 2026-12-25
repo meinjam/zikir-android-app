@@ -69,7 +69,7 @@ internal val KEY_WIDGET_REFRESH_TICK = longPreferencesKey("widget_refresh_tick")
 private val WhiteText = ColorProvider(Color.White)
 private val WhiteText90 = ColorProvider(Color(0xE6FFFFFF))
 private val WhiteText82 = ColorProvider(Color(0xD1FFFFFF))
-private val ForbiddenWidgetRed = ColorProvider(Color(0xFFFF8A8A))
+private val ForbiddenWidgetRed = ColorProvider(Color(0xFFFF9490))
 
 private data class WidgetSnapshot(
     val language: AppLanguage,

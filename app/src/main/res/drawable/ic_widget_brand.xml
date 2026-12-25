@@ -5,8 +5,8 @@
             <corners android:radius="11dp" />
             <gradient
                 android:angle="270"
-                android:startColor="#40916C"
-                android:endColor="#1B4332"
+                android:startColor="#189AB4"
+                android:endColor="#084C63"
                 android:type="linear" />
         </shape>
     </item>
@@ -24,7 +24,7 @@
                 android:fillColor="#FFFFFFFF"
                 android:pathData="M134,94 L191.1,151.1 A44,44 0 0,1 160,226 L44,226 L80,190 L160,190 A8,8 0 0,0 165.7,176.3 L108.5,119.5 Z" />
             <path
-                android:fillColor="#FFD8F3DC"
+                android:fillColor="#FFD8F0F8"
                 android:pathData="M164,30 L190,56 L164,82 L138,56 Z" />
         </vector>
     </item>
