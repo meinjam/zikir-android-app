@@ -573,7 +573,7 @@ private fun ReferenceModalDialog(
                     color = accentColor,
                     fontSize = 19.sp,
                     lineHeight = 30.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -887,7 +887,7 @@ private fun ArcCountdownGauge(
                             color = if (isForbidden) ForbiddenHeroRed else Color.White,
                             fontSize = 23.sp,
                             lineHeight = 32.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
                             maxLines = 1
                         )
@@ -898,7 +898,7 @@ private fun ArcCountdownGauge(
                         color = if (displayedEntry.second) ForbiddenHeroRed else Color.White,
                         fontSize = 23.sp,
                         lineHeight = 32.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
                         maxLines = 1
                     )
@@ -1184,7 +1184,7 @@ private fun ForbiddenTimesCard(
                 text = strings.forbiddenTimesTitle,
                 style = MaterialTheme.typography.titleMedium,
                 lineHeight = 26.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 color = titleColor
             )
             Text(
@@ -1278,7 +1278,7 @@ private fun NaflTimesCard(
                 text = strings.naflTimesTitle,
                 style = MaterialTheme.typography.titleMedium,
                 lineHeight = 26.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(

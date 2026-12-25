@@ -68,7 +68,7 @@ import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.components.SegmentedOptionRow
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
-import com.zikir.app.ui.theme.SolaimanLipiFont
+import com.zikir.app.ui.theme.BanglaFont
 import com.zikir.app.ui.theme.ThemeMode
 
 private val NOTIFIABLE_PRAYERS = listOf(
@@ -274,7 +274,7 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "${strings.pronunciationLabel}: আলহামদু লিল্লাহি রাব্বিল আলামীন।",
-                                fontFamily = SolaimanLipiFont,
+                                fontFamily = BanglaFont,
                                 fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
                                 lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
                                 color = MaterialTheme.colorScheme.primary
@@ -283,7 +283,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।",
-                            fontFamily = SolaimanLipiFont,
+                            fontFamily = BanglaFont,
                             fontSize = settings.translationFontSizeSp.sp,
                             lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
                             color = MaterialTheme.colorScheme.onSurface

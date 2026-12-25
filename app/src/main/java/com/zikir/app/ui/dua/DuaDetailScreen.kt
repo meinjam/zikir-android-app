@@ -41,7 +41,7 @@ import com.zikir.app.ui.components.RepeatCounterCard
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
-import com.zikir.app.ui.theme.SolaimanLipiFont
+import com.zikir.app.ui.theme.BanglaFont
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,7 +103,7 @@ fun DuaDetailScreen(
                     if (settings.showBanglaPronunciation && dua.bnPronunciation.isNotBlank()) {
                         Text(
                             text = dua.bnPronunciation,
-                            fontFamily = SolaimanLipiFont,
+                            fontFamily = BanglaFont,
                             fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
                             lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
                             color = MaterialTheme.colorScheme.primary
@@ -112,7 +112,7 @@ fun DuaDetailScreen(
                     }
                     Text(
                         text = dua.bn,
-                        fontFamily = SolaimanLipiFont,
+                        fontFamily = BanglaFont,
                         fontSize = settings.translationFontSizeSp.sp,
                         lineHeight = (settings.translationFontSizeSp * 1.5f).sp,
                         color = MaterialTheme.colorScheme.onSurface

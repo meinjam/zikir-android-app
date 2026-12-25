@@ -27,7 +27,7 @@ fun ZikirTheme(
     }
 
     val colorScheme = if (darkTheme) ZikirDarkColorScheme else ZikirLightColorScheme
-    val typography = zikirTypography(if (useBanglaFont) SolaimanLipiFont else PlusJakartaFont)
+    val typography = zikirTypography(if (useBanglaFont) BanglaFont else PlusJakartaFont)
 
     val view = LocalView.current
     if (!view.isInEditMode) {

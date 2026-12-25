@@ -46,8 +46,8 @@ import com.zikir.app.data.model.DuaCategory
 import com.zikir.app.data.model.DuaItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.i18n.LocalAppStrings
+import com.zikir.app.ui.theme.BanglaFont
 import com.zikir.app.ui.theme.IndoPakFont
-import com.zikir.app.ui.theme.SolaimanLipiFont
 
 @Composable
 fun DuaCategoryListScreen(
@@ -309,7 +309,7 @@ private fun DuaRowCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = dua.bnPronunciation,
-                        fontFamily = SolaimanLipiFont,
+                        fontFamily = BanglaFont,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                         maxLines = 1,

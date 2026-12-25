@@ -46,7 +46,7 @@ import com.zikir.app.ui.components.ArabicText
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
-import com.zikir.app.ui.theme.SolaimanLipiFont
+import com.zikir.app.ui.theme.BanglaFont
 
 private const val BISMILLAH_AR = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
 
@@ -160,7 +160,7 @@ fun SurahDetailScreen(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = "বিসমিল্লাহির রাহমানির রাহীম",
-                                    fontFamily = SolaimanLipiFont,
+                                    fontFamily = BanglaFont,
                                     fontSize = (settings.translationFontSizeSp - 2f).coerceAtLeast(13f).sp,
                                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
                                     textAlign = TextAlign.Center
@@ -201,7 +201,7 @@ fun SurahDetailScreen(
                     if (settings.showBanglaPronunciation && ayah.bnPronunciation.isNotBlank()) {
                         Text(
                             text = ayah.bnPronunciation,
-                            fontFamily = SolaimanLipiFont,
+                            fontFamily = BanglaFont,
                             fontSize = (settings.translationFontSizeSp - 0.5f).coerceAtLeast(13f).sp,
                             lineHeight = (settings.translationFontSizeSp * 1.45f).sp,
                             color = MaterialTheme.colorScheme.primary
@@ -210,7 +210,7 @@ fun SurahDetailScreen(
                     }
                     Text(
                         text = ayah.bn,
-                        fontFamily = SolaimanLipiFont,
+                        fontFamily = BanglaFont,
                         fontSize = settings.translationFontSizeSp.sp,
                         lineHeight = (settings.translationFontSizeSp * 1.5f).sp,
                         color = MaterialTheme.colorScheme.onSurface
