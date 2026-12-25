@@ -154,7 +154,8 @@ fun SurahDetailScreen(
                                 text = BISMILLAH_AR,
                                 fontSizeSp = (settings.arabicFontSizeSp - 2f).coerceAtLeast(22f),
                                 color = MaterialTheme.colorScheme.primary,
-                                textAlign = TextAlign.Center
+                                textAlign = TextAlign.Center,
+                                tajweedEnabled = settings.tajweedColorEnabled
                             )
                             if (settings.showBanglaPronunciation) {
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -195,7 +196,8 @@ fun SurahDetailScreen(
                     ArabicText(
                         text = ayah.ar,
                         fontSizeSp = settings.arabicFontSizeSp,
-                        textAlign = TextAlign.Right
+                        textAlign = TextAlign.Right,
+                        tajweedEnabled = settings.tajweedColorEnabled
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     if (settings.showBanglaPronunciation && ayah.bnPronunciation.isNotBlank()) {

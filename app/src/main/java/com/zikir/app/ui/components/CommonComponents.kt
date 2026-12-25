@@ -17,18 +17,45 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zikir.app.data.engine.TajweedEngine
+import com.zikir.app.data.engine.TajweedRule
 import com.zikir.app.ui.theme.IndoPakFont
+import com.zikir.app.ui.theme.TajweedGhunnahDark
+import com.zikir.app.ui.theme.TajweedGhunnahLight
+import com.zikir.app.ui.theme.TajweedIdghamGhunnahDark
+import com.zikir.app.ui.theme.TajweedIdghamGhunnahLight
+import com.zikir.app.ui.theme.TajweedIdghamNoGhunnahDark
+import com.zikir.app.ui.theme.TajweedIdghamNoGhunnahLight
+import com.zikir.app.ui.theme.TajweedIkhfaDark
+import com.zikir.app.ui.theme.TajweedIkhfaLight
+import com.zikir.app.ui.theme.TajweedIqlabDark
+import com.zikir.app.ui.theme.TajweedIqlabLight
+import com.zikir.app.ui.theme.TajweedQalqalahDark
+import com.zikir.app.ui.theme.TajweedQalqalahLight
+
+fun tajweedRuleColor(rule: TajweedRule, isDark: Boolean): Color = when (rule) {
+    TajweedRule.GHUNNAH -> if (isDark) TajweedGhunnahDark else TajweedGhunnahLight
+    TajweedRule.IKHFA -> if (isDark) TajweedIkhfaDark else TajweedIkhfaLight
+    TajweedRule.IDGHAM_GHUNNAH -> if (isDark) TajweedIdghamGhunnahDark else TajweedIdghamGhunnahLight
+    TajweedRule.IDGHAM_NO_GHUNNAH -> if (isDark) TajweedIdghamNoGhunnahDark else TajweedIdghamNoGhunnahLight
+    TajweedRule.IQLAB -> if (isDark) TajweedIqlabDark else TajweedIqlabLight
+    TajweedRule.QALQALAH -> if (isDark) TajweedQalqalahDark else TajweedQalqalahLight
+}
 
 @Composable
 fun ArabicText(
@@ -36,20 +63,48 @@ fun ArabicText(
     fontSizeSp: Float,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
-    textAlign: TextAlign = TextAlign.Right
+    textAlign: TextAlign = TextAlign.Right,
+    tajweedEnabled: Boolean = false
 ) {
     val size: TextUnit = fontSizeSp.sp
     val lineHeight: TextUnit = (fontSizeSp * 2.15f).sp
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Text(
-            text = text,
-            modifier = modifier.fillMaxWidth(),
-            fontFamily = IndoPakFont,
-            fontSize = size,
-            lineHeight = lineHeight,
-            color = color,
-            textAlign = textAlign
-        )
+        if (tajweedEnabled) {
+            val annotated = remember(text, isDark) {
+                val spans = TajweedEngine.analyze(text)
+                buildAnnotatedString {
+                    append(text)
+                    for (span in spans) {
+                        addStyle(
+                            style = SpanStyle(color = tajweedRuleColor(span.rule, isDark)),
+                            start = span.start,
+                            end = span.end
+                        )
+                    }
+                }
+            }
+            Text(
+                text = annotated,
+                modifier = modifier.fillMaxWidth(),
+                fontFamily = IndoPakFont,
+                fontSize = size,
+                lineHeight = lineHeight,
+                color = color,
+                textAlign = textAlign
+            )
+        } else {
+            Text(
+                text = text,
+                modifier = modifier.fillMaxWidth(),
+                fontFamily = IndoPakFont,
+                fontSize = size,
+                lineHeight = lineHeight,
+                color = color,
+                textAlign = textAlign
+            )
+        }
     }
 }
 

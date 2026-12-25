@@ -40,6 +40,7 @@ data class UserSettings(
     val showBanglaPronunciation: Boolean = true,
     val showEnglishTranslation: Boolean = false,
     val showRepeatCounter: Boolean = true,
+    val tajweedColorEnabled: Boolean = true,
     val arabicFontSizeSp: Float = 30f,
     val translationFontSizeSp: Float = 17f,
     val locationSource: LocationSource = LocationSource.DISTRICT,

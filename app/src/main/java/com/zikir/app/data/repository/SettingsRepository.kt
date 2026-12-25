@@ -31,6 +31,7 @@ class SettingsRepository(private val context: Context) {
         val SHOW_BANGLA_PRONUNCIATION = booleanPreferencesKey("show_bangla_pronunciation")
         val SHOW_ENGLISH_TRANSLATION = booleanPreferencesKey("show_english_translation")
         val SHOW_REPEAT_COUNTER = booleanPreferencesKey("show_repeat_counter")
+        val TAJWEED_COLOR_ENABLED = booleanPreferencesKey("tajweed_color_enabled")
         val ARABIC_FONT_SIZE = floatPreferencesKey("arabic_font_size")
         val TRANSLATION_FONT_SIZE = floatPreferencesKey("translation_font_size")
         val LOCATION_SOURCE = stringPreferencesKey("location_source")
@@ -76,6 +77,7 @@ class SettingsRepository(private val context: Context) {
             showBanglaPronunciation = prefs[Keys.SHOW_BANGLA_PRONUNCIATION] ?: true,
             showEnglishTranslation = prefs[Keys.SHOW_ENGLISH_TRANSLATION] ?: false,
             showRepeatCounter = prefs[Keys.SHOW_REPEAT_COUNTER] ?: true,
+            tajweedColorEnabled = prefs[Keys.TAJWEED_COLOR_ENABLED] ?: true,
             arabicFontSizeSp = (prefs[Keys.ARABIC_FONT_SIZE] ?: 30f).coerceIn(22f, 40f),
             translationFontSizeSp = (prefs[Keys.TRANSLATION_FONT_SIZE] ?: 17f).coerceIn(14f, 24f),
             locationSource = locSource,
@@ -109,6 +111,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setShowRepeatCounter(show: Boolean) {
         context.zikirDataStore.edit { it[Keys.SHOW_REPEAT_COUNTER] = show }
+    }
+
+    suspend fun setTajweedColorEnabled(enabled: Boolean) {
+        context.zikirDataStore.edit { it[Keys.TAJWEED_COLOR_ENABLED] = enabled }
     }
 
     suspend fun setArabicFontSizeSp(size: Float) {

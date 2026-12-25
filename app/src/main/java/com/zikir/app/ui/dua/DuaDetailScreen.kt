@@ -97,7 +97,8 @@ fun DuaDetailScreen(
                     ArabicText(
                         text = dua.ar,
                         fontSizeSp = settings.arabicFontSizeSp,
-                        textAlign = TextAlign.Right
+                        textAlign = TextAlign.Right,
+                        tajweedEnabled = settings.tajweedColorEnabled
                     )
                     Spacer(modifier = Modifier.height(18.dp))
                     if (settings.showBanglaPronunciation && dua.bnPronunciation.isNotBlank()) {

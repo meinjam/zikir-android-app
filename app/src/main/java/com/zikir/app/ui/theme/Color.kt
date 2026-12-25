@@ -63,6 +63,20 @@ val ForbiddenTitleDark = Color(0xFFFF9490)
 val ForbiddenPillBgDark = Color(0xFF2E1A1B)
 val ForbiddenHeroRed = Color(0xFFFF9490)
 
+// Color-coded Tajweed semantic palette (verified for contrast on Light #FFFFFF & Dark #101D26)
+val TajweedGhunnahLight = Color(0xFFC25E00)
+val TajweedGhunnahDark = Color(0xFFFB923C)
+val TajweedIkhfaLight = Color(0xFF1D6CE0)
+val TajweedIkhfaDark = Color(0xFF60A5FA)
+val TajweedIdghamGhunnahLight = Color(0xFF15803D)
+val TajweedIdghamGhunnahDark = Color(0xFF4ADE80)
+val TajweedIdghamNoGhunnahLight = Color(0xFF768791)
+val TajweedIdghamNoGhunnahDark = Color(0xFF7C93A1)
+val TajweedIqlabLight = Color(0xFF7C3AED)
+val TajweedIqlabDark = Color(0xFFC084FC)
+val TajweedQalqalahLight = Color(0xFFCC2936)
+val TajweedQalqalahDark = Color(0xFFF87171)
+
 val ZikirLightColorScheme = lightColorScheme(
     primary = OceanPrimaryLight,
     onPrimary = OceanOnPrimaryLight,

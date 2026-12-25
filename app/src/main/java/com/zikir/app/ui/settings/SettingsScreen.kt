@@ -5,8 +5,10 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,6 +51,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -58,6 +63,7 @@ import androidx.core.content.ContextCompat
 import com.zikir.app.R
 import com.zikir.app.data.engine.LocationHelper
 import com.zikir.app.data.engine.NumberFormatter
+import com.zikir.app.data.engine.TajweedRule
 import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.District
 import com.zikir.app.data.model.HijriTransition
@@ -66,6 +72,7 @@ import com.zikir.app.data.model.PrayerName
 import com.zikir.app.ui.components.ArabicText
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.components.SegmentedOptionRow
+import com.zikir.app.ui.components.tajweedRuleColor
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
 import com.zikir.app.ui.theme.BanglaFont
@@ -207,6 +214,83 @@ fun SettingsScreen(
                     checked = settings.showRepeatCounter,
                     onCheckedChange = viewModel::setShowRepeatCounter
                 )
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                )
+                ToggleRow(
+                    title = strings.showTajweedColors,
+                    checked = settings.tajweedColorEnabled,
+                    onCheckedChange = viewModel::setTajweedColorEnabled
+                )
+                if (settings.tajweedColorEnabled) {
+                    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+                    val legendItems = listOf(
+                        TajweedRule.GHUNNAH to strings.tajweedGhunnah,
+                        TajweedRule.IKHFA to strings.tajweedIkhfa,
+                        TajweedRule.IDGHAM_GHUNNAH to strings.tajweedIdghamGhunnah,
+                        TajweedRule.IDGHAM_NO_GHUNNAH to strings.tajweedIdghamNoGhunnah,
+                        TajweedRule.IQLAB to strings.tajweedIqlab,
+                        TajweedRule.QALQALAH to strings.tajweedQalqalah
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = strings.tajweedLegendTitle,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            legendItems.chunked(2).forEach { pair ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    pair.forEach { (rule, label) ->
+                                        Row(
+                                            modifier = Modifier.weight(1f),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(9.dp)
+                                                    .clip(CircleShape)
+                                                    .background(tajweedRuleColor(rule, isDark))
+                                            )
+                                            Text(
+                                                text = label,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                    if (pair.size == 1) {
+                                        Spacer(modifier = Modifier.weight(1f))
+                                    }
+                                }
+                            }
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+                            )
+                            ArabicText(
+                                text = "مِنَّا  •  اَنْتَ  •  سِنَةٌ وَّلَا  •  يَلِدْ",
+                                fontSizeSp = 22f,
+                                textAlign = TextAlign.Center,
+                                tajweedEnabled = true
+                            )
+                        }
+                    }
+                }
             }
         }
 
@@ -268,7 +352,8 @@ fun SettingsScreen(
                         ArabicText(
                             text = "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
                             fontSizeSp = settings.arabicFontSizeSp,
-                            textAlign = TextAlign.Right
+                            textAlign = TextAlign.Right,
+                            tajweedEnabled = settings.tajweedColorEnabled
                         )
                         if (settings.showBanglaPronunciation) {
                             Spacer(modifier = Modifier.height(6.dp))

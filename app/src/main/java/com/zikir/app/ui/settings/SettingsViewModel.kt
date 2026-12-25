@@ -80,6 +80,10 @@ class SettingsViewModel(
         settingsRepository.setShowRepeatCounter(show)
     }
 
+    fun setTajweedColorEnabled(enabled: Boolean) = viewModelScope.launch {
+        settingsRepository.setTajweedColorEnabled(enabled)
+    }
+
     fun setArabicFontSize(sizeSp: Float) = viewModelScope.launch {
         settingsRepository.setArabicFontSizeSp(sizeSp)
     }
