@@ -3,19 +3,15 @@
     android:height="32dp"
     android:viewportWidth="32"
     android:viewportHeight="32">
-    <!-- Soft warm outer aura -->
+    <!-- Clean luminous sun core (transparent background, no circular disc) -->
     <path
-        android:fillColor="#35FFE082"
-        android:pathData="M16,3a13,13 0,1 0,0.01 0z" />
-    <!-- Sun core -->
-    <path
-        android:fillColor="#F5FFF3C4"
-        android:pathData="M16,9.5a6.5,6.5 0,1 0,0.01 0z" />
-    <!-- Crisp rays -->
+        android:fillColor="#FFFFF3C4"
+        android:pathData="M16,9.8a6.2,6.2 0,1 0,0.01 0z" />
+    <!-- 8 crisp rounded rays -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#E0FFF3C4"
-        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFF3C4"
+        android:strokeWidth="2.1"
         android:strokeLineCap="round"
-        android:pathData="M16,4.2v2.2M16,25.6v2.2M4.2,16h2.2M25.6,16h2.2M7.6,7.6l1.6,1.6M22.8,22.8l1.6,1.6M24.4,7.6l-1.6,1.6M9.2,22.8l-1.6,1.6" />
+        android:pathData="M16,3.8v2.6M16,25.6v2.6M3.8,16h2.6M25.6,16h2.6M7.4,7.4l1.9,1.9M22.7,22.7l1.9,1.9M24.6,7.4l-1.9,1.9M9.3,22.7l-1.9,1.9" />
 </vector>

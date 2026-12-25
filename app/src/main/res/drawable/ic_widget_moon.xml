@@ -3,16 +3,15 @@
     android:height="32dp"
     android:viewportWidth="32"
     android:viewportHeight="32">
-    <!-- Soft outer glow -->
+    <!-- Clean crescent moon (transparent background, no circular disc) -->
     <path
-        android:fillColor="#30FFF8E1"
-        android:pathData="M16,2a14,14 0,1 0,0.01 0z" />
-    <!-- Smooth cream crescent moon -->
+        android:fillColor="#F5FFF8E1"
+        android:pathData="M23.5,19.4A9.6,9.6 0,0 1,13.4 9.3a9.6,9.6 0,1 0,10.1 10.1z" />
+    <!-- Two tiny 4-point sparkles -->
     <path
-        android:fillColor="#F2FFF8E1"
-        android:pathData="M23.2,18.8A9.5,9.5 0,0 1,13.2 8.8a9.5,9.5 0,1 0,10 10z" />
-    <!-- Crisp star -->
+        android:fillColor="#F0FFF8E1"
+        android:pathData="M21.2,7.2l0.7,1.9 1.9,0.7 -1.9,0.7 -0.7,1.9 -0.7,-1.9 -1.9,-0.7 1.9,-0.7z" />
     <path
-        android:fillColor="#E6FFF8E1"
-        android:pathData="M21.5,8.5l0.7,1.8 1.8,0.7 -1.8,0.7 -0.7,1.8 -0.7,-1.8 -1.8,-0.7 1.8,-0.7z" />
+        android:fillColor="#D9FFF8E1"
+        android:pathData="M25.4,12.2l0.4,1.1 1.1,0.4 -1.1,0.4 -0.4,1.1 -0.4,-1.1 -1.1,-0.4 1.1,-0.4z" />
 </vector>

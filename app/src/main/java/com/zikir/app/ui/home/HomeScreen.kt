@@ -290,15 +290,16 @@ fun HomeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(20.dp),
-                                color = Color.White.copy(alpha = 0.15f),
+                                shape = CircleShape,
+                                color = Color.White.copy(alpha = 0.16f),
                                 modifier = Modifier
-                                    .weight(0.40f, fill = false)
-                                    .clip(RoundedCornerShape(20.dp))
+                                    .height(34.dp)
+                                    .weight(0.36f, fill = false)
+                                    .clip(CircleShape)
                                     .clickable { onOpenLocationSettings() }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -314,7 +315,7 @@ fun HomeScreen(
                                         text = state.locationLabel,
                                         color = Color.White,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
+                                        fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -333,12 +334,14 @@ fun HomeScreen(
                                     state.language
                                 )
                                 Surface(
-                                    shape = RoundedCornerShape(20.dp),
-                                    color = Color.White.copy(alpha = 0.15f),
-                                    modifier = Modifier.weight(0.60f, fill = true)
+                                    shape = CircleShape,
+                                    color = Color.White.copy(alpha = 0.16f),
+                                    modifier = Modifier
+                                        .height(34.dp)
+                                        .weight(0.64f, fill = true)
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                        modifier = Modifier.padding(horizontal = 12.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center
                                     ) {
@@ -346,32 +349,51 @@ fun HomeScreen(
                                             painter = painterResource(R.drawable.ic_sunrise),
                                             contentDescription = null,
                                             tint = Color.White.copy(alpha = 0.92f),
-                                            modifier = Modifier.size(14.dp)
+                                            modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text(
-                                            text = "${strings.sunrise}: $sunriseText",
-                                            color = Color.White,
-                                            fontSize = 11.sp,
+                                            text = "${strings.sunrise}: ",
+                                            color = Color.White.copy(alpha = 0.85f),
+                                            fontSize = 11.5.sp,
                                             maxLines = 1,
                                             softWrap = false
                                         )
                                         Text(
-                                            text = " | ",
-                                            color = Color.White.copy(alpha = 0.45f),
-                                            fontSize = 11.sp
+                                            text = sunriseText,
+                                            color = Color.White,
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            softWrap = false
                                         )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .width(1.dp)
+                                                .height(14.dp)
+                                                .background(Color.White.copy(alpha = 0.35f))
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
                                         Icon(
                                             painter = painterResource(R.drawable.ic_sunset),
                                             contentDescription = null,
                                             tint = Color.White.copy(alpha = 0.92f),
-                                            modifier = Modifier.size(14.dp)
+                                            modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text(
-                                            text = "${strings.sunset}: $sunsetText",
+                                            text = "${strings.sunset}: ",
+                                            color = Color.White.copy(alpha = 0.85f),
+                                            fontSize = 11.5.sp,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
+                                        Text(
+                                            text = sunsetText,
                                             color = Color.White,
-                                            fontSize = 11.sp,
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.Bold,
                                             maxLines = 1,
                                             softWrap = false
                                         )
@@ -950,7 +972,7 @@ private fun PrayerTrackerRow(
     }
 
     val rowBg = if (isActive) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.60f)
     } else {
         Color.Transparent
     }
@@ -976,7 +998,7 @@ private fun PrayerTrackerRow(
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,
-            tint = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(22.dp)
         )
         Spacer(modifier = Modifier.width(12.dp))
@@ -984,7 +1006,7 @@ private fun PrayerTrackerRow(
         Text(
             text = strings.prayerLabel(prayer, isFriday),
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
+            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
             color = contentColor,
             modifier = Modifier.weight(1f)
         )
