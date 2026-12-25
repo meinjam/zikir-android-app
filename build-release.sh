@@ -15,19 +15,35 @@ MODE="release"
 RUN_TESTS=1
 DO_INSTALL=1
 GRADLE_RAN=0
+GRADLE_PID=""
+WATCH_FIFO=""
 
 cleanup() {
+  if [ -n "$GRADLE_PID" ]; then
+    kill "$GRADLE_PID" 2>/dev/null || true
+    wait "$GRADLE_PID" 2>/dev/null || true
+    GRADLE_PID=""
+  fi
+  if [ -n "$WATCH_FIFO" ]; then
+    rm -f "$WATCH_FIFO"
+    WATCH_FIFO=""
+  fi
   if [ "$GRADLE_RAN" -eq 1 ]; then
     echo "==> Stopping Gradle daemon to free RAM..."
     ./gradlew --stop || true
   fi
 }
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 for arg in "$@"; do
   case "$arg" in
     --debug)
       MODE="debug"
+      ;;
+    --watch)
+      MODE="watch"
       ;;
     --no-install)
       DO_INSTALL=0
@@ -43,6 +59,7 @@ Build, verify, and optionally install Zikir APK.
 
 Options:
   --debug        Build/install Zikir Dev (debug APK) instead of signed release APK
+  --watch        Watch files, auto-install Zikir Dev via USB, and auto-launch on save
   --no-install   Build and verify only; skip adb install
   --skip-tests   Skip ./gradlew testDebugUnitTest
   -h, --help     Show this help message
@@ -72,6 +89,31 @@ if [ "$RUN_TESTS" -eq 1 ]; then
   TASKS+=("testDebugUnitTest")
 fi
 
+if [ "$MODE" = "watch" ]; then
+  if ! adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
+    echo "ERROR: No online ADB device found. Connect your phone with USB debugging enabled." >&2
+    exit 1
+  fi
+  echo "==> Watching for changes... Press Ctrl+C to stop."
+  WATCH_FIFO="$(mktemp -u "${TMPDIR:-/tmp}/zikir-watch.XXXXXX")"
+  mkfifo "$WATCH_FIFO"
+  GRADLE_RAN=1
+  ./gradlew -t installDebug --parallel >"$WATCH_FIFO" 2>&1 &
+  GRADLE_PID=$!
+  while IFS= read -r line; do
+    echo "$line"
+    case "$line" in
+      *"BUILD SUCCESSFUL"*)
+        echo "==> Launching Zikir Dev (com.zikir.app.debug)..."
+        adb shell am start -n com.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
+        ;;
+    esac
+  done <"$WATCH_FIFO"
+  wait "$GRADLE_PID" || true
+  GRADLE_PID=""
+  exit 0
+fi
+
 if [ "$MODE" = "debug" ]; then
   if [ "$DO_INSTALL" -eq 1 ] && adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
     TASKS+=("installDebug")
@@ -79,6 +121,7 @@ if [ "$MODE" = "debug" ]; then
     GRADLE_RAN=1
     ./gradlew "${TASKS[@]}"
     echo "==> Installed Zikir Dev (com.zikir.app.debug)"
+    adb shell am start -n com.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
   else
     TASKS+=("assembleDebug")
     echo "==> Running: ./gradlew ${TASKS[*]}"
