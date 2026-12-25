@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept H: Mushaf Rosette</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 128 64 L 144.8 87.3 L 173.3 82.7 L 168.7 111.2 L 192 128 L 168.7 144.8 L 173.3 173.3 L 144.8 168.7 L 128 192 L 111.2 168.7 L 82.7 173.3 L 87.3 144.8 L 64 128 L 87.3 111.2 L 82.7 82.7 L 111.2 87.3 Z M 106 128 A 22 22 0 1 0 150 128 A 22 22 0 1 0 106 128 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept G Lockup: Open Mihrab</title>
+  <g id="symbol" transform="translate(38, 28) scale(0.78)">
+    <path fill="#111111" fill-rule="evenodd" d="M 40 226 L 40 144 A 125.8 125.8 0 0 1 128 24 A 125.8 125.8 0 0 1 216 144 L 216 226 L 186 226 L 186 144 A 84.2 84.2 0 0 0 128 64 A 84.2 84.2 0 0 0 70 144 L 70 226 Z M 160.9 174.5 A 38 38 0 1 1 132.4 124.7 A 30 30 0 1 0 160.9 174.5 Z M 144 132 L 147.7 142.3 L 158 146 L 147.7 149.7 L 144 160 L 140.3 149.7 L 130 146 L 140.3 142.3 Z"/>
+  </g>
+  <g id="wordmark" fill="#111111" fill-rule="evenodd">
+    <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
+    <path d="M 382 80 H 400 V 176 H 382 Z"/>
+    <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>
+    <path d="M 538 80 H 556 V 176 H 538 Z"/>
+    <path d="M 582 80 H 628 A 30 30 0 0 1 638 138.3 L 659.8 176 H 638.8 L 618 140 H 600 V 176 H 582 Z M 600 96 H 628 A 14 14 0 0 1 628 124 H 600 Z"/>
+  </g>
+</svg>

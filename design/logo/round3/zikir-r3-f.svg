@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept F: Mishkat Arch</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 80 142 A 94.0 94.0 0 0 1 128 60 A 94.0 94.0 0 0 1 176 142 L 176 190 L 80 190 Z M 128 98 L 145.8 145.3 A 19 19 0 1 1 110.2 145.3 Z"/>
+  </g>
+</svg>

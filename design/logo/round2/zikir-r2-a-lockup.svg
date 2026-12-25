@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept A Lockup: Mihrab Noor</title>
+  <g id="symbol" transform="translate(38, 28) scale(0.78)">
+    <path fill="#111111" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 84 140 A 91.1 91.1 0 0 1 128 62 A 91.1 91.1 0 0 1 172 140 L 172 188 L 84 188 Z M 128 118 L 133.8 134.2 L 150 140 L 133.8 145.8 L 128 162 L 122.2 145.8 L 106 140 L 122.2 134.2 Z"/>
+  </g>
+  <g id="wordmark" fill="#111111" fill-rule="evenodd">
+    <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
+    <path d="M 382 80 H 400 V 176 H 382 Z"/>
+    <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>
+    <path d="M 538 80 H 556 V 176 H 538 Z"/>
+    <path d="M 582 80 H 628 A 30 30 0 0 1 638 138.3 L 659.8 176 H 638.8 L 618 140 H 600 V 176 H 582 Z M 600 96 H 628 A 14 14 0 0 1 628 124 H 600 Z"/>
+  </g>
+</svg>

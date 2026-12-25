@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" width="1080" height="760"
      role="img" aria-labelledby="title">
-  <title id="title">Zikir — Final Brand &amp; Logo Kit (Ocean Cyan-Teal)</title>
+  <title id="title">Zikir — Final Brand &amp; Logo Kit (Mihrab Sanctuary · Ocean Cyan-Teal)</title>
 
   <defs>
-    <path id="dhal-body" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
-    <polygon id="dhal-dot" points="164,30 190,56 164,82 138,56"/>
-    <g id="zikir-word" fill-rule="evenodd" transform="translate(-16, 0)">
+    <path id="mihrab-mark" fill-rule="evenodd" d="M 42 146 A 132.4 132.4 0 0 1 128 22 A 132.4 132.4 0 0 1 214 146 L 214 210 Q 214 228 196 228 L 60 228 Q 42 228 42 210 Z M 166.6 120.2 A 50 50 0 1 1 89.4 120.2 A 41 41 0 1 0 166.6 120.2 Z M 128 88 L 133.2 102.8 L 148 108 L 133.2 113.2 L 128 128 L 122.8 113.2 L 108 108 L 122.8 102.8 Z"/>
+    <g id="zikir-word" fill-rule="evenodd">
       <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>
       <path d="M 382 80 H 400 V 176 H 382 Z"/>
       <path d="M 426 80 H 444 V 126 L 490 80 H 514 L 466 128 L 514 176 H 490 L 444 130 V 176 H 426 Z"/>
@@ -19,42 +18,36 @@
 
   <!-- Header -->
   <text x="36" y="42" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F2530">Zikir — Final Brand &amp; Logo Kit</text>
-  <text x="36" y="65" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#4E6570">Concept A (Nuqta Dhal) · Ocean Cyan-Teal · Android Adaptive Icons · Light / Dark Theme Tokens</text>
+  <text x="36" y="65" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" fill="#4E6570">Concept D (Mihrab Sanctuary) · Ocean Cyan-Teal · Android Adaptive Icons · Light / Dark Theme Tokens</text>
   <rect x="916" y="28" width="128" height="28" rx="14" fill="#D8F0F8"/>
-  <text x="980" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#063547">APPROVED · v2.0</text>
+  <text x="980" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#063547">APPROVED · v3.0</text>
 
   <!-- ==================== ROW 1: LOCKUPS ==================== -->
-  <!-- Light Horizontal Lockup -->
   <rect x="36" y="88" width="380" height="190" rx="18" fill="#F5FAFC" stroke="#D8E7EE" stroke-width="1"/>
   <text x="56" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">HORIZONTAL · LIGHT</text>
   <g transform="translate(56, 124) scale(0.46)">
-    <g transform="translate(36, 26) scale(0.8)">
-      <use href="#dhal-body" fill="#0B7091"/>
-      <use href="#dhal-dot" fill="#189AB4"/>
+    <g transform="translate(38, 28) scale(0.78)">
+      <use href="#mihrab-mark" fill="#0B7091"/>
     </g>
     <use href="#zikir-word" fill="#0B7091"/>
   </g>
   <text x="56" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">zikir-horizontal-color.svg · 720×256</text>
 
-  <!-- Dark Horizontal Lockup -->
   <rect x="436" y="88" width="380" height="190" rx="18" fill="#0A131A" stroke="#203442" stroke-width="1"/>
   <text x="456" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#8FAAB8" letter-spacing="0.06em">HORIZONTAL · DARK</text>
   <g transform="translate(456, 124) scale(0.46)">
-    <g transform="translate(36, 26) scale(0.8)">
-      <use href="#dhal-body" fill="#4DC4E0"/>
-      <use href="#dhal-dot" fill="#7AD8EC"/>
+    <g transform="translate(38, 28) scale(0.78)">
+      <use href="#mihrab-mark" fill="#4DC4E0"/>
     </g>
     <use href="#zikir-word" fill="#E6F2F7"/>
   </g>
   <text x="456" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#7191A1">zikir-horizontal-dark.svg · 720×256</text>
 
-  <!-- Stacked Lockup -->
   <rect x="836" y="88" width="208" height="190" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
   <text x="854" y="114" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">STACKED</text>
   <g transform="translate(869, 118) scale(0.37)">
-    <g transform="translate(86.6, 27.2) scale(0.85)">
-      <use href="#dhal-body" fill="#0B7091"/>
-      <use href="#dhal-dot" fill="#189AB4"/>
+    <g transform="translate(88.3, 30) scale(0.81)">
+      <use href="#mihrab-mark" fill="#0B7091"/>
     </g>
     <g transform="translate(-124.8, 209) scale(0.68)">
       <use href="#zikir-word" fill="#0B7091"/>
@@ -66,93 +59,73 @@
   <rect x="36" y="298" width="1008" height="176" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
   <text x="58" y="325" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4E6570" letter-spacing="0.06em">ANDROID ADAPTIVE ICONS (108DP · 66DP SAFE ZONE) &amp; SMALL-SIZE CHECK</text>
 
-  <!-- Squircle -->
   <rect x="64" y="344" width="96" height="96" rx="24" fill="#0B7091"/>
-  <g transform="translate(82.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(79.4, 360.5) scale(0.255)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="112" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Squircle</text>
 
-  <!-- Circle -->
   <circle cx="242" cy="392" r="48" fill="#0B7091"/>
-  <g transform="translate(212.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(209.4, 360.5) scale(0.255)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="242" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Circle Mask</text>
 
-  <!-- Android 13+ Monochrome Themed -->
   <rect x="324" y="344" width="96" height="96" rx="24" fill="#D8F0F8"/>
-  <g transform="translate(342.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#063547"/>
-    <use href="#dhal-dot" fill="#063547"/>
+  <g transform="translate(339.4, 360.5) scale(0.255)">
+    <use href="#mihrab-mark" fill="#063547"/>
   </g>
   <text x="372" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Themed (API 33+)</text>
 
-  <!-- Dark Mode Icon -->
   <rect x="454" y="344" width="96" height="96" rx="24" fill="#101D26" stroke="#203442" stroke-width="1.5"/>
-  <g transform="translate(472.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#4DC4E0"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(469.4, 360.5) scale(0.255)">
+    <use href="#mihrab-mark" fill="#4DC4E0"/>
   </g>
   <text x="502" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">Dark Surface</text>
 
-  <!-- One-color white on black -->
   <rect x="584" y="344" width="96" height="96" rx="24" fill="#0F2530"/>
-  <g transform="translate(602.3, 362.1) scale(0.235)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#FFFFFF"/>
+  <g transform="translate(599.4, 360.5) scale(0.255)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="632" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#324B57">1-Color White</text>
 
-  <!-- Divider -->
   <line x1="718" y1="342" x2="718" y2="448" stroke="#E0EDF3" stroke-width="1"/>
 
-  <!-- Scale Test Ladder -->
   <text x="748" y="352" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#68808C" letter-spacing="0.05em">SCALE TEST</text>
 
   <rect x="748" y="370" width="48" height="48" rx="11" fill="#0B7091"/>
-  <g transform="translate(756.7, 378.5) scale(0.12)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(754.7, 377.4) scale(0.135)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="772" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">48px</text>
 
   <rect x="822" y="382" width="24" height="24" rx="6" fill="#0B7091"/>
-  <g transform="translate(826.3, 386.2) scale(0.06)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(825.3, 385.7) scale(0.068)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="834" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">24px</text>
 
   <rect x="874" y="386" width="16" height="16" rx="4" fill="#0B7091"/>
-  <g transform="translate(876.9, 388.8) scale(0.04)">
-    <use href="#dhal-body" fill="#FFFFFF"/>
-    <use href="#dhal-dot" fill="#7AD8EC"/>
+  <g transform="translate(876.2, 388.5) scale(0.045)">
+    <use href="#mihrab-mark" fill="#FFFFFF"/>
   </g>
   <text x="882" y="436" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#68808C">16px</text>
 
-  <!-- Clear space mini diagram -->
   <rect x="926" y="362" width="90" height="66" rx="8" fill="#F5FAFC" stroke="#8FAAB8" stroke-width="1" stroke-dasharray="3 3"/>
-  <rect x="945" y="375" width="52" height="40" rx="4" fill="#D8F0F8" fill-opacity="0.55"/>
-  <g transform="translate(949, 375) scale(0.16)">
-    <use href="#dhal-body" fill="#0B7091"/>
-    <use href="#dhal-dot" fill="#189AB4"/>
+  <rect x="949" y="373" width="44" height="44" rx="4" fill="#D8F0F8" fill-opacity="0.55"/>
+  <g transform="translate(949.2, 373.4) scale(0.17)">
+    <use href="#mihrab-mark" fill="#0B7091"/>
   </g>
-  <text x="971" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#68808C">Clear space ≥ 1× dot</text>
+  <text x="971" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#68808C">Clear space ≥ 1× star</text>
 
   <!-- ==================== ROW 3: LIGHT & DARK THEME PREVIEW ==================== -->
-  <!-- Light Mode Mini UI -->
   <rect x="36" y="494" width="492" height="174" rx="18" fill="#F5FAFC" stroke="#B8CFD9" stroke-width="1"/>
   <g transform="translate(56, 514)">
     <rect width="26" height="26" rx="7" fill="#0B7091"/>
-    <g transform="translate(4.8, 4.6) scale(0.065)">
-      <use href="#dhal-body" fill="#FFFFFF"/>
-      <use href="#dhal-dot" fill="#7AD8EC"/>
+    <g transform="translate(3.8, 4.1) scale(0.072)">
+      <use href="#mihrab-mark" fill="#FFFFFF"/>
     </g>
     <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2530">Zikir · Light Mode</text>
-    <!-- Theme switcher pill -->
     <rect x="336" y="0" width="116" height="26" rx="13" fill="#E9F3F7"/>
     <rect x="338" y="2" width="56" height="22" rx="11" fill="#0B7091"/>
     <text x="366" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Light</text>
@@ -165,16 +138,13 @@
   <text x="437" y="595" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#063547">Dhaka · GPS</text>
   <text x="58" y="650" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="11" fill="#4E6570">Bangla · English · Hijri (-1 / 0 / +1 offset) · Bg #F5FAFC · Surface #FFFFFF</text>
 
-  <!-- Dark Mode Mini UI -->
   <rect x="552" y="494" width="492" height="174" rx="18" fill="#0A131A" stroke="#203442" stroke-width="1"/>
   <g transform="translate(572, 514)">
     <rect width="26" height="26" rx="7" fill="#123E52"/>
-    <g transform="translate(4.8, 4.6) scale(0.065)">
-      <use href="#dhal-body" fill="#4DC4E0"/>
-      <use href="#dhal-dot" fill="#7AD8EC"/>
+    <g transform="translate(3.8, 4.1) scale(0.072)">
+      <use href="#mihrab-mark" fill="#4DC4E0"/>
     </g>
     <text x="34" y="18" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E6F2F7">Zikir · Dark Mode</text>
-    <!-- Theme switcher pill -->
     <rect x="336" y="0" width="116" height="26" rx="13" fill="#182A36"/>
     <rect x="394" y="2" width="56" height="22" rx="11" fill="#4DC4E0"/>
     <text x="366" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#8FAAB8">Light</text>

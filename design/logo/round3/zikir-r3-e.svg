@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept E: Qibla Medallion</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 72 128 A 56 56 0 1 0 184 128 A 56 56 0 1 0 72 128 Z M 128 86 L 139.3 116.7 L 170 128 L 139.3 139.3 L 128 170 L 116.7 139.3 L 86 128 L 116.7 116.7 Z"/>
+  </g>
+</svg>

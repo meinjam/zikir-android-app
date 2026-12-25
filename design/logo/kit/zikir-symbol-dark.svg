@@ -2,7 +2,6 @@
      role="img" aria-labelledby="title">
   <title id="title">Zikir symbol (dark mode)</title>
   <g id="symbol">
-    <path fill="#4DC4E0" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
-    <polygon fill="#7AD8EC" points="164,30 190,56 164,82 138,56"/>
+    <path fill="#4DC4E0" fill-rule="evenodd" d="M 42 146 A 132.4 132.4 0 0 1 128 22 A 132.4 132.4 0 0 1 214 146 L 214 210 Q 214 228 196 228 L 60 228 Q 42 228 42 210 Z M 166.6 120.2 A 50 50 0 1 1 89.4 120.2 A 41 41 0 1 0 166.6 120.2 Z M 128 88 L 133.2 102.8 L 148 108 L 133.2 113.2 L 128 128 L 122.8 113.2 L 108 108 L 122.8 102.8 Z"/>
   </g>
 </svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Concept D: Mihrab Sanctuary</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd" d="M 42 146 A 132.4 132.4 0 0 1 128 22 A 132.4 132.4 0 0 1 214 146 L 214 210 Q 214 228 196 228 L 60 228 Q 42 228 42 210 Z M 166.6 120.2 A 50 50 0 1 1 89.4 120.2 A 41 41 0 1 0 166.6 120.2 Z M 128 88 L 133.2 102.8 L 148 108 L 133.2 113.2 L 128 128 L 122.8 113.2 L 108 108 L 122.8 102.8 Z"/>
+  </g>
+</svg>

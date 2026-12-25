@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340"
+     role="img" aria-labelledby="title">
+  <title id="title">Zikir — Round 2 App Icon Preview (Ocean Cyan-Teal)</title>
+  <rect width="1080" height="340" fill="#EEF5F8"/>
+  <text x="40" y="42" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#0F2530">Ocean Cyan-Teal App Icon Preview</text>
+  <text x="40" y="65" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" fill="#4E6570">Tile #0B7091 · Primary mark #FFFFFF · Secondary accent #7AD8EC</text>
+
+  <!-- Card A: Mihrab Noor -->
+  <g transform="translate(40, 90)">
+    <rect width="230" height="218" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+    <rect x="43" y="20" width="144" height="144" rx="34" fill="#0B7091"/>
+    <g transform="translate(55, 32) scale(0.47)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 84 140 A 91.1 91.1 0 0 1 128 62 A 91.1 91.1 0 0 1 172 140 L 172 188 L 84 188 Z"/>
+      <path fill="#7AD8EC" d="M 128 118 L 133.8 134.2 L 150 140 L 133.8 145.8 L 128 162 L 122.2 145.8 L 106 140 L 122.2 134.2 Z"/>
+    </g>
+    <text x="115" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2530">A · Mihrab Noor</text>
+  </g>
+
+  <!-- Card B: Hilal Star -->
+  <g transform="translate(296, 90)">
+    <rect width="230" height="218" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+    <rect x="43" y="20" width="144" height="144" rx="34" fill="#0B7091"/>
+    <g transform="translate(55, 32) scale(0.47)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 173.2 152.2 A 54 54 0 1 1 127.5 76.1 A 45 45 0 1 0 173.2 152.2 Z M 149 89 L 154.2 103.8 L 169 109 L 154.2 114.2 L 149 129 L 143.8 114.2 L 129 109 L 143.8 103.8 Z"/>
+    </g>
+    <text x="115" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2530">B · Hilal Star</text>
+  </g>
+
+  <!-- Card C: Khatam Jewel -->
+  <g transform="translate(552, 90)">
+    <rect width="230" height="218" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+    <rect x="43" y="20" width="144" height="144" rx="34" fill="#0B7091"/>
+    <g transform="translate(55, 32) scale(0.47)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M 128 20 L 159.6 51.6 L 204.4 51.6 L 204.4 96.4 L 236 128 L 204.4 159.6 L 204.4 204.4 L 159.6 204.4 L 128 236 L 96.4 204.4 L 51.6 204.4 L 51.6 159.6 L 20 128 L 51.6 96.4 L 51.6 51.6 L 96.4 51.6 Z M 105.2 73 L 150.8 73 L 183 105.2 L 183 150.8 L 150.8 183 L 105.2 183 L 73 150.8 L 73 105.2 Z"/>
+      <path fill="#7AD8EC" d="M 128 92 L 137.2 118.8 L 164 128 L 137.2 137.2 L 128 164 L 118.8 137.2 L 92 128 L 118.8 118.8 Z"/>
+    </g>
+    <text x="115" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2530">C · Khatam Jewel</text>
+  </g>
+
+  <!-- Card D: Mihrab Sanctuary -->
+  <g transform="translate(808, 90)">
+    <rect width="230" height="218" rx="18" fill="#FFFFFF" stroke="#D8E7EE" stroke-width="1"/>
+    <rect x="43" y="20" width="144" height="144" rx="34" fill="#0B7091"/>
+    <g transform="translate(55, 32) scale(0.47)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M 42 146 A 132.4 132.4 0 0 1 128 22 A 132.4 132.4 0 0 1 214 146 L 214 210 Q 214 228 196 228 L 60 228 Q 42 228 42 210 Z M 166.6 120.2 A 50 50 0 1 1 89.4 120.2 A 41 41 0 1 0 166.6 120.2 Z M 128 88 L 133.2 102.8 L 148 108 L 133.2 113.2 L 128 128 L 122.8 113.2 L 108 108 L 122.8 102.8 Z"/>
+    </g>
+    <text x="115" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2530">D · Mihrab Sanctuary</text>
+  </g>
+</svg>

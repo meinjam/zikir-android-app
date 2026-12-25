@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384"
      role="img" aria-labelledby="title">
   <title id="title">Zikir stacked lockup (light mode)</title>
-  <g id="symbol" transform="translate(86.6, 27.2) scale(0.85)">
-    <path fill="#0B7091" d="M 134 94 L 191.1 151.1 A 44 44 0 0 1 160 226 L 44 226 L 80 190 L 160 190 A 8 8 0 0 0 165.7 176.3 L 108.5 119.5 Z"/>
-    <polygon fill="#189AB4" points="164,30 190,56 164,82 138,56"/>
+  <g id="symbol" transform="translate(88.3, 30) scale(0.81)">
+    <path fill="#0B7091" fill-rule="evenodd" d="M 42 146 A 132.4 132.4 0 0 1 128 22 A 132.4 132.4 0 0 1 214 146 L 214 210 Q 214 228 196 228 L 60 228 Q 42 228 42 210 Z M 166.6 120.2 A 50 50 0 1 1 89.4 120.2 A 41 41 0 1 0 166.6 120.2 Z M 128 88 L 133.2 102.8 L 148 108 L 133.2 113.2 L 128 128 L 122.8 113.2 L 108 108 L 122.8 102.8 Z"/>
   </g>
   <g id="wordmark" fill="#0B7091" fill-rule="evenodd" transform="translate(-124.8, 209) scale(0.68)">
     <path d="M 272 80 H 358 V 96 L 294 160 H 358 V 176 H 272 V 160 L 336 96 H 272 Z"/>

@@ -1,9 +1,9 @@
 # Zikir — Logo & Color Guidelines
 
-> **Approved Direction:** Concept A (`Nuqta Dhal`) · **Palette:** Ocean Cyan-Teal (v2.0) · **Themes:** System / Light / Dark
+> **Approved Direction:** Concept D (`Mihrab Sanctuary`) · **Palette:** Ocean Cyan-Teal (v3.0) · **Themes:** System / Light / Dark
 
 ## 1. The logo
-- **Idea**: Geometric Arabic letter *Dhal* (`ذ` — the root letter of *Dhikr / Zikir*) constructed on a crisp 45° Qalam cut with a diamond *nuqta* dot above.
+- **Idea**: Stately pointed Islamic *Mihrab* arch emblem with subtly rounded base corners framing a carved negative-space *Hilal* crescent and a four-point dawn star.
 - **Versions**:
   - Horizontal (`zikir-horizontal-color.svg`, `zikir-horizontal-dark.svg`)
   - Stacked (`zikir-stacked-color.svg`)
@@ -13,7 +13,7 @@
 - **Files**: All master SVGs live in `design/logo/kit/`; exported PNG/SVG variants live in `design/logo/kit/exports/`.
 
 ## 2. Clear space
-Keep a clear zone of at least **1 × nuqta width** around the symbol or lockup on all sides. The zone scales proportionally with the mark.
+Keep a clear zone of at least **1 × dawn star width** around the symbol or lockup on all sides. The zone scales proportionally with the mark.
 
 ## 3. Minimum size
 | Version | Screen | Print |
@@ -69,7 +69,7 @@ Keep a clear zone of at least **1 × nuqta width** around the symbol or lockup o
 **Approved logo/background pairs**:
 - Light color lockup on `#F5FAFC` or `#FFFFFF`
 - Dark color lockup on `#0A131A` or `#101D26`
-- White `ذ` + `#7AD8EC` dot on `#0B7091`
+- White `Mihrab Sanctuary` (`#FFFFFF`, `evenOdd` negative-space crescent & star) on `#0B7091`
 - One-color black on white · One-color white on dark/primary
 
 ## 5. Typography (Bundled Local Fonts)
@@ -81,8 +81,8 @@ Keep a clear zone of at least **1 × nuqta width** around the symbol or lockup o
 ## 6. Android Adaptive Icon Spec
 - Canvas: `108 × 108 dp`, artwork optically centered inside the `66 dp` safe circle (max radius `29.1 dp` from `(54, 54)`).
 - Background: Solid `#0B7091`.
-- Foreground: White `ذ` (`#FFFFFF`) + Aqua Glow nuqta (`#7AD8EC`).
-- Monochrome (API 33+ Themed Icons): Single-color `#000000` vector.
+- Foreground: White `Mihrab Sanctuary` (`#FFFFFF`, `android:fillType="evenOdd"`) carving the crescent and dawn star cleanly in negative space.
+- Monochrome (API 33+ Themed Icons): Single-color `#000000` vector (`android:fillType="evenOdd"`).
 
 ## 7. Don'ts
 Don't stretch or squash · don't recolour outside the Ocean Cyan-Teal palette · don't rotate · don't add drop shadows, outlines, or gradients (except the approved widget tile `#189AB4 → #084C63`) · don't rearrange or resize lockup parts · don't re-type the `ZIKIR` wordmark in a font.
