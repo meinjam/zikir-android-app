@@ -25,8 +25,9 @@ import com.zikir.app.R
 import com.zikir.app.di.AppContainer
 import com.zikir.app.ui.calendar.CalendarScreen
 import com.zikir.app.ui.calendar.CalendarViewModel
+import com.zikir.app.ui.dua.DuaCategoryDuasScreen
+import com.zikir.app.ui.dua.DuaCategoryListScreen
 import com.zikir.app.ui.dua.DuaDetailScreen
-import com.zikir.app.ui.dua.DuaListScreen
 import com.zikir.app.ui.dua.DuaViewModel
 import com.zikir.app.ui.home.HomeScreen
 import com.zikir.app.ui.home.HomeViewModel
@@ -41,11 +42,13 @@ object Routes {
     const val HOME = "home"
     const val CALENDAR = "calendar"
     const val DUA = "dua"
+    const val DUA_CATEGORY = "dua_category/{categoryId}"
     const val DUA_DETAIL = "dua/{id}"
     const val SURAH = "surah"
     const val SURAH_DETAIL = "surah/{id}"
     const val SETTINGS = "settings"
 
+    fun duaCategory(id: String) = "dua_category/$id"
     fun duaDetail(id: String) = "dua/$id"
     fun surahDetail(id: String) = "surah/$id"
 }
@@ -163,12 +166,29 @@ fun ZikirNavHost(
 
             composable(Routes.DUA) {
                 val state by duaVm.uiState.collectAsStateWithLifecycle()
-                DuaListScreen(
+                DuaCategoryListScreen(
                     state = state,
                     contentPadding = innerPadding,
-                    onSelectCategory = duaVm::selectCategory,
-                    onOpenDua = { id -> navController.navigate(Routes.duaDetail(id)) }
+                    onOpenCategory = { catId -> navController.navigate(Routes.duaCategory(catId)) }
                 )
+            }
+
+            composable(
+                route = Routes.DUA_CATEGORY,
+                arguments = listOf(navArgument("categoryId") { type = NavType.StringType })
+            ) { entry ->
+                val catId = entry.arguments?.getString("categoryId")
+                val state by duaVm.uiState.collectAsStateWithLifecycle()
+                val category = state.categories.firstOrNull { it.id == catId }
+                if (category != null) {
+                    DuaCategoryDuasScreen(
+                        category = category,
+                        duas = state.duasForCategory(category.id),
+                        settings = state.settings,
+                        onBack = { navController.popBackStack() },
+                        onOpenDua = { id -> navController.navigate(Routes.duaDetail(id)) }
+                    )
+                }
             }
 
             composable(

@@ -55,6 +55,7 @@ val ForbiddenTitleLight = Color(0xFFB33944)
 val ForbiddenPillBgLight = Color(0xFFFDF2F3)
 val ForbiddenTitleDark = Color(0xFFF28B94)
 val ForbiddenPillBgDark = Color(0xFF2B1C1E)
+val ForbiddenHeroRed = Color(0xFFFF8A8A)
 
 val ZikirLightColorScheme = lightColorScheme(
     primary = SagePrimaryLight,

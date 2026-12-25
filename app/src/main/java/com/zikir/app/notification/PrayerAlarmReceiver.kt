@@ -41,7 +41,8 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         if (canPost) {
             PrayerAlarmScheduler.ensureChannel(context, language)
             val strings = if (language == AppLanguage.BANGLA) BnStrings else EnStrings
-            val prayerTitle = strings.prayerLabel(prayer)
+            val isFriday = java.time.LocalDate.now().dayOfWeek == java.time.DayOfWeek.FRIDAY
+            val prayerTitle = strings.prayerLabel(prayer, isFriday)
             val title = if (language == AppLanguage.BANGLA) {
                 "$prayerTitle-এর ওয়াক্ত শুরু হয়েছে"
             } else {

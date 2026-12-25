@@ -50,6 +50,8 @@ class ContentRepositoryTest {
         assertEquals(20, surahs.size)
         for (item in surahs) {
             assertEquals("Count mismatch for ${item.id}", expectedCounts[item.id], item.ayahs.size)
+            assertTrue("Missing সূরা prefix in ${item.id}: ${item.nameBn}", item.nameBn.startsWith("সূরা "))
+            assertTrue("Missing Surah prefix in ${item.id}: ${item.nameEn}", item.nameEn.startsWith("Surah "))
             if (item.id == "surah_001" || item.type == "ayat") {
                 assertFalse("Unexpected bismillah on ${item.id}", item.showBismillah)
             } else {
@@ -73,12 +75,16 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains19VerifiedItemsIncludingSalahCategory() = runTest {
+    fun duasDatasetContains19VerifiedItemsAcross5CategoriesWithVirtues() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
         assertEquals(19, duas.duas.size)
-        assertTrue(duas.categories.any { it.id == "all" })
-        assertTrue(duas.categories.any { it.id == "salah" })
+        val expectedCatIds = listOf("salah", "after_salah", "morning_evening", "daily_dhikr", "relief_provision")
+        assertEquals(expectedCatIds, duas.categories.map { it.id })
+        for (cat in duas.categories) {
+            assertTrue("Empty category: ${cat.id}", duas.duas.any { cat.id in it.categoryIds })
+            assertTrue("Missing subtitleBn on ${cat.id}", cat.subtitleBn.isNotBlank())
+        }
         assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
         for (dua in duas.duas) {
             assertTrue(dua.titleBn.isNotBlank())
@@ -91,6 +97,10 @@ class ContentRepositoryTest {
             )
             assertTrue(dua.bn.isNotBlank())
             assertTrue(dua.en.isNotBlank())
+            assertTrue("Missing repeatNoteBn in ${dua.id}", dua.repeatNoteBn.isNotBlank())
+            assertTrue("Missing repeatNoteEn in ${dua.id}", dua.repeatNoteEn.isNotBlank())
+            assertTrue("Missing benefitsBn in ${dua.id}", dua.benefitsBn.isNotEmpty())
+            assertTrue("Missing benefitsEn in ${dua.id}", dua.benefitsEn.isNotEmpty())
             assertTrue(dua.repeatCount >= 1)
             assertFalse(dua.titleBn.contains("আল্লাহুম্মা"))
             assertFalse(dua.titleBn.contains("ইয়া হাইয়্যু"))

@@ -78,6 +78,7 @@ import com.zikir.app.data.engine.PrayerTimeEngine
 import com.zikir.app.data.model.PrayerName
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
+import com.zikir.app.ui.theme.ForbiddenHeroRed
 import com.zikir.app.ui.theme.ForbiddenPillBgDark
 import com.zikir.app.ui.theme.ForbiddenPillBgLight
 import com.zikir.app.ui.theme.ForbiddenTitleDark
@@ -249,13 +250,19 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(14.dp))
 
                         // Single steady arc gauge; only the waqt title auto-cycles when multiple overlap
+                        val isFriday = schedule?.date?.dayOfWeek == java.time.DayOfWeek.FRIDAY
                         val slides = state.heroSlides
                         val primarySlide = slides.firstOrNull()
-                        val activeTitles = remember(slides, strings, activeWaqt) {
+                        val activeTitles = remember(slides, strings, activeWaqt, isFriday) {
                             if (slides.isNotEmpty()) {
-                                slides.map { heroSlideTitle(it.type, strings) }
+                                slides.map { slide ->
+                                    val isForbidden = slide.type == HeroSlideType.FORBIDDEN_MORNING ||
+                                        slide.type == HeroSlideType.FORBIDDEN_NOON ||
+                                        slide.type == HeroSlideType.FORBIDDEN_EVENING
+                                    heroSlideTitle(slide.type, strings, isFriday) to isForbidden
+                                }
                             } else {
-                                listOf(activeWaqt?.let { strings.prayerLabel(it) } ?: strings.morningTime)
+                                listOf((activeWaqt?.let { strings.prayerLabel(it, isFriday) } ?: strings.morningTime) to false)
                             }
                         }
                         val gaugeProgress = primarySlide?.progressFraction ?: state.waqtProgressFraction
@@ -264,7 +271,7 @@ fun HomeScreen(
                             primarySlide != null -> strings.remainingToEnd
                             schedule == null -> ""
                             activeWaqt != null -> strings.remainingToEnd
-                            else -> "${strings.prayerLabel(schedule.nextEvent)} · ${strings.startsIn}"
+                            else -> "${strings.prayerLabel(schedule.nextEvent, isFriday)} · ${strings.startsIn}"
                         }
 
                         ArcCountdownGauge(
@@ -752,17 +759,20 @@ private fun DrawScope.drawStar(center: Offset, radius: Float, alpha: Float) {
 
 private fun heroSlideTitle(
     type: HeroSlideType,
-    strings: com.zikir.app.ui.i18n.AppStrings
+    strings: com.zikir.app.ui.i18n.AppStrings,
+    isFriday: Boolean
 ): String = when (type) {
     HeroSlideType.FAJR -> strings.fajr
-    HeroSlideType.DHUHR -> strings.dhuhr
+    HeroSlideType.DHUHR -> strings.prayerLabel(PrayerName.DHUHR, isFriday)
     HeroSlideType.ASR -> strings.asr
     HeroSlideType.MAGHRIB -> strings.maghrib
     HeroSlideType.ISHA -> strings.isha
     HeroSlideType.DUHA -> strings.duhaLabel
     HeroSlideType.AWWABIN -> strings.awwabinLabel
     HeroSlideType.TAHAJJUD -> strings.tahajjudLabel
-    HeroSlideType.FORBIDDEN_MORNING, HeroSlideType.FORBIDDEN_NOON -> strings.forbiddenShortTitle
+    HeroSlideType.FORBIDDEN_MORNING,
+    HeroSlideType.FORBIDDEN_NOON,
+    HeroSlideType.FORBIDDEN_EVENING -> strings.forbiddenShortTitle
 }
 
 @Composable
@@ -799,7 +809,7 @@ private fun TabularCountdownText(
 @Composable
 private fun ArcCountdownGauge(
     progress: Float,
-    titles: List<String>,
+    titles: List<Pair<String, Boolean>>,
     subtitle: String,
     countdown: String
 ) {
@@ -814,7 +824,7 @@ private fun ArcCountdownGauge(
             }
         }
     }
-    val displayedTitle = titles.getOrElse(titleIndex) { titles.firstOrNull().orEmpty() }
+    val displayedEntry = titles.getOrElse(titleIndex) { titles.firstOrNull() ?: ("" to false) }
 
     Box(
         modifier = Modifier
@@ -865,16 +875,16 @@ private fun ArcCountdownGauge(
             ) {
                 if (titles.size > 1) {
                     AnimatedContent(
-                        targetState = displayedTitle,
+                        targetState = displayedEntry,
                         transitionSpec = {
                             (slideInVertically { it / 2 } + fadeIn()) togetherWith
                                 (slideOutVertically { -it / 2 } + fadeOut())
                         },
                         label = "waqtTitle"
-                    ) { currentTitle ->
+                    ) { (currentTitle, isForbidden) ->
                         Text(
                             text = currentTitle,
-                            color = Color.White,
+                            color = if (isForbidden) ForbiddenHeroRed else Color.White,
                             fontSize = 23.sp,
                             lineHeight = 32.sp,
                             fontWeight = FontWeight.Medium,
@@ -884,8 +894,8 @@ private fun ArcCountdownGauge(
                     }
                 } else {
                     Text(
-                        text = displayedTitle,
-                        color = Color.White,
+                        text = displayedEntry.first,
+                        color = if (displayedEntry.second) ForbiddenHeroRed else Color.White,
                         fontSize = 23.sp,
                         lineHeight = 32.sp,
                         fontWeight = FontWeight.Medium,
@@ -970,8 +980,9 @@ private fun PrayerTrackerRow(
             modifier = Modifier.size(22.dp)
         )
         Spacer(modifier = Modifier.width(12.dp))
+        val isFriday = schedule.date.dayOfWeek == java.time.DayOfWeek.FRIDAY
         Text(
-            text = strings.prayerLabel(prayer),
+            text = strings.prayerLabel(prayer, isFriday),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
             color = contentColor,

@@ -8,7 +8,6 @@ import com.zikir.app.data.model.DuaItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.data.repository.ContentRepository
 import com.zikir.app.data.repository.SettingsRepository
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -17,11 +16,12 @@ import kotlinx.coroutines.flow.stateIn
 
 data class DuaUiState(
     val categories: List<DuaCategory> = emptyList(),
-    val selectedCategoryId: String = "all",
-    val duas: List<DuaItem> = emptyList(),
     val allDuas: List<DuaItem> = emptyList(),
     val settings: UserSettings = UserSettings()
-)
+) {
+    fun duasForCategory(categoryId: String): List<DuaItem> =
+        allDuas.filter { categoryId in it.categoryIds }
+}
 
 class DuaViewModel(
     private val contentRepository: ContentRepository,
@@ -32,20 +32,12 @@ class DuaViewModel(
         emit(contentRepository.getDuas())
     }
 
-    private val selectedCategoryFlow = MutableStateFlow("all")
-
     val uiState: StateFlow<DuaUiState> = combine(
         datasetFlow,
-        selectedCategoryFlow,
         settingsRepository.settings
-    ) { dataset, catId, settings ->
-        val filtered = if (catId == "all") dataset.duas
-        else dataset.duas.filter { catId in it.categoryIds }
-
+    ) { dataset, settings ->
         DuaUiState(
             categories = dataset.categories,
-            selectedCategoryId = catId,
-            duas = filtered,
             allDuas = dataset.duas,
             settings = settings
         )
@@ -54,10 +46,6 @@ class DuaViewModel(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = DuaUiState()
     )
-
-    fun selectCategory(id: String) {
-        selectedCategoryFlow.value = id
-    }
 
     class Factory(
         private val contentRepository: ContentRepository,

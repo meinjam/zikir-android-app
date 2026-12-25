@@ -2,37 +2,47 @@
   "version": 1,
   "categories": [
     {
-      "id": "all",
-      "titleBn": "সব দোয়া",
-      "titleEn": "All Duas"
-    },
-    {
       "id": "salah",
       "titleBn": "নামাজের দোয়া",
-      "titleEn": "Salah Duas"
+      "titleEn": "Salah Duas",
+      "subtitleBn": "সানা থেকে দোয়ায়ে কুনূত পর্যন্ত",
+      "subtitleEn": "From Sana to Dua Qunoot"
     },
     {
-      "id": "dhikr",
-      "titleBn": "যিকির ও সাহায্য",
-      "titleEn": "Dhikr & Help"
+      "id": "after_salah",
+      "titleBn": "নামাজের পরের দোয়া ও যিকির",
+      "titleEn": "After Salah Duas & Dhikr",
+      "subtitleBn": "ফরজ সালাতের পর পঠিতব্য",
+      "subtitleEn": "Recited after obligatory prayers"
     },
     {
-      "id": "protection",
-      "titleBn": "রক্ষা ও তাওয়াক্কুল",
-      "titleEn": "Protection & Trust"
+      "id": "morning_evening",
+      "titleBn": "সকাল ও সন্ধ্যার দোয়া",
+      "titleEn": "Morning & Evening",
+      "subtitleBn": "প্রতিদিন সকাল-সন্ধ্যায় পাঠ্য",
+      "subtitleEn": "Daily morning & evening adhkar"
     },
     {
-      "id": "provision",
-      "titleBn": "অনুগ্রহ ও কল্যাণ",
-      "titleEn": "Grace & Goodness"
+      "id": "daily_dhikr",
+      "titleBn": "দৈনন্দিন যিকির ও ফযিলত",
+      "titleEn": "Daily Dhikr & Virtues",
+      "subtitleBn": "সর্বক্ষণ পাঠের ফযিলতপূর্ণ যিকির",
+      "subtitleEn": "Virtuous remembrance anytime"
+    },
+    {
+      "id": "relief_provision",
+      "titleBn": "বিপদমুক্তি ও রিযিকের দোয়া",
+      "titleEn": "Relief & Provision",
+      "subtitleBn": "কঠিন সময়, কল্যাণ ও অনুগ্রহ প্রার্থনা",
+      "subtitleEn": "Ease in hardship, grace & sustenance"
     }
   ],
   "duas": [
     {
       "id": "dua_ya_hayyu",
       "categoryIds": [
-        "dhikr",
-        "protection"
+        "morning_evening",
+        "relief_provision"
       ],
       "titleBn": "বিপদ ও সাহায্যের দোয়া",
       "titleEn": "Seeking Mercy & Relief",
@@ -42,12 +52,23 @@
       "en": "O Ever-Living, O Sustainer! In Your mercy I seek relief.",
       "repeatCount": 1,
       "referenceBn": "সুনানে তিরমিযী ৩৫২৪ / হিসনুল মুসলিম",
-      "referenceEn": "Jami' at-Tirmidhi 3524 / Hisn al-Muslim"
+      "referenceEn": "Jami' at-Tirmidhi 3524 / Hisn al-Muslim",
+      "repeatNoteBn": "সকাল ও সন্ধ্যায় ১ বার করে এবং বিপদ-অস্থিরতার সময় পাঠ করুন।",
+      "repeatNoteEn": "Recite once morning & evening, and in times of distress.",
+      "benefitsBn": [
+        "বিপদ-আপদ ও মানসিক অস্থিরতায় আল্লাহর বিশেষ রহমত ও সাহায্য পাওয়া যায়।",
+        "দুনিয়া ও আখিরাতের সব কাজ সুষ্ঠু ও সহজ করে দেওয়ার দোয়া।"
+      ],
+      "benefitsEn": [
+        "Draws Allah's mercy and aid during distress and anxiety.",
+        "Seeks Allah's guidance to set all affairs right."
+      ]
     },
     {
       "id": "dua_ajirni_minannar",
       "categoryIds": [
-        "protection"
+        "after_salah",
+        "morning_evening"
       ],
       "titleBn": "জাহান্নাম থেকে মুক্তির দোয়া",
       "titleEn": "Protection from Hellfire",
@@ -57,13 +78,23 @@
       "en": "O Allah, protect me from the Hellfire.",
       "repeatCount": 7,
       "referenceBn": "সুনানে আবু দাউদ ৫০৭৯",
-      "referenceEn": "Sunan Abi Dawud 5079"
+      "referenceEn": "Sunan Abi Dawud 5079",
+      "repeatNoteBn": "ফজর ও মাগরিবের ফরজ সালাতের পর কারও সাথে কথা বলার আগে ৭ বার।",
+      "repeatNoteEn": "Recite 7 times after Fajr and Maghrib before speaking to anyone.",
+      "benefitsBn": [
+        "সেই দিনে বা রাতে মৃত্যুবরণ করলে জাহান্নাম থেকে মুক্তি লেখা হয়।",
+        "আল্লাহর নিকট সুরক্ষা ও ক্ষমার আশ্বাস লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "Protection from the Hellfire is written if one passes away that day or night.",
+        "Brings assurance of Allah's refuge and mercy."
+      ]
     },
     {
       "id": "dua_min_fadlik",
       "categoryIds": [
-        "provision",
-        "dhikr"
+        "relief_provision",
+        "daily_dhikr"
       ],
       "titleBn": "আল্লাহর অনুগ্রহ প্রার্থনার দোয়া",
       "titleEn": "Seeking Allah's Bounty",
@@ -73,13 +104,23 @@
       "en": "O Allah, I ask You from Your bounty.",
       "repeatCount": 1,
       "referenceBn": "সহীহ মুসলিম ৭১৩ / হিসনুল মুসলিম",
-      "referenceEn": "Sahih Muslim 713 / Hisn al-Muslim"
+      "referenceEn": "Sahih Muslim 713 / Hisn al-Muslim",
+      "repeatNoteBn": "মসজিদ থেকে বের হওয়ার সময় ১ বার এবং যেকোনো সময়।",
+      "repeatNoteEn": "Recite once when leaving the mosque or anytime.",
+      "benefitsBn": [
+        "হালাল রিযিক, কল্যাণ ও আল্লাহর অফুরন্ত অনুগ্রহের দরজা খুলে যায়।",
+        "মানুষের মুখাপেক্ষিতা থেকে রক্ষা পেয়ে আল্লাহর ওপর নির্ভরতা বাড়ে।"
+      ],
+      "benefitsEn": [
+        "Opens the doors of halal provision, goodness, and Allah's bounty.",
+        "Strengthens reliance on Allah alone."
+      ]
     },
     {
       "id": "dua_hasbiyallah",
       "categoryIds": [
-        "protection",
-        "dhikr"
+        "after_salah",
+        "morning_evening"
       ],
       "titleBn": "তাওয়াক্কুল ও নির্ভরতার দোয়া",
       "titleEn": "Reliance on Allah",
@@ -89,12 +130,22 @@
       "en": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.",
       "repeatCount": 7,
       "referenceBn": "সূরা আত-তাওবাহ ৯:১২৯ (আংশিক) / আবু দাউদ ৫০৮১",
-      "referenceEn": "Surah At-Tawbah 9:129 (excerpt) / Abi Dawud 5081"
+      "referenceEn": "Surah At-Tawbah 9:129 (excerpt) / Abi Dawud 5081",
+      "repeatNoteBn": "প্রতিদিন সকাল ও সন্ধ্যায় ৭ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite 7 times every morning and evening.",
+      "benefitsBn": [
+        "দুনিয়া ও আখিরাতের সব দুশ্চিন্তার জন্য আল্লাহ নিজেই যথেষ্ট হয়ে যান।",
+        "অন্তরে প্রশান্তি, সাহস ও দৃঢ় তাওয়াক্কুল সৃষ্টি হয়।"
+      ],
+      "benefitsEn": [
+        "Allah suffices for all worries of this world and the Hereafter.",
+        "Instills calm, courage, and deep trust (tawakkul) in the heart."
+      ]
     },
     {
       "id": "dua_rabbi_inni_lima",
       "categoryIds": [
-        "provision"
+        "relief_provision"
       ],
       "titleBn": "কল্যাণ ও রিযিক প্রার্থনার দোয়া",
       "titleEn": "In Need of Allah's Good",
@@ -104,12 +155,23 @@
       "en": "My Lord, indeed I am, for whatever good You would send down to me, in need.",
       "repeatCount": 1,
       "referenceBn": "সূরা আল-কাসাস ২৮:২৪ (আংশিক)",
-      "referenceEn": "Surah Al-Qasas 28:24 (excerpt)"
+      "referenceEn": "Surah Al-Qasas 28:24 (excerpt)",
+      "repeatNoteBn": "যেকোনো সময় আন্তরিকভাবে ১ বার বা প্রয়োজনমতো একাধিকবার।",
+      "repeatNoteEn": "Recite sincerely once or repeatedly whenever in need.",
+      "benefitsBn": [
+        "হযরত মূসা (আ.)-এর এই দোয়ার পর আল্লাহ তাঁকে আশ্রয়, পরিবার ও উত্তম রিযিক দান করেন।",
+        "সৎকাজ, কল্যাণ ও হালাল উপার্জনের জন্য বিনীত প্রার্থনা।"
+      ],
+      "benefitsEn": [
+        "Following this supplication, Allah granted Prophet Musa (AS) shelter, family, and provision.",
+        "A humble plea for goodness, relief, and halal sustenance."
+      ]
     },
     {
       "id": "dua_durood_short",
       "categoryIds": [
-        "dhikr"
+        "morning_evening",
+        "daily_dhikr"
       ],
       "titleBn": "দরূদ শরীফ (সংক্ষিপ্ত)",
       "titleEn": "Short Durood (Blessings on the Prophet)",
@@ -119,13 +181,23 @@
       "en": "O Allah, send prayers and peace upon our Prophet Muhammad.",
       "repeatCount": 10,
       "referenceBn": "আল-মু'জামুল কাবীর তাবারানী (সকাল-সন্ধ্যা ১০ বার)",
-      "referenceEn": "Al-Mu'jam al-Kabir al-Tabarani (10x morning & evening)"
+      "referenceEn": "Al-Mu'jam al-Kabir al-Tabarani (10x morning & evening)",
+      "repeatNoteBn": "সকাল ও সন্ধ্যায় ১০ বার করে এবং যেকোনো সময় বেশি বেশি।",
+      "repeatNoteEn": "Recite 10 times morning & evening, or frequently anytime.",
+      "benefitsBn": [
+        "একবার দরূদ পড়লে আল্লাহ ১০টি রহমত বর্ষণ করেন ও ১০টি গুনাহ মাফ করেন।",
+        "কিয়ামতের দিন নবী করীম (সা.)-এর সুপারিশ ও নৈকট্য লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "Allah sends 10 blessings and erases 10 sins for each recitation.",
+        "Brings closeness to the Prophet (SAW) and his intercession on Judgment Day."
+      ]
     },
     {
       "id": "dua_istighfar",
       "categoryIds": [
-        "dhikr",
-        "protection"
+        "after_salah",
+        "daily_dhikr"
       ],
       "titleBn": "ইস্তিগফার (ক্ষমা প্রার্থনা)",
       "titleEn": "Istighfar (Seeking Forgiveness)",
@@ -135,12 +207,23 @@
       "en": "I seek the forgiveness of Allah the Almighty, besides whom there is no deity worthy of worship, the Ever-Living, the Sustainer, and I turn to Him in repentance.",
       "repeatCount": 3,
       "referenceBn": "সুনানে আবু দাউদ ১৫১৭ / সুনানে তিরমিযী ৩৫৭৭",
-      "referenceEn": "Sunan Abi Dawud 1517 / Jami' at-Tirmidhi 3577"
+      "referenceEn": "Sunan Abi Dawud 1517 / Jami' at-Tirmidhi 3577",
+      "repeatNoteBn": "প্রতিদিন ৩ বার বা নামাজের পর ও যেকোনো সময় বেশি বেশি।",
+      "repeatNoteEn": "Recite 3 times daily, after prayer, or frequently anytime.",
+      "benefitsBn": [
+        "গুনাহসমূহ ক্ষমা হয়ে যায় — হাদিসে এর দ্বারা বড় গুনাহ মাফের সুসংবাদ এসেছে।",
+        "মনের সংকীর্ণতা দূর হয়, দুশ্চিন্তা কমে এবং রিযিকে বরকত আসে।"
+      ],
+      "benefitsEn": [
+        "Forgiveness of sins is promised, as authentically reported in Hadith.",
+        "Relieves anxiety and invites blessings in livelihood."
+      ]
     },
     {
       "id": "dua_ya_zal_jalali",
       "categoryIds": [
-        "dhikr"
+        "after_salah",
+        "daily_dhikr"
       ],
       "titleBn": "ইয়া যাল জালালি ওয়াল ইকরাম",
       "titleEn": "O Possessor of Majesty & Honor",
@@ -150,13 +233,23 @@
       "en": "O Possessor of Majesty and Honor!",
       "repeatCount": 1,
       "referenceBn": "সুনানে তিরমিযী ৩৫২৫ / মুসনাদে আহমাদ ১৭৬০৩",
-      "referenceEn": "Jami' at-Tirmidhi 3525 / Musnad Ahmad 17603"
+      "referenceEn": "Jami' at-Tirmidhi 3525 / Musnad Ahmad 17603",
+      "repeatNoteBn": "ফরজ সালাতের পর এবং দোয়ার সময় নিয়মিত পাঠ করুন।",
+      "repeatNoteEn": "Recite regularly after obligatory prayers and during supplication.",
+      "benefitsBn": [
+        "নবী (সা.) এই ইসমকে আঁকড়ে ধরে নিয়মিত পাঠ করার তাগিদ দিয়েছেন।",
+        "দোয়া কবুলের আশা বৃদ্ধি পায় ও হৃদয়ে আল্লাহর মহত্ত্বের অনুভূতি জাগে।"
+      ],
+      "benefitsEn": [
+        "The Prophet (SAW) urged holding steadfastly to these majestic names.",
+        "Deepens awe of Allah and elevates supplications."
+      ]
     },
     {
       "id": "dua_yunus",
       "categoryIds": [
-        "protection",
-        "dhikr"
+        "relief_provision",
+        "daily_dhikr"
       ],
       "titleBn": "দোয়ায়ে ইউনুস (আ.)",
       "titleEn": "Dua of Prophet Yunus (AS)",
@@ -166,13 +259,23 @@
       "en": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
       "repeatCount": 1,
       "referenceBn": "সূরা আল-আম্বিয়া ২১:৮৭ / সুনানে তিরমিযী ৩৫০৫",
-      "referenceEn": "Surah Al-Anbiya 21:87 / Jami' at-Tirmidhi 3505"
+      "referenceEn": "Surah Al-Anbiya 21:87 / Jami' at-Tirmidhi 3505",
+      "repeatNoteBn": "কঠিন বিপদ, দুশ্চিন্তা ও দোয়ার আগে আন্তরিকভাবে পাঠ করুন।",
+      "repeatNoteEn": "Recite sincerely in hardship, anxiety, and before making dua.",
+      "benefitsBn": [
+        "কোনো মুসলিম এই দোয়া করলে আল্লাহ তা কবুল করবেন — হাদিসে সুসংবাদ এসেছে।",
+        "গভীর সংকট, ভয় ও মানসিক চাপ থেকে মুক্তির অন্যতম পরীক্ষিত দোয়া।"
+      ],
+      "benefitsEn": [
+        "The Prophet (SAW) assured that Allah answers the Muslim who calls with it.",
+        "A powerful refuge during deep distress, fear, and hardship."
+      ]
     },
     {
       "id": "dua_hawqalah",
       "categoryIds": [
-        "dhikr",
-        "protection"
+        "daily_dhikr",
+        "relief_provision"
       ],
       "titleBn": "লা হাওলা ওয়ালা ক্বুওয়াতা ইল্লা বিল্লাহ",
       "titleEn": "No Power Except Through Allah (Hawqalah)",
@@ -182,7 +285,17 @@
       "en": "There is no power and no strength except with Allah.",
       "repeatCount": 1,
       "referenceBn": "সহীহ বুখারী ৪২০৫ / সহীহ মুসলিম ২৭০৪",
-      "referenceEn": "Sahih al-Bukhari 4205 / Sahih Muslim 2704"
+      "referenceEn": "Sahih al-Bukhari 4205 / Sahih Muslim 2704",
+      "repeatNoteBn": "যেকোনো সময় বেশি বেশি এবং কাজকর্মে ক্লান্তি বা বাধা এলে পাঠ করুন।",
+      "repeatNoteEn": "Recite frequently anytime, especially during fatigue or obstacles.",
+      "benefitsBn": [
+        "এটি জান্নাতের অন্যতম মহামূল্যবান ভান্ডার (কাঞ্জুম মিন কুনূযিল জান্নাহ)।",
+        "অসহায়ত্ব দূর করে আল্লাহর ওপর ভরসা ও মানসিক শক্তি জোগায়।"
+      ],
+      "benefitsEn": [
+        "Described by the Prophet (SAW) as one of the treasures of Paradise.",
+        "Replaces helplessness with spiritual strength and reliance on Allah."
+      ]
     },
     {
       "id": "dua_salah_sana",
@@ -197,7 +310,17 @@
       "en": "Glory be to You, O Allah, and praise be to You. Blessed is Your name, exalted is Your majesty, and there is no deity worthy of worship except You.",
       "repeatCount": 1,
       "referenceBn": "সুনানে আবু দাউদ ৭৭৫ / তিরমিযী ২৪৩",
-      "referenceEn": "Sunan Abi Dawud 775 / Jami' at-Tirmidhi 243"
+      "referenceEn": "Sunan Abi Dawud 775 / Jami' at-Tirmidhi 243",
+      "repeatNoteBn": "প্রতিটি নামাজের শুরুতে তাকবীরে তাহরীমার পর নিঃশব্দে ১ বার।",
+      "repeatNoteEn": "Recite silently once after Takbir al-Ihram at the start of prayer.",
+      "benefitsBn": [
+        "আল্লাহর পবিত্রতা ও মহত্ত্ব ঘোষণা করে নামাজে একাগ্রতা (খুশু) সৃষ্টি করে।",
+        "ফেরেশতারা এই প্রশংসাবাক্য বহন করে আল্লাহর দরবারে পৌঁছে দেন।"
+      ],
+      "benefitsEn": [
+        "Establishes humility and focus by glorifying Allah as prayer begins.",
+        "Angels carry words of Allah's praise upward."
+      ]
     },
     {
       "id": "dua_salah_ruku",
@@ -212,7 +335,17 @@
       "en": "Glory be to my Lord, the Most Great.",
       "repeatCount": 3,
       "referenceBn": "সুনানে আবু দাউদ ৮৭০ / সহীহ মুসলিম ৭৭২",
-      "referenceEn": "Sunan Abi Dawud 870 / Sahih Muslim 772"
+      "referenceEn": "Sunan Abi Dawud 870 / Sahih Muslim 772",
+      "repeatNoteBn": "প্রতিটি রুকুতে কমপক্ষে ৩ বার (বেজোড় সংখ্যা: ৩, ৫ বা ৭ বার) পাঠ করুন।",
+      "repeatNoteEn": "Recite at least 3 times (odd count: 3, 5, or 7) in every Ruku.",
+      "benefitsBn": [
+        "রুকুতে আল্লাহর মহত্ত্বের স্বীকৃতি ও বিনয় প্রকাশ পায়।",
+        "সুন্নাহ অনুযায়ী বেজোড় সংখ্যায় পাঠ করলে নামাজ পরিপূর্ণ ও সুন্দর হয়।"
+      ],
+      "benefitsEn": [
+        "Expresses deep humility before the Almighty in bowing.",
+        "Observing an odd count follows Prophetic Sunnah."
+      ]
     },
     {
       "id": "dua_salah_qawmah",
@@ -227,7 +360,17 @@
       "en": "Allah hears whoever praises Him. Our Lord, to You belongs all praise.",
       "repeatCount": 1,
       "referenceBn": "সহীহ বুখারী ৭৯৬ / সহীহ মুসলিম ৪০৯",
-      "referenceEn": "Sahih al-Bukhari 796 / Sahih Muslim 409"
+      "referenceEn": "Sahih al-Bukhari 796 / Sahih Muslim 409",
+      "repeatNoteBn": "রুকু থেকে ওঠার সময় 'সামিআল্লাহু...' এবং সোজা হয়ে দাঁড়িয়ে 'রাব্বানা...' ১ বার।",
+      "repeatNoteEn": "Say 'Sami'Allahu...' while rising and 'Rabbana...' once standing upright.",
+      "benefitsBn": [
+        "ইমামের সাথে একত্রে 'রাব্বানা ওয়া লাকাল হামদ' বলা ফেরেশতাদের কথার সাথে মিলে গেলে পূর্ববর্তী গুনাহ মাফ হয়।",
+        "আল্লাহর প্রতি কৃতজ্ঞতা প্রকাশের অন্যতম শ্রেষ্ঠ জিকির।"
+      ],
+      "benefitsEn": [
+        "When coinciding with the angels' words, past sins are forgiven.",
+        "One of the finest expressions of gratitude to Allah."
+      ]
     },
     {
       "id": "dua_salah_sujood",
@@ -242,7 +385,17 @@
       "en": "Glory be to my Lord, the Most High.",
       "repeatCount": 3,
       "referenceBn": "সুনানে আবু দাউদ ৮৭০ / সহীহ মুসলিম ৭৭২",
-      "referenceEn": "Sunan Abi Dawud 870 / Sahih Muslim 772"
+      "referenceEn": "Sunan Abi Dawud 870 / Sahih Muslim 772",
+      "repeatNoteBn": "প্রতিটি সিজদায় কমপক্ষে ৩ বার (বেজোড় সংখ্যা: ৩, ৫ বা ৭ বার) পাঠ করুন।",
+      "repeatNoteEn": "Recite at least 3 times (odd count: 3, 5, or 7) in every Sujood.",
+      "benefitsBn": [
+        "সিজদা অবস্থায় বান্দা তার প্রতিপালকের সবচেয়ে নিকটবর্তী থাকে।",
+        "প্রতিটি সিজদায় মর্যাদা বৃদ্ধি পায় এবং গুনাহ ঝরে পড়ে।"
+      ],
+      "benefitsEn": [
+        "A servant is closest to Allah while in prostration.",
+        "Every prostration raises a believer's rank and erases sins."
+      ]
     },
     {
       "id": "dua_salah_jalsa",
@@ -257,7 +410,17 @@
       "en": "O Allah, forgive me, have mercy on me, guide me, grant me well-being, and provide for me.",
       "repeatCount": 1,
       "referenceBn": "সুনানে আবু দাউদ ৮৫০ / তিরমিযী ২৮৪",
-      "referenceEn": "Sunan Abi Dawud 850 / Jami' at-Tirmidhi 284"
+      "referenceEn": "Sunan Abi Dawud 850 / Jami' at-Tirmidhi 284",
+      "repeatNoteBn": "দুই সিজদার মাঝে শান্তভাবে বসে ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once calmly while sitting between the two prostrations.",
+      "benefitsBn": [
+        "একসাথে ক্ষমা, রহমত, হিদায়াত, সুস্থতা ও হালাল রিযিক — পাঁচটি বড় নেয়ামতের প্রার্থনা।",
+        "নামাজে তাড়াহুড়া দূর করে প্রশান্তি (তুম'আনিনা) ফিরিয়ে আনে।"
+      ],
+      "benefitsEn": [
+        "Requests five essential blessings at once: forgiveness, mercy, guidance, well-being, and provision.",
+        "Cultivates calmness (tuma'ninah) inside prayer."
+      ]
     },
     {
       "id": "dua_salah_tashahhud",
@@ -272,7 +435,17 @@
       "en": "All compliments, prayers, and pure words are due to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity worthy of worship except Allah, and I bear witness that Muhammad is His servant and Messenger.",
       "repeatCount": 1,
       "referenceBn": "সহীহ বুখারী ৮৩১ / সহীহ মুসলিম ৪০২",
-      "referenceEn": "Sahih al-Bukhari 831 / Sahih Muslim 402"
+      "referenceEn": "Sahih al-Bukhari 831 / Sahih Muslim 402",
+      "repeatNoteBn": "দ্বিতীয় রাকাত ও শেষ বৈঠকে বসে ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once during the middle and final sitting of prayer.",
+      "benefitsBn": [
+        "তাওহীদ ও রিসালাতের সাক্ষ্য পুনর্নবায়ন হয় এবং নবী (সা.)-এর ওপর সালাম পাঠানো হয়।",
+        "সমগ্র নেক বান্দাদের জন্য শান্তি কামনা করা হয়।"
+      ],
+      "benefitsEn": [
+        "Renews testimony of faith and sends peace upon the Prophet (SAW).",
+        "Includes all righteous servants of Allah in a prayer for peace."
+      ]
     },
     {
       "id": "dua_salah_durood",
@@ -287,7 +460,17 @@
       "en": "O Allah, send prayers upon Muhammad and upon the family of Muhammad, as You sent prayers upon Ibrahim and upon the family of Ibrahim; indeed, You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; indeed, You are Praiseworthy and Glorious.",
       "repeatCount": 1,
       "referenceBn": "সহীহ বুখারী ৩৩৭০ / সহীহ মুসলিম ৪০৬",
-      "referenceEn": "Sahih al-Bukhari 3370 / Sahih Muslim 406"
+      "referenceEn": "Sahih al-Bukhari 3370 / Sahih Muslim 406",
+      "repeatNoteBn": "নামাজের শেষ বৈঠকে তাশাহহুদের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after Tashahhud in the final sitting of prayer.",
+      "benefitsBn": [
+        "এটি নবী করীম (সা.)-এর শেখানো সর্বশ্রেষ্ঠ ও সর্বাধিক পূর্ণাঙ্গ দরূদ।",
+        "দরূদের মাধ্যমে আল্লাহর রহমত, বরকত ও দোয়া কবুলের পথ প্রশস্ত হয়।"
+      ],
+      "benefitsEn": [
+        "The most complete form of blessings taught directly by the Prophet (SAW).",
+        "Invites mercy, blessings, and acceptance of subsequent supplications."
+      ]
     },
     {
       "id": "dua_salah_masura",
@@ -302,7 +485,17 @@
       "en": "O Allah, I have greatly wronged myself, and no one forgives sins except You. So grant me forgiveness from Yourself and have mercy on me. Indeed, You are the Oft-Forgiving, the Most Merciful.",
       "repeatCount": 1,
       "referenceBn": "সহীহ বুখারী ৮৩৪ / সহীহ মুসলিম ২৭০৫",
-      "referenceEn": "Sahih al-Bukhari 834 / Sahih Muslim 2705"
+      "referenceEn": "Sahih al-Bukhari 834 / Sahih Muslim 2705",
+      "repeatNoteBn": "নামাজের শেষ বৈঠকে দরূদ শরীফের পর সালাম ফেরানোর আগে ১ বার।",
+      "repeatNoteEn": "Recite once after Durood and before ending prayer with Salam.",
+      "benefitsBn": [
+        "হযরত আবু বকর (রা.)-এর অনুরোধে নবী (সা.) নিজে এই দোয়া শিখিয়েছেন।",
+        "সালামের পূর্বে গুনাহ মাফ ও বিশেষ রহমত লাভের অসাধারণ মাধ্যম।"
+      ],
+      "benefitsEn": [
+        "Taught personally by the Prophet (SAW) at Abu Bakr's (RA) request.",
+        "Seeks special forgiveness and mercy before concluding prayer."
+      ]
     },
     {
       "id": "dua_salah_qunoot",
@@ -317,7 +510,17 @@
       "en": "O Allah, we seek Your help, ask Your forgiveness, believe in You, rely upon You, and praise You with all good. We thank You and are not ungrateful to You, and we forsake and abandon whoever disobeys You. O Allah, You alone we worship, to You we pray and prostrate, towards You we strive and hasten, we hope for Your mercy and fear Your punishment; indeed, Your punishment will overtake the disbelievers.",
       "repeatCount": 1,
       "referenceBn": "সুনানুল কুবরা আল-বায়হাকী ২/২১০ / মুসান্নাফ ইবনে আবী শায়বা",
-      "referenceEn": "Sunan al-Kubra al-Bayhaqi 2/210 / Musannaf Ibn Abi Shaybah"
+      "referenceEn": "Sunan al-Kubra al-Bayhaqi 2/210 / Musannaf Ibn Abi Shaybah",
+      "repeatNoteBn": "ইশার পর বিতর নামাজের ৩য় রাকাতে রুকুর আগে ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once before Ruku in the 3rd rak'ah of Witr prayer.",
+      "benefitsBn": [
+        "আল্লাহর সাহায্য, ক্ষমা, দৃঢ় ঈমান ও কৃতজ্ঞতা প্রকাশের অনন্য দোয়া।",
+        "রাতের শেষ নামাজ বিতরকে পূর্ণতা ও গভীর আত্মসমর্পণে ভরিয়ে তোলে।"
+      ],
+      "benefitsEn": [
+        "A profound declaration of reliance, gratitude, forgiveness, and devotion.",
+        "Completes Witr prayer with heartfelt humility."
+      ]
     }
   ]
 }

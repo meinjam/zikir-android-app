@@ -69,6 +69,7 @@ internal val KEY_WIDGET_REFRESH_TICK = longPreferencesKey("widget_refresh_tick")
 private val WhiteText = ColorProvider(Color.White)
 private val WhiteText90 = ColorProvider(Color(0xE6FFFFFF))
 private val WhiteText82 = ColorProvider(Color(0xD1FFFFFF))
+private val ForbiddenWidgetRed = ColorProvider(Color(0xFFFF8A8A))
 
 private data class WidgetSnapshot(
     val language: AppLanguage,
@@ -77,6 +78,7 @@ private data class WidgetSnapshot(
     val updatedTime: String,
     val schedule: DailyPrayerSchedule,
     val activeWaqtTitle: String,
+    val isForbiddenActive: Boolean,
     val activeRange: String,
     val sunriseCompact: String,
     val sunsetCompact: String,
@@ -163,11 +165,18 @@ class PrayerWidget : GlanceAppWidget() {
 
         val schedule = PrayerTimeEngine.calculate(today, now, lat, lng, zoneId)
         val activeWaqt = schedule.activeWaqt
-        val activeWaqtTitle = activeWaqt?.let { strings.prayerLabel(it) } ?: strings.morningTime
-        val (rangeStart, rangeEnd) = if (activeWaqt != null) {
-            schedule.rangeFor(activeWaqt)
-        } else {
-            schedule.sunrise to schedule.dhuhr.minusSeconds(60)
+        val isFriday = today.dayOfWeek == java.time.DayOfWeek.FRIDAY
+        val forbiddenWindow = schedule.activeForbiddenWindow(now)
+        val isForbiddenActive = forbiddenWindow != null
+        val activeWaqtTitle = when {
+            isForbiddenActive -> strings.forbiddenShortTitle
+            activeWaqt != null -> strings.prayerLabel(activeWaqt, isFriday)
+            else -> strings.duhaLabel
+        }
+        val (rangeStart, rangeEnd) = when {
+            forbiddenWindow != null -> forbiddenWindow
+            activeWaqt != null -> schedule.rangeFor(activeWaqt)
+            else -> schedule.duhaStart to schedule.duhaEnd
         }
         val activeRange = "${PrayerTimeEngine.formatTimeCompact(rangeStart, zoneId, lang)} - ${
             PrayerTimeEngine.formatTimeCompact(rangeEnd, zoneId, lang)
@@ -204,6 +213,7 @@ class PrayerWidget : GlanceAppWidget() {
             updatedTime = updatedTime,
             schedule = schedule,
             activeWaqtTitle = activeWaqtTitle,
+            isForbiddenActive = isForbiddenActive,
             activeRange = activeRange,
             sunriseCompact = PrayerTimeEngine.formatTimeCompact(schedule.sunrise, zoneId, lang),
             sunsetCompact = PrayerTimeEngine.formatTimeCompact(schedule.maghrib, zoneId, lang),
@@ -287,7 +297,11 @@ private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
         Spacer(modifier = GlanceModifier.defaultWeight())
         Text(
             text = snapshot.activeWaqtTitle,
-            style = TextStyle(color = WhiteText, fontSize = 20.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(
+                color = if (snapshot.isForbiddenActive) ForbiddenWidgetRed else WhiteText,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            ),
             maxLines = 1
         )
         Text(
@@ -396,7 +410,7 @@ private fun ExpandedWidgetContent(snapshot: WidgetSnapshot) {
                 Text(
                     text = snapshot.activeWaqtTitle,
                     style = TextStyle(
-                        color = WhiteText,
+                        color = if (snapshot.isForbiddenActive) ForbiddenWidgetRed else WhiteText,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
                     ),

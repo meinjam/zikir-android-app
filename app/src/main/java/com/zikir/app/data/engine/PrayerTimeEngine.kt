@@ -30,7 +30,8 @@ enum class HeroSlideType {
     AWWABIN,
     TAHAJJUD,
     FORBIDDEN_MORNING,
-    FORBIDDEN_NOON
+    FORBIDDEN_NOON,
+    FORBIDDEN_EVENING
 }
 
 data class HeroWaqtSlide(
@@ -91,6 +92,18 @@ data class DailyPrayerSchedule(
     fun nextIftar(now: Instant): Instant =
         if (now.isBefore(iftar)) iftar else tomorrowMaghrib
 
+    fun activeForbiddenWindow(now: Instant): Pair<Instant, Instant>? = when {
+        !now.isBefore(forbiddenMorningStart) && now.isBefore(forbiddenMorningEnd) ->
+            forbiddenMorningStart to forbiddenMorningEnd
+        !now.isBefore(forbiddenNoonStart) && now.isBefore(dhuhr) ->
+            forbiddenNoonStart to forbiddenNoonEnd
+        !now.isBefore(forbiddenEveningStart) && now.isBefore(maghrib) ->
+            forbiddenEveningStart to forbiddenEveningEnd
+        else -> null
+    }
+
+    fun isForbiddenTime(now: Instant): Boolean = activeForbiddenWindow(now) != null
+
     fun activeHeroSlides(now: Instant): List<HeroWaqtSlide> = when {
         now.isBefore(fajr) -> listOf(
             HeroWaqtSlide(HeroSlideType.ISHA, HeroSlideKind.FARD, yesterdayIsha, fajr),
@@ -111,9 +124,14 @@ data class DailyPrayerSchedule(
         now.isBefore(asr) -> listOf(
             HeroWaqtSlide(HeroSlideType.DHUHR, HeroSlideKind.FARD, dhuhr, asr)
         )
-        now.isBefore(maghrib) -> listOf(
-            HeroWaqtSlide(HeroSlideType.ASR, HeroSlideKind.FARD, asr, maghrib)
-        )
+        now.isBefore(maghrib) -> if (!now.isBefore(forbiddenEveningStart)) {
+            listOf(
+                HeroWaqtSlide(HeroSlideType.FORBIDDEN_EVENING, HeroSlideKind.FORBIDDEN, forbiddenEveningStart, maghrib),
+                HeroWaqtSlide(HeroSlideType.ASR, HeroSlideKind.FARD, asr, maghrib)
+            )
+        } else {
+            listOf(HeroWaqtSlide(HeroSlideType.ASR, HeroSlideKind.FARD, asr, maghrib))
+        }
         now.isBefore(isha) -> listOf(
             HeroWaqtSlide(HeroSlideType.MAGHRIB, HeroSlideKind.FARD, maghrib, isha),
             HeroWaqtSlide(HeroSlideType.AWWABIN, HeroSlideKind.NAFL, maghrib, isha)

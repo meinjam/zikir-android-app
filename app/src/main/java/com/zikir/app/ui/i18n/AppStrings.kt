@@ -12,6 +12,7 @@ data class AppStrings(
     val fajr: String,
     val sunrise: String,
     val dhuhr: String,
+    val jummah: String,
     val asr: String,
     val maghrib: String,
     val isha: String,
@@ -104,12 +105,15 @@ data class AppStrings(
     val nextIftarLabel: String,
     val untilSehriLabel: String,
     val untilIftarLabel: String,
-    val forbiddenShortTitle: String
+    val forbiddenShortTitle: String,
+    val categoriesSubtitle: String,
+    val repeatRuleLabel: String,
+    val benefitsLabel: String
 ) {
-    fun prayerLabel(prayer: PrayerName): String = when (prayer) {
+    fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
         PrayerName.SUNRISE -> sunrise
-        PrayerName.DHUHR -> dhuhr
+        PrayerName.DHUHR -> if (isFriday) jummah else dhuhr
         PrayerName.ASR -> asr
         PrayerName.MAGHRIB -> maghrib
         PrayerName.ISHA -> isha
@@ -125,6 +129,7 @@ val BnStrings = AppStrings(
     fajr = "ফজর",
     sunrise = "সূর্যোদয়",
     dhuhr = "যোহর",
+    jummah = "জুমআ",
     asr = "আসর",
     maghrib = "মাগরিব",
     isha = "ইশা",
@@ -217,7 +222,10 @@ val BnStrings = AppStrings(
     nextIftarLabel = "পরবর্তী ইফতার",
     untilSehriLabel = "সাহরির বাকি",
     untilIftarLabel = "ইফতারের বাকি",
-    forbiddenShortTitle = "নিষিদ্ধ সময়"
+    forbiddenShortTitle = "নিষিদ্ধ সময়",
+    categoriesSubtitle = "ক্যাটাগরি",
+    repeatRuleLabel = "পাঠের নিয়ম",
+    benefitsLabel = "ফযিলত ও উপকারিতা"
 )
 
 val EnStrings = AppStrings(
@@ -229,6 +237,7 @@ val EnStrings = AppStrings(
     fajr = "Fajr",
     sunrise = "Sunrise",
     dhuhr = "Dhuhr",
+    jummah = "Jummah",
     asr = "Asr",
     maghrib = "Maghrib",
     isha = "Isha",
@@ -321,7 +330,10 @@ val EnStrings = AppStrings(
     nextIftarLabel = "Next Iftar",
     untilSehriLabel = "Until Sehri",
     untilIftarLabel = "Until Iftar",
-    forbiddenShortTitle = "Forbidden Time"
+    forbiddenShortTitle = "Forbidden Time",
+    categoriesSubtitle = "categories",
+    repeatRuleLabel = "How to recite",
+    benefitsLabel = "Virtues & Benefits"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

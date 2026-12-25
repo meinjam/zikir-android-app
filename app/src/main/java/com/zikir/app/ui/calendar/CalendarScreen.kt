@@ -310,6 +310,7 @@ fun CalendarScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(modifier = Modifier.height(6.dp))
 
+                        val isFriday = state.selectedDate.dayOfWeek == java.time.DayOfWeek.FRIDAY
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             CALENDAR_PRAYERS.forEach { prayer ->
                                 val (start, end) = schedule.rangeFor(prayer)
@@ -338,7 +339,7 @@ fun CalendarScreen(
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
-                                        text = strings.prayerLabel(prayer),
+                                        text = strings.prayerLabel(prayer, isFriday),
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.weight(1f)

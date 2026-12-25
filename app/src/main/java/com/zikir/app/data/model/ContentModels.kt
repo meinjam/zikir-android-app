@@ -43,7 +43,9 @@ data class DuaDataset(
 data class DuaCategory(
     val id: String,
     val titleBn: String,
-    val titleEn: String
+    val titleEn: String,
+    val subtitleBn: String = "",
+    val subtitleEn: String = ""
 )
 
 @Serializable
@@ -57,6 +59,10 @@ data class DuaItem(
     val bn: String,
     val en: String,
     val repeatCount: Int,
+    val repeatNoteBn: String = "",
+    val repeatNoteEn: String = "",
+    val benefitsBn: List<String> = emptyList(),
+    val benefitsEn: List<String> = emptyList(),
     val referenceBn: String,
     val referenceEn: String
 )

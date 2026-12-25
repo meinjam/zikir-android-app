@@ -174,5 +174,21 @@ class PrayerTimeEngineTest {
         assertEquals(2, ishaSlides.size)
         assertEquals(com.zikir.app.data.engine.HeroSlideType.ISHA, ishaSlides[0].type)
         assertEquals(com.zikir.app.data.engine.HeroSlideType.TAHAJJUD, ishaSlides[1].type)
+
+        // Verify forbidden evening detection & Hero slides (FORBIDDEN_EVENING + ASR)
+        assertTrue(base.isForbiddenTime(base.forbiddenMorningStart.plusSeconds(60)))
+        assertTrue(base.isForbiddenTime(base.forbiddenNoonStart.plusSeconds(60)))
+        assertTrue(base.isForbiddenTime(base.forbiddenEveningStart.plusSeconds(60)))
+        assertFalse(base.isForbiddenTime(base.dhuhr.plusSeconds(60)))
+        val eveningForbiddenSlides = base.activeHeroSlides(base.forbiddenEveningStart.plusSeconds(60))
+        assertEquals(2, eveningForbiddenSlides.size)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.FORBIDDEN_EVENING, eveningForbiddenSlides[0].type)
+        assertEquals(com.zikir.app.data.engine.HeroSlideType.ASR, eveningForbiddenSlides[1].type)
+
+        // Verify Friday Jummah label
+        assertEquals("জুমআ", com.zikir.app.ui.i18n.BnStrings.prayerLabel(PrayerName.DHUHR, isFriday = true))
+        assertEquals("যোহর", com.zikir.app.ui.i18n.BnStrings.prayerLabel(PrayerName.DHUHR, isFriday = false))
+        assertEquals("Jummah", com.zikir.app.ui.i18n.EnStrings.prayerLabel(PrayerName.DHUHR, isFriday = true))
+        assertEquals("Dhuhr", com.zikir.app.ui.i18n.EnStrings.prayerLabel(PrayerName.DHUHR, isFriday = false))
     }
 }

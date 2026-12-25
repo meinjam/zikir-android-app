@@ -39,6 +39,7 @@ import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.components.ArabicText
 import com.zikir.app.ui.components.RepeatCounterCard
 import com.zikir.app.ui.components.SectionCard
+import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
 import com.zikir.app.ui.theme.SolaimanLipiFont
 
@@ -49,9 +50,12 @@ fun DuaDetailScreen(
     settings: UserSettings,
     onBack: () -> Unit
 ) {
+    val strings = LocalAppStrings.current
     val lang = settings.appLanguage
     val title = if (lang == AppLanguage.BANGLA) dua.titleBn else dua.titleEn
     val reference = if (lang == AppLanguage.BANGLA) dua.referenceBn else dua.referenceEn
+    val repeatNote = if (lang == AppLanguage.BANGLA) dua.repeatNoteBn else dua.repeatNoteEn
+    val benefits = if (lang == AppLanguage.BANGLA) dua.benefitsBn else dua.benefitsEn
     var count by rememberSaveable(dua.id) { mutableIntStateOf(0) }
 
     Scaffold(
@@ -138,6 +142,51 @@ fun DuaDetailScreen(
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        }
+                    }
+                }
+            }
+
+            if (repeatNote.isNotBlank() || benefits.isNotEmpty()) {
+                item(key = "benefits", contentType = "benefits") {
+                    SectionCard {
+                        if (repeatNote.isNotBlank()) {
+                            Text(
+                                text = strings.repeatRuleLabel,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = repeatNote,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                        if (repeatNote.isNotBlank() && benefits.isNotEmpty()) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(vertical = 12.dp),
+                                color = MaterialTheme.colorScheme.outlineVariant
+                            )
+                        }
+                        if (benefits.isNotEmpty()) {
+                            Text(
+                                text = strings.benefitsLabel,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                benefits.forEach { benefit ->
+                                    Text(
+                                        text = "• $benefit",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
                         }
                     }
                 }
