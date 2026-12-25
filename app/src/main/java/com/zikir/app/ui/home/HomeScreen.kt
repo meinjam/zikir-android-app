@@ -294,12 +294,12 @@ fun HomeScreen(
                                 color = Color.White.copy(alpha = 0.16f),
                                 modifier = Modifier
                                     .height(34.dp)
-                                    .weight(0.36f, fill = false)
+                                    .weight(1f, fill = false)
                                     .clip(CircleShape)
                                     .clickable { onOpenLocationSettings() }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -310,11 +310,11 @@ fun HomeScreen(
                                         tint = Color.White,
                                         modifier = Modifier.size(14.dp)
                                     )
-                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = state.locationLabel,
                                         color = Color.White,
-                                        fontSize = 12.sp,
+                                        fontSize = 11.5.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -336,12 +336,10 @@ fun HomeScreen(
                                 Surface(
                                     shape = CircleShape,
                                     color = Color.White.copy(alpha = 0.16f),
-                                    modifier = Modifier
-                                        .height(34.dp)
-                                        .weight(0.64f, fill = true)
+                                    modifier = Modifier.height(34.dp)
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp),
+                                        modifier = Modifier.padding(horizontal = 10.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center
                                     ) {
@@ -349,50 +347,50 @@ fun HomeScreen(
                                             painter = painterResource(R.drawable.ic_sunrise),
                                             contentDescription = null,
                                             tint = Color.White.copy(alpha = 0.92f),
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Modifier.size(14.dp)
                                         )
-                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Spacer(modifier = Modifier.width(3.dp))
                                         Text(
                                             text = "${strings.sunrise}: ",
                                             color = Color.White.copy(alpha = 0.85f),
-                                            fontSize = 11.5.sp,
+                                            fontSize = 10.5.sp,
                                             maxLines = 1,
                                             softWrap = false
                                         )
                                         Text(
                                             text = sunriseText,
                                             color = Color.White,
-                                            fontSize = 11.5.sp,
+                                            fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             maxLines = 1,
                                             softWrap = false
                                         )
-                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
                                         Box(
                                             modifier = Modifier
                                                 .width(1.dp)
                                                 .height(14.dp)
                                                 .background(Color.White.copy(alpha = 0.35f))
                                         )
-                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
                                         Icon(
                                             painter = painterResource(R.drawable.ic_sunset),
                                             contentDescription = null,
                                             tint = Color.White.copy(alpha = 0.92f),
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Modifier.size(14.dp)
                                         )
-                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Spacer(modifier = Modifier.width(3.dp))
                                         Text(
                                             text = "${strings.sunset}: ",
                                             color = Color.White.copy(alpha = 0.85f),
-                                            fontSize = 11.5.sp,
+                                            fontSize = 10.5.sp,
                                             maxLines = 1,
                                             softWrap = false
                                         )
                                         Text(
                                             text = sunsetText,
                                             color = Color.White,
-                                            fontSize = 11.5.sp,
+                                            fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             maxLines = 1,
                                             softWrap = false
