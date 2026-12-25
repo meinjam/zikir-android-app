@@ -2,11 +2,11 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     tags:
       - 'v*'
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 concurrency:
@@ -41,8 +41,40 @@ jobs:
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
 
+      - name: Determine build mode
+        id: mode
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] \
+            || { [ "$EVENT_NAME" = "push" ] && { [ "$REF" = "refs/heads/main" ] || [[ "$REF" == refs/tags/v* ]]; }; } \
+            || { [ "$EVENT_NAME" = "pull_request" ] && [ "$BASE_REF" = "main" ]; }; then
+            echo "build_apk=true" >> "$GITHUB_OUTPUT"
+            echo "Mode: unit tests + APK build"
+          else
+            echo "build_apk=false" >> "$GITHUB_OUTPUT"
+            echo "Mode: unit tests only (skipping APK build on ${REF:-$BASE_REF})"
+          fi
+
+      - name: Write dev test-only summary
+        if: steps.mode.outputs.build_apk != 'true'
+        shell: bash
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          {
+            echo "### Zikir CI Summary (Test Only)"
+            echo ""
+            echo "- **Branch / Ref:** \`${GITHUB_REF_NAME}\` (\`${SHORT_SHA}\`)"
+            echo "- **Unit Tests:** \`testDebugUnitTest\` passed"
+            echo "- **APK Build:** Skipped (APKs are built on \`main\`, PRs to \`main\`, \`v*\` tags, or manual dispatch)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Extract version and commit metadata
         id: meta
+        if: steps.mode.outputs.build_apk == 'true'
         shell: bash
         run: |
           VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
@@ -56,6 +88,7 @@ jobs:
 
       - name: Prepare release signing keystore
         id: signing
+        if: steps.mode.outputs.build_apk == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -105,10 +138,12 @@ jobs:
           EOF
 
       - name: Build Release and Debug APKs
+        if: steps.mode.outputs.build_apk == 'true'
         run: ./gradlew assembleRelease assembleDebug --stacktrace
 
       - name: Verify APKs and stage outputs
         id: verify
+        if: steps.mode.outputs.build_apk == 'true'
         shell: bash
         env:
           VERSION_NAME: ${{ steps.meta.outputs.version_name }}
@@ -194,7 +229,7 @@ jobs:
         run: rm -f keystore/zikir-release.jks keystore.properties
 
       - name: Upload signed Release APK artifact
-        if: steps.signing.outputs.signed == 'true'
+        if: steps.mode.outputs.build_apk == 'true' && steps.signing.outputs.signed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: zikir-v${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.short_sha }}-release-apk
@@ -202,6 +237,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Debug APK artifact
+        if: steps.mode.outputs.build_apk == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: zikir-v${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.short_sha }}-debug-apk
@@ -209,7 +245,7 @@ jobs:
           retention-days: 30
 
       - name: Publish rolling latest pre-release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.signing.outputs.signed == 'true'
+        if: steps.mode.outputs.build_apk == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.signing.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION_NAME: ${{ steps.meta.outputs.version_name }}
@@ -251,7 +287,7 @@ jobs:
           fi
 
       - name: Publish versioned GitHub Release
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.signed == 'true'
+        if: steps.mode.outputs.build_apk == 'true' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
