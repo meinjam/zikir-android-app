@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+export JAVA_HOME="${JAVA_HOME:-$HOME/tools/jdk-17}"
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+
+BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+APK_PATH="app/build/outputs/apk/release/app-release.apk"
+
+MODE="release"
+RUN_TESTS=1
+DO_INSTALL=1
+
+for arg in "$@"; do
+  case "$arg" in
+    --debug)
+      MODE="debug"
+      ;;
+    --no-install)
+      DO_INSTALL=0
+      ;;
+    --skip-tests)
+      RUN_TESTS=0
+      ;;
+    -h|--help)
+      cat << 'EOF'
+Usage: ./build-release.sh [OPTIONS]
+
+Build, verify, and optionally install Zikir APK.
+
+Options:
+  --debug        Build/install Zikir Dev (debug APK) instead of signed release APK
+  --no-install   Build and verify only; skip adb install
+  --skip-tests   Skip ./gradlew testDebugUnitTest
+  -h, --help     Show this help message
+EOF
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $arg" >&2
+      echo "Run './build-release.sh --help' for usage." >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [ ! -d "$JAVA_HOME" ]; then
+  echo "ERROR: JAVA_HOME not found at $JAVA_HOME" >&2
+  exit 1
+fi
+
+if [ ! -d "$ANDROID_HOME" ]; then
+  echo "ERROR: ANDROID_HOME not found at $ANDROID_HOME" >&2
+  exit 1
+fi
+
+TASKS=()
+if [ "$RUN_TESTS" -eq 1 ]; then
+  TASKS+=("testDebugUnitTest")
+fi
+
+if [ "$MODE" = "debug" ]; then
+  if [ "$DO_INSTALL" -eq 1 ] && adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
+    TASKS+=("installDebug")
+    echo "==> Running: ./gradlew ${TASKS[*]}"
+    ./gradlew "${TASKS[@]}"
+    echo "==> Installed Zikir Dev (com.zikir.app.debug)"
+  else
+    TASKS+=("assembleDebug")
+    echo "==> Running: ./gradlew ${TASKS[*]}"
+    ./gradlew "${TASKS[@]}"
+    echo "==> Built: app/build/outputs/apk/debug/app-debug.apk"
+    if [ "$DO_INSTALL" -eq 1 ]; then
+      echo "==> No online ADB device found; skipped install."
+    fi
+  fi
+  exit 0
+fi
+
+if [ ! -f "keystore.properties" ] || [ ! -f "keystore/zikir-release.jks" ]; then
+  echo "ERROR: Missing keystore.properties or keystore/zikir-release.jks" >&2
+  exit 1
+fi
+
+TASKS+=("assembleRelease")
+echo "==> Running: ./gradlew ${TASKS[*]}"
+./gradlew "${TASKS[@]}"
+
+echo "==> APK Size:"
+ls -lh "$APK_PATH"
+
+echo "==> Verifying signature:"
+"$BUILD_TOOLS/apksigner" verify --verbose "$APK_PATH" | grep -E "Verifies|Scheme v2|Number of signers"
+
+echo "==> Checking permissions (ensuring zero INTERNET permission):"
+if "$BUILD_TOOLS/aapt2" dump permissions "$APK_PATH" | grep -q "android.permission.INTERNET"; then
+  echo "ERROR: android.permission.INTERNET found in release APK!" >&2
+  exit 1
+fi
+echo "OK: Zero INTERNET permission"
+
+if [ "$DO_INSTALL" -eq 1 ]; then
+  if adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
+    echo "==> Installing release APK via ADB..."
+    adb install -r "$APK_PATH"
+    echo "==> Done! Signed Zikir (com.zikir.app) installed."
+  else
+    echo "==> No online ADB device found; skipped install."
+    echo "==> APK ready at: $SCRIPT_DIR/$APK_PATH"
+  fi
+else
+  echo "==> Done! APK ready at: $SCRIPT_DIR/$APK_PATH"
+fi
