@@ -75,18 +75,22 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains19VerifiedItemsAcross5CategoriesWithVirtues() = runTest {
+    fun duasDatasetContains31VerifiedItemsAcross6CategoriesWithVirtues() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
-        assertEquals(19, duas.duas.size)
-        val expectedCatIds = listOf("salah", "after_salah", "morning_evening", "daily_dhikr", "relief_provision")
+        assertEquals(31, duas.duas.size)
+        val expectedCatIds = listOf("salah", "after_salah", "fard_salah_adhkar", "morning_evening", "daily_dhikr", "relief_provision")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
         for (cat in duas.categories) {
             assertTrue("Empty category: ${cat.id}", duas.duas.any { cat.id in it.categoryIds })
             assertTrue("Missing subtitleBn on ${cat.id}", cat.subtitleBn.isNotBlank())
         }
         assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
+        assertEquals(12, duas.duas.count { "fard_salah_adhkar" in it.categoryIds })
+        assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
+        val validCatIds = expectedCatIds.toSet()
         for (dua in duas.duas) {
+            assertTrue("Unknown categoryId in ${dua.id}", dua.categoryIds.all { it in validCatIds })
             assertTrue(dua.titleBn.isNotBlank())
             assertTrue(dua.titleEn.isNotBlank())
             assertTrue(dua.ar.isNotBlank())

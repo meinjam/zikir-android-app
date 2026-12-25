@@ -16,6 +16,13 @@
       "subtitleEn": "Recited after obligatory prayers"
     },
     {
+      "id": "fard_salah_adhkar",
+      "titleBn": "পাঁচ ওয়াক্ত সালাত পরবর্তী সুন্নাহ যিকির",
+      "titleEn": "Sunnah Adhkar After 5 Prayers",
+      "subtitleBn": "ফরজ সালাতের পর ধারাবাহিক মাসনূন আমল",
+      "subtitleEn": "Sequential Sunnah adhkar after fard salah"
+    },
+    {
       "id": "morning_evening",
       "titleBn": "সকাল ও সন্ধ্যার দোয়া",
       "titleEn": "Morning & Evening",
@@ -520,6 +527,306 @@
       "benefitsEn": [
         "A profound declaration of reliance, gratitude, forgiveness, and devotion.",
         "Completes Witr prayer with heartfelt humility."
+      ]
+    },
+    {
+      "id": "dua_fard_istighfar",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "সালাম ফেরানোর পর ইস্তিগফার",
+      "titleEn": "Istighfar After Salam",
+      "ar": "أَسْتَغْفِرُ اللّٰهَ",
+      "bnPronunciation": "আস্তাগফিরুল্লাহ।",
+      "bn": "আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।",
+      "en": "I seek the forgiveness of Allah.",
+      "repeatCount": 3,
+      "referenceBn": "সহীহ মুসলিম ৫৯১ (১২১২)",
+      "referenceEn": "Sahih Muslim 591",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের সালাম ফেরানোর পর প্রথমেই ৩ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite 3 times immediately after concluding every obligatory prayer with Salam.",
+      "benefitsBn": [
+        "নামাজে অনিচ্ছাকৃত ত্রুটি-বিচ্যুতির জন্য আল্লাহর কাছে তাৎক্ষণিক ক্ষমা প্রার্থনা করা হয়।",
+        "সালাম ফেরানোর পরপরই রাসূলুল্লাহ (সা.)-এর নিয়মিত প্রথম সুন্নাহ আমল।"
+      ],
+      "benefitsEn": [
+        "Seeks immediate forgiveness for any shortcomings or lapses in attention during prayer.",
+        "The first consistent Prophetic Sunnah immediately after Salam."
+      ]
+    },
+    {
+      "id": "dua_fard_antas_salam",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "সালাম ও শান্তির দোয়া",
+      "titleEn": "Supplication for Peace (Antas-Salam)",
+      "ar": "اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      "bnPronunciation": "আল্লাহুম্মা আনতাস সালামু ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম।",
+      "bn": "হে আল্লাহ! আপনার গুণবাচক নাম সালাম, আপনি শান্তিদাতা। আপনি কল্যাণময়, হে মহিমা ও মর্যাদার অধিকারী।",
+      "en": "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of Majesty and Honor.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ মুসলিম ৫৯১ (১২১২)",
+      "referenceEn": "Sahih Muslim 591",
+      "repeatNoteBn": "তিনবার ইস্তিগফার পাঠের পরপরই ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once right after saying Istighfar three times.",
+      "benefitsBn": [
+        "আল্লাহর মহিমা, কল্যাণময়তা ও শান্তিদাতা গুণের স্বীকৃতি ঘোষণা করা হয়।",
+        "ইবাদত শেষে অন্তরে প্রশান্তি ও বরকত লাভের মাসনূন দোয়া।"
+      ],
+      "benefitsEn": [
+        "Affirms Allah as the source of all peace, blessing, majesty, and honor.",
+        "Brings tranquility and blessing upon concluding obligatory prayer."
+      ]
+    },
+    {
+      "id": "dua_fard_ayatul_kursi",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "আয়াতুল কুরসি",
+      "titleEn": "Ayatul Kursi",
+      "ar": "اللّٰهُ لَاۤ اِلٰهَ اِلَّا هُوَ الْحَـىُّ الْقَيُّوْمُۚ لَا تَاْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌؕ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِؕ مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗۤ اِلَّا بِاِذْنِهٖؕ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖۤ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـــُٔوْدُهٗ حِفْظُهُمَا ۚ وَ هُوَ الْعَلِىُّ الْعَظِيْمُ",
+      "bnPronunciation": "আল্লাহু লা ইলাহা ইল্লা হুয়াল হাইয়্যুল ক্বাইয়্যুম; লা তা'খুযুহু সিনাতুওঁ ওয়ালা নাউম; লাহু মা ফিস সামাওয়াতি ওয়ামা ফিল আরদ; মান যাল্লাযী ইয়াশফাউ ইনদাহু ইল্লা বিইযনিহ; ইয়া'লামু মা বাইনা আইদীহিম ওয়ামা খালফাহুম; ওয়ালা ইউহীতূনা বিশাইইম মিন ইলমিহি ইল্লা বিমা শাআ; ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ; ওয়ালা ইয়াঊদুহু হিফযুহুমা; ওয়া হুয়াল আলিয়্যুল আযীম।",
+      "bn": "আল্লাহ, তিনি ছাড়া সত্যিকারের কোন উপাস্য নেই, তিনি চিরঞ্জীব, সর্বদা রক্ষণাবেক্ষণকারী। তাঁকে তন্দ্রা ও নিদ্রা স্পর্শ করে না। আকাশমন্ডলে ও ভূমন্ডলে যা কিছু আছে, তাঁরই। কে সেই ব্যক্তি যে তাঁর অনুমতি ছাড়া তাঁর নিকট সুপারিশ করে? তিনি লোকদের সমুদয় প্রকাশ্য ও অপ্রকাশ্য অবস্থা জানেন। পক্ষান্তরে মানুষ তাঁর জ্ঞানের কোনকিছুই আয়ত্ত করতে সক্ষম নয়, তিনি যে পরিমাণ ইচ্ছে করেন সেটুকু ছাড়া। তাঁর কুরসী আকাশ ও পৃথিবী পরিবেষ্টন করে আছে এবং এ দু’য়ের রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না, তিনি উচ্চ মর্যাদাশীল, মহান।",
+      "en": "Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursī extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-বাকারা ২:২৫৫ / সুনানুন নাসাঈ (কুবরা) ৯৯২৮ / তাবারানী ৬৭৪",
+      "referenceEn": "Surah Al-Baqarah 2:255 / An-Nasa'i al-Kubra 9928",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after every obligatory prayer.",
+      "benefitsBn": [
+        "প্রতি ফরজ সালাতের পর আয়াতুল কুরসি পাঠ করলে মৃত্যু ছাড়া জান্নাতে প্রবেশে আর কোনো বাধা থাকে না।",
+        "আল্লাহর বিশেষ হিফাজত ও শয়তানের অনিষ্ট থেকে সুরক্ষা লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "Whoever recites it after every obligatory prayer has nothing preventing entry into Paradise except death.",
+        "Provides Allah's constant protection and refuge from harm."
+      ]
+    },
+    {
+      "id": "dua_fard_la_mania",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "তাওহীদ ও আল্লাহর দান-ক্ষমতার স্বীকৃতি",
+      "titleEn": "Tawhid & Allah's Decree",
+      "ar": "لَاۤ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ ؕ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ ؕ اَللّٰهُمَّ لَا مَانِعَ لِمَاۤ اَعْطَيْتَ وَلَا مُعْطِىَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+      "bnPronunciation": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন ক্বাদীর। আল্লাহুম্মা লা মানি'আ লিমা আ'তাইতা, ওয়া লা মু'তিয়া লিমা মানা'তা, ওয়া লা ইয়ানফাউ যাল জাদ্দি মিনকাল জাদ্দু।",
+      "bn": "আল্লাহ ব্যতীত আর কোনো সত্য উপাস্য নেই। তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব তাঁরই এবং যাবতীয় প্রশংসা কেবল তাঁরই। তিনি সকল কিছুর ওপর ক্ষমতাশালী। হে আল্লাহ! আপনি যা দান করেন তা ঠেকানোর ক্ষমতা কারো নেই; আর আপনি যা না দেন তা দেওয়ার ক্ষমতাও কারো নেই। কোনো ক্ষমতাধারীর ক্ষমতা ও প্রতিপত্তি আপনার নিকট কোনো কাজে আসবে না; প্রকৃত ক্ষমতা আপনার কাছ থেকেই।",
+      "en": "There is no deity worthy of worship except Allah alone, without partner. To Him belongs sovereignty and to Him belongs all praise, and He is over all things competent. O Allah, none can withhold what You have given, and none can give what You have withheld, and the wealth or status of a possessor of fortune cannot benefit him against You.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ৮৪৪ / সহীহ মুসলিম ৫৯৩",
+      "referenceEn": "Sahih al-Bukhari 844 / Sahih Muslim 593",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after every obligatory prayer.",
+      "benefitsBn": [
+        "আল্লাহর একত্ববাদ, সর্বময় ক্ষমতা ও তাকদীরের ওপর পূর্ণ আস্থা ও সমর্পণ প্রকাশ পায়।",
+        "দুনিয়ার সম্পদ ও ক্ষমতার অহংকার দূর করে একমাত্র আল্লাহর ওপর ভরসা দৃঢ় করে।"
+      ],
+      "benefitsEn": [
+        "Affirms Allah's absolute oneness, sovereignty, and decree over all affairs.",
+        "Removes attachment to worldly status and strengthens reliance on Allah alone."
+      ]
+    },
+    {
+      "id": "dua_fard_ainni",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "যিকির, শুকর ও উত্তম ইবাদতের দোয়া",
+      "titleEn": "Help in Remembrance & Worship",
+      "ar": "اَللّٰهُمَّ اَعِنِّىْ عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+      "bnPronunciation": "আল্লাহুম্মা আ'ইন্নী আলা যিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক।",
+      "bn": "হে আল্লাহ! আমাকে আপনার যিকির করার, আপনার শুকরিয়া আদায় করার এবং সুন্দরভাবে আপনার ইবাদত করার জন্য সাহায্য করুন।",
+      "en": "O Allah, help me to remember You, to give thanks to You, and to worship You in the best of manners.",
+      "repeatCount": 1,
+      "referenceBn": "সুনানে আবু দাউদ ১৫২২ / সুনানে নাসাঈ ১৩০৩",
+      "referenceEn": "Sunan Abi Dawud 1522 / Sunan an-Nasa'i 1303",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after every obligatory prayer.",
+      "benefitsBn": [
+        "রাসূলুল্লাহ (সা.) মুআয ইবনে জাবাল (রা.)-কে প্রতি সালাতের পর এই দোয়া কখনো না ছাড়ার অসিয়ত করেছেন।",
+        "যিকির, কৃতজ্ঞতা ও ইবাদতে একাগ্রতা অর্জনে আল্লাহর বিশেষ তাওফিক লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "The Prophet (SAW) specifically advised Mu'adh ibn Jabal (RA) never to leave it after any prayer.",
+        "Seeks Allah's direct aid in remembrance, gratitude, and excellence in worship."
+      ]
+    },
+    {
+      "id": "dua_fard_subhanallah",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "তাসবীহ — সুবহানাল্লাহ",
+      "titleEn": "Tasbih — SubhanAllah",
+      "ar": "سُبْحَانَ اللّٰهِ",
+      "bnPronunciation": "সুবহানাল্লাহ।",
+      "bn": "আল্লাহর পবিত্রতা বর্ণনা করছি।",
+      "en": "Glory be to Allah.",
+      "repeatCount": 33,
+      "referenceBn": "সহীহ মুসলিম ৫৯৬",
+      "referenceEn": "Sahih Muslim 596",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ৩৩ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite 33 times after every obligatory prayer.",
+      "benefitsBn": [
+        "প্রতি ফরজ সালাতের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৪ বার আল্লাহু আকবার পাঠ করলে পাঠকারী কখনো ব্যর্থ ও বঞ্চিত হয় না।",
+        "অন্তর পবিত্র হয় এবং মীযানে নেকির পাল্লা ভারী হয়।"
+      ],
+      "benefitsEn": [
+        "Reciting 33x SubhanAllah, 33x Alhamdulillah, and 34x Allahu Akbar after obligatory prayers guarantees the reciter is never disappointed.",
+        "Purifies the heart and weighs heavily on the scale of good deeds."
+      ]
+    },
+    {
+      "id": "dua_fard_alhamdulillah",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "তাহমীদ — আলহামদুলিল্লাহ",
+      "titleEn": "Tahmid — Alhamdulillah",
+      "ar": "اَلْحَمْدُ لِلّٰهِ",
+      "bnPronunciation": "আলহামদুলিল্লাহ।",
+      "bn": "সকল প্রশংসা আল্লাহর।",
+      "en": "All praise is due to Allah.",
+      "repeatCount": 33,
+      "referenceBn": "সহীহ মুসলিম ৫৯৬",
+      "referenceEn": "Sahih Muslim 596",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ৩৩ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite 33 times after every obligatory prayer.",
+      "benefitsBn": [
+        "আলহামদুলিল্লাহ নেকির পাল্লা (মীযান) পূর্ণ করে দেয়।",
+        "আল্লাহর অগণিত নেয়ামতের কৃতজ্ঞতা আদায়ের মাধ্যমে বরকত বৃদ্ধি পায়।"
+      ],
+      "benefitsEn": [
+        "Alhamdulillah fills the scale of good deeds.",
+        "Cultivates constant gratitude and increases Allah's blessings."
+      ]
+    },
+    {
+      "id": "dua_fard_allahu_akbar",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "তাকবীর — আল্লাহু আকবার",
+      "titleEn": "Takbir — Allahu Akbar",
+      "ar": "اَللّٰهُ اَكْبَرُ",
+      "bnPronunciation": "আল্লাহু আকবার।",
+      "bn": "আল্লাহ সর্বমহান।",
+      "en": "Allah is the Greatest.",
+      "repeatCount": 34,
+      "referenceBn": "সহীহ মুসলিম ৫৯৬",
+      "referenceEn": "Sahih Muslim 596",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ৩৪ বার পাঠ করুন (৩৩+৩৩+৩৪ = ১০০ তাসবীহ পূর্ণ হয়)।",
+      "repeatNoteEn": "Recite 34 times after every obligatory prayer (completing 33+33+34 = 100 tasbih).",
+      "benefitsBn": [
+        "সুবহানাল্লাহ ৩৩ বার ও আলহামদুলিল্লাহ ৩৩ বারের পর ৩৪ বার আল্লাহু আকবার পাঠের মাধ্যমে ফরজ সালাত পরবর্তী তাসবীহ পূর্ণ হয়।",
+        "সমুদ্রের ফেনা সমান গুনাহ থাকলেও ক্ষমার সুসংবাদ রয়েছে।"
+      ],
+      "benefitsEn": [
+        "Completes the post-prayer tasbih cycle of 100 remembrances.",
+        "Carries glad tidings of forgiveness even if sins are like the foam of the sea."
+      ]
+    },
+    {
+      "id": "dua_fard_surah_ikhlas",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "সূরা আল-ইখলাস",
+      "titleEn": "Surah Al-Ikhlas",
+      "ar": "قُلْ هُوَ اللّٰهُ اَحَدٌ\nاَللّٰهُ الصَّمَدُ\nلَمْ يَلِدْ ۙ وَلَمْ يُوْلَدْ\nوَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+      "bnPronunciation": "কুল হুয়াল্লাহু আহাদ। আল্লাহুস সামাদ। লাম ইয়ালিদ ওয়ালাম ইউলাদ। ওয়ালাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।",
+      "bn": "বল, তিনি আল্লাহ, এক অদ্বিতীয়, আল্লাহ কোন কিছুর মুখাপেক্ষী নন, সবই তাঁর মুখাপেক্ষী, তিনি কাউকে জন্ম দেন না, আর তাঁকেও জন্ম দেয়া হয়নি। তাঁর সমকক্ষ কেউ নয়।",
+      "en": "Say, \"He is Allāh, [who is] One, Allāh, the Eternal Refuge. He neither begets nor is born, Nor is there to Him any equivalent.\"",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-ইখলাস ১১২ / সুনানে আবু দাউদ ১৫২৩ / তিরমিযী ২৯০৩",
+      "referenceEn": "Surah Al-Ikhlas 112 / Sunan Abi Dawud 1523",
+      "repeatNoteBn": "প্রতি ফরজ সালাতের পর ১ বার, তবে ফজর ও মাগরিবের পর (সকাল-সন্ধ্যায়) ৩ বার করে পড়া সুন্নাহ।",
+      "repeatNoteEn": "Recite once after every obligatory prayer, and 3 times after Fajr and Maghrib (morning & evening).",
+      "benefitsBn": [
+        "সওয়াবের দিক থেকে সূরা ইখলাস কুরআনের এক-তৃতীয়াংশের সমতুল্য।",
+        "সকাল-সন্ধ্যায় সূরা ফালাক ও সূরা নাসের সাথে ৩ বার করে পড়লে সব অনিষ্ট থেকে সুরক্ষার জন্য যথেষ্ট হয়।"
+      ],
+      "benefitsEn": [
+        "Equivalent in reward to one-third of the Quran.",
+        "Recited 3 times morning and evening alongside Al-Falaq and An-Nas, it suffices for protection from all harm."
+      ]
+    },
+    {
+      "id": "dua_fard_surah_falaq",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "সূরা আল-ফালাক",
+      "titleEn": "Surah Al-Falaq",
+      "ar": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ\nمِنْ شَرِّ مَا خَلَقَ\nوَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ\nوَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ\nوَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ",
+      "bnPronunciation": "কুল আউযু বিরাব্বিল ফালাক্ব। মিন শাররি মা খালাক্ব। ওয়া মিন শাররি গাসিকিন ইযা ওয়াক্বাব। ওয়া মিন শাররিন নাফফাসাতি ফিল উক্বাদ। ওয়া মিন শাররি হাসিদিন ইযা হাসাদ।",
+      "bn": "বল, ‘আমি আশ্রয় চাচ্ছি সকাল বেলার রব-এর, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট হতে, আর অন্ধকার রাতের অনিষ্ট হতে যখন তা আচ্ছন্ন হয়ে যায়। এবং (জাদু করার উদ্দেশ্যে) গিরায় ফুৎকারকারিণীদের অনিষ্ট হতে, এবং হিংসুকের অনিষ্ট হতে, যখন সে হিংসা করে।",
+      "en": "Say, \"I seek refuge in the Lord of daybreak From the evil of that which He created And from the evil of darkness when it settles And from the evil of the blowers in knots And from the evil of an envier when he envies.\"",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-ফালাক ১১৩ / সুনানে আবু দাউদ ১৫২৩ / নাসাঈ ১৩৩৬",
+      "referenceEn": "Surah Al-Falaq 113 / Sunan Abi Dawud 1523",
+      "repeatNoteBn": "প্রতি ফরজ সালাতের পর ১ বার, তবে ফজর ও মাগরিবের পর (সকাল-সন্ধ্যায়) ৩ বার করে পড়া সুন্নাহ।",
+      "repeatNoteEn": "Recite once after every obligatory prayer, and 3 times after Fajr and Maghrib (morning & evening).",
+      "benefitsBn": [
+        "সমস্ত সৃষ্টির অনিষ্ট, রাতের অন্ধকার, জাদু ও হিংসুকের ক্ষতি থেকে আল্লাহর আশ্রয় লাভ হয়।",
+        "রাসূলুল্লাহ (সা.) প্রতি সালাতের পর মুআউওয়াযাতাইন (ফালাক ও নাস) পাঠের নির্দেশ দিয়েছেন।"
+      ],
+      "benefitsEn": [
+        "Seeks Allah's refuge from the evil of creation, darkness, sorcery, and envy.",
+        "The Prophet (SAW) instructed reciting Al-Mu'awwidhat after every prayer."
+      ]
+    },
+    {
+      "id": "dua_fard_surah_nas",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "সূরা আন-নাস",
+      "titleEn": "Surah An-Nas",
+      "ar": "قُلْ اَعُوْذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nاِلٰهِ النَّاسِ\nمِنْ شَرِّ الْوَسْوَاسِ ۙ الْخَـنَّاسِ\nالَّذِىْ يُوَسْوِسُ فِىْ صُدُوْرِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ",
+      "bnPronunciation": "কুল আউযু বিরাব্বিন নাস। মালিকিন নাস। ইলাহিন নাস। মিন শাররিল ওয়াসওয়াসিল খান্নাস। আল্লাযী ইউওয়াসউইসু ফী সুদূরিন নাস। মিনাল জিন্নাতি ওয়ান্নাস।",
+      "bn": "বল, ‘আমি আশ্রয় চাচ্ছি মানুষের প্রতিপালকের, মানুষের অধিপতির, মানুষের প্রকৃত ইলাহর, যে নিজেকে লুকিয়ে রেখে বার বার এসে কুমন্ত্রণা দেয় তার অনিষ্ট হতে, যে কুমন্ত্রণা দেয় মানুষের অন্তরে (এই কুমন্ত্রণাদাতা হচ্ছে) জিন্নের মধ্য হতে এবং মানুষের মধ্য হতে।",
+      "en": "Say, \"I seek refuge in the Lord of mankind, The Sovereign of mankind, The God of mankind, From the evil of the retreating whisperer - Who whispers [evil] into the breasts of mankind - From among the jinn and mankind\".",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আন-নাস ১১৪ / সুনানে আবু দাউদ ১৫২৩ / নাসাঈ ১৩৩৬",
+      "referenceEn": "Surah An-Nas 114 / Sunan Abi Dawud 1523",
+      "repeatNoteBn": "প্রতি ফরজ সালাতের পর ১ বার, তবে ফজর ও মাগরিবের পর (সকাল-সন্ধ্যায়) ৩ বার করে পড়া সুন্নাহ।",
+      "repeatNoteEn": "Recite once after every obligatory prayer, and 3 times after Fajr and Maghrib (morning & evening).",
+      "benefitsBn": [
+        "জিন ও মানুষের মধ্যকার কুমন্ত্রণাদাতা শয়তানের ওয়াসওয়াসা থেকে অন্তরের পূর্ণ সুরক্ষা পাওয়া যায়।",
+        "সূরা ইখলাস ও সূরা ফালাকের সাথে নিয়মিত পাঠে সারাদিন ও সারারাত নিরাপত্তা লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "Shields the heart from the whispers of evil among jinn and mankind.",
+        "Regular recitation with Al-Ikhlas and Al-Falaq grants protection day and night."
+      ]
+    },
+    {
+      "id": "dua_fard_tawhid_ikhlas",
+      "categoryIds": [
+        "fard_salah_adhkar"
+      ],
+      "titleBn": "তাওহীদ ও ইখলাসের বিশেষ যিকির",
+      "titleEn": "Special Dhikr of Tawhid & Sincerity",
+      "ar": "لَاۤ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ ؕ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ ؕ لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ ؕ لَاۤ اِلٰهَ اِلَّا اللّٰهُ وَلَا نَعْبُدُ اِلَّاۤ اِيَّاهُ ؕ لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاۤءُ الْحَسَنُ ؕ لَاۤ اِلٰهَ اِلَّا اللّٰهُ مُخْلِصِيْنَ لَهُ الدِّيْنَ وَلَوْ كَرِهَ الْكَافِرُوْنَ",
+      "bnPronunciation": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন ক্বাদীর। লা হাওলা ওয়া লা কুউওয়াতা ইল্লা বিল্লাহ, লা ইলাহা ইল্লাল্লাহু ওয়া লা না'বুদু ইল্লা ইয়্যাহ, লাহুন নি'মাতু ওয়া লাহুল ফাদলু ওয়া লাহুস সানাউল হাসান। লা ইলাহা ইল্লাল্লাহু মুখলিসীনা লাহুদ্দীন ওয়া লাও কারিহাল কাফিরূন।",
+      "bn": "আল্লাহ ব্যতীত আর কোনো সত্য উপাস্য নেই। তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব তাঁরই এবং যাবতীয় প্রশংসা কেবল তাঁরই। তিনি সকল কিছুর ওপর ক্ষমতাশালী। আল্লাহর সাহায্য ব্যতীত কোনো উপায় ও শক্তি নেই। আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই এবং আমরা আল্লাহ ছাড়া আর কারো ইবাদত করি না। নিয়ামত তাঁরই, করুণা তাঁরই এবং উত্তম প্রশংসা তাঁরই। আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই। আমরা কেবল তাঁরই জন্য একনিষ্ঠভাবে দ্বীন মান্য করি, যদিও এতে কাফেররা অসন্তুষ্ট হয়।",
+      "en": "There is no deity worthy of worship except Allah alone, without partner. To Him belongs sovereignty and to Him belongs all praise, and He is over all things competent. There is no power and no strength except with Allah. There is no deity except Allah, and we worship none but Him. To Him belongs grace, to Him belongs bounty, and to Him belongs the best praise. There is no deity except Allah, sincere to Him in religion, even though the disbelievers dislike it.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ মুসলিম ৫৯৪",
+      "referenceEn": "Sahih Muslim 594",
+      "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after every obligatory prayer.",
+      "benefitsBn": [
+        "ইবাদতে একনিষ্ঠতা (ইখলাস), তাওহীদের দৃঢ়তা ও আল্লাহর নেয়ামতের পূর্ণ স্বীকৃতি প্রকাশ পায়।",
+        "নবী করীম (সা.) প্রতিটি ফরজ সালাতের পর এই মহিমান্বিত যিকির দ্বারা তাওহীদের ঘোষণা দিতেন।"
+      ],
+      "benefitsEn": [
+        "Renews pure sincerity (ikhlas), monotheism, and gratitude for Allah's grace and bounty.",
+        "A majestic Prophetic declaration of Tawhid recited after obligatory prayers."
       ]
     }
   ]
