@@ -1,0 +1,269 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Test, Build & Publish APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure gradlew is executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Extract version and commit metadata
+        id: meta
+        shell: bash
+        run: |
+          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          if [ -z "$VERSION_NAME" ]; then
+            VERSION_NAME="1.0.0"
+          fi
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Version: ${VERSION_NAME} (${SHORT_SHA})"
+
+      - name: Prepare release signing keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'EOF'
+          import base64
+          import os
+          from pathlib import Path
+
+          ks_b64 = os.environ.get("KEYSTORE_BASE64", "").strip()
+          ks_pass = os.environ.get("KEYSTORE_PASSWORD", "")
+          key_alias = os.environ.get("KEY_ALIAS", "")
+          key_pass = os.environ.get("KEY_PASSWORD", "")
+
+          out_path = Path(os.environ["GITHUB_OUTPUT"])
+
+          if ks_b64 and ks_pass and key_alias and key_pass:
+              def escape_prop(val: str) -> str:
+                  return (
+                      val.replace("\\", "\\\\")
+                      .replace("\r", "\\r")
+                      .replace("\n", "\\n")
+                  )
+
+              ks_dir = Path("keystore")
+              ks_dir.mkdir(parents=True, exist_ok=True)
+              (ks_dir / "zikir-release.jks").write_bytes(base64.b64decode(ks_b64))
+
+              props_content = (
+                  "storeFile=keystore/zikir-release.jks\n"
+                  f"storePassword={escape_prop(ks_pass)}\n"
+                  f"keyAlias={escape_prop(key_alias)}\n"
+                  f"keyPassword={escape_prop(key_pass)}\n"
+              )
+              Path("keystore.properties").write_text(props_content, encoding="utf-8")
+
+              with out_path.open("a", encoding="utf-8") as f:
+                  f.write("signed=true\n")
+              print("Release signing configured.")
+          else:
+              with out_path.open("a", encoding="utf-8") as f:
+                  f.write("signed=false\n")
+              print("Release signing secrets not available; building unsigned release APK.")
+          EOF
+
+      - name: Build Release and Debug APKs
+        run: ./gradlew assembleRelease assembleDebug --stacktrace
+
+      - name: Verify APKs and stage outputs
+        id: verify
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+          SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          DEBUG_SRC="app/build/outputs/apk/debug/app-debug.apk"
+          DEBUG_DST="dist/zikir-v${VERSION_NAME}-${SHORT_SHA}-debug.apk"
+          cp "$DEBUG_SRC" "$DEBUG_DST"
+          DEBUG_SIZE="$(du -h "$DEBUG_DST" | cut -f1)"
+          DEBUG_SHA256="$(sha256sum "$DEBUG_DST" | cut -d' ' -f1)"
+
+          if [ "$SIGNED" = "true" ]; then
+            RELEASE_SRC="app/build/outputs/apk/release/app-release.apk"
+            test -f "$RELEASE_SRC"
+
+            BUILD_TOOLS_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -n 1)"
+            echo "Using build-tools: $BUILD_TOOLS_DIR"
+
+            echo "::group::apksigner verify"
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$RELEASE_SRC"
+            echo "::endgroup::"
+
+            echo "::group::aapt2 permissions check"
+            PERMS="$("$BUILD_TOOLS_DIR/aapt2" dump permissions "$RELEASE_SRC")"
+            echo "$PERMS"
+            if echo "$PERMS" | grep -q "android.permission.INTERNET"; then
+              echo "::error::Release APK must NOT declare android.permission.INTERNET!"
+              exit 1
+            fi
+            echo "::endgroup::"
+
+            RELEASE_DST="dist/zikir-v${VERSION_NAME}-${SHORT_SHA}-release.apk"
+            cp "$RELEASE_SRC" "$RELEASE_DST"
+            cp "$RELEASE_SRC" "dist/zikir-release.apk"
+
+            RELEASE_SIZE="$(du -h "$RELEASE_DST" | cut -f1)"
+            RELEASE_SHA256="$(sha256sum "$RELEASE_DST" | cut -d' ' -f1)"
+
+            echo "release_size=${RELEASE_SIZE}" >> "$GITHUB_OUTPUT"
+            echo "release_sha256=${RELEASE_SHA256}" >> "$GITHUB_OUTPUT"
+
+            {
+              echo "### Zikir Android Build Summary"
+              echo ""
+              echo "| Artifact | Size | Status | SHA-256 |"
+              echo "| :--- | :---: | :---: | :--- |"
+              echo "| \`$(basename "$RELEASE_DST")\` | ${RELEASE_SIZE} | Signed (offline verified) | \`${RELEASE_SHA256}\` |"
+              echo "| \`$(basename "$DEBUG_DST")\` | ${DEBUG_SIZE} | Debug | \`${DEBUG_SHA256}\` |"
+              echo ""
+              echo "- **Version:** \`${VERSION_NAME}\` (\`${SHORT_SHA}\`)"
+              echo "- **Unit Tests:** \`testDebugUnitTest\` passed"
+              echo "- **INTERNET permission:** Absent (100% offline verified)"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            UNSIGNED_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
+            if [ -f "$UNSIGNED_SRC" ]; then
+              UNSIGNED_DST="dist/zikir-v${VERSION_NAME}-${SHORT_SHA}-release-unsigned.apk"
+              cp "$UNSIGNED_SRC" "$UNSIGNED_DST"
+              UNSIGNED_SIZE="$(du -h "$UNSIGNED_DST" | cut -f1)"
+            else
+              UNSIGNED_SIZE="N/A"
+            fi
+
+            {
+              echo "### Zikir Android Build Summary (Unsigned)"
+              echo ""
+              echo "| Artifact | Size | Status |"
+              echo "| :--- | :---: | :---: |"
+              echo "| Release APK | ${UNSIGNED_SIZE} | Unsigned (no signing secrets) |"
+              echo "| \`$(basename "$DEBUG_DST")\` | ${DEBUG_SIZE} | Debug |"
+              echo ""
+              echo "- **Version:** \`${VERSION_NAME}\` (\`${SHORT_SHA}\`)"
+              echo "- **Unit Tests:** \`testDebugUnitTest\` passed"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Clean up signing material
+        if: always()
+        run: rm -f keystore/zikir-release.jks keystore.properties
+
+      - name: Upload signed Release APK artifact
+        if: steps.signing.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zikir-v${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.short_sha }}-release-apk
+          path: dist/zikir-v*-release.apk
+          retention-days: 30
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zikir-v${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.short_sha }}-debug-apk
+          path: dist/zikir-v*-debug.apk
+          retention-days: 30
+
+      - name: Publish rolling latest pre-release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.signing.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+          RELEASE_SIZE: ${{ steps.verify.outputs.release_size }}
+          RELEASE_SHA256: ${{ steps.verify.outputs.release_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -f latest "${GITHUB_SHA}"
+          git push origin -f refs/tags/latest
+
+          COMMIT_MSG="$(git log -1 --pretty=%s "${GITHUB_SHA}")"
+          NOTES="$(cat <<EOF
+          Automated signed Release APK built from \`main\`.
+
+          - **Version:** \`v${VERSION_NAME}\`
+          - **Commit:** \`${SHORT_SHA}\` — ${COMMIT_MSG}
+          - **APK Size:** ${RELEASE_SIZE}
+          - **SHA-256:** \`${RELEASE_SHA256}\`
+          - **Verification:** \`testDebugUnitTest\` passed, \`apksigner\` verified, zero \`INTERNET\` permission.
+          EOF
+          )"
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest \
+              --title "Zikir Latest Build (v${VERSION_NAME})" \
+              --notes "$NOTES" \
+              --prerelease
+            gh release upload latest dist/zikir-release.apk --clobber
+          else
+            gh release create latest dist/zikir-release.apk \
+              --title "Zikir Latest Build (v${VERSION_NAME})" \
+              --notes "$NOTES" \
+              --prerelease
+          fi
+
+      - name: Publish versioned GitHub Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG_APK="dist/zikir-${GITHUB_REF_NAME}-release.apk"
+          cp dist/zikir-release.apk "$TAG_APK"
+
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$TAG_APK" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "$TAG_APK" \
+              --title "Zikir ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
