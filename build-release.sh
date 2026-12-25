@@ -14,6 +14,15 @@ APK_PATH="app/build/outputs/apk/release/app-release.apk"
 MODE="release"
 RUN_TESTS=1
 DO_INSTALL=1
+GRADLE_RAN=0
+
+cleanup() {
+  if [ "$GRADLE_RAN" -eq 1 ]; then
+    echo "==> Stopping Gradle daemon to free RAM..."
+    ./gradlew --stop || true
+  fi
+}
+trap cleanup EXIT
 
 for arg in "$@"; do
   case "$arg" in
@@ -67,11 +76,13 @@ if [ "$MODE" = "debug" ]; then
   if [ "$DO_INSTALL" -eq 1 ] && adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
     TASKS+=("installDebug")
     echo "==> Running: ./gradlew ${TASKS[*]}"
+    GRADLE_RAN=1
     ./gradlew "${TASKS[@]}"
     echo "==> Installed Zikir Dev (com.zikir.app.debug)"
   else
     TASKS+=("assembleDebug")
     echo "==> Running: ./gradlew ${TASKS[*]}"
+    GRADLE_RAN=1
     ./gradlew "${TASKS[@]}"
     echo "==> Built: app/build/outputs/apk/debug/app-debug.apk"
     if [ "$DO_INSTALL" -eq 1 ]; then
@@ -88,6 +99,7 @@ fi
 
 TASKS+=("assembleRelease")
 echo "==> Running: ./gradlew ${TASKS[*]}"
+GRADLE_RAN=1
 ./gradlew "${TASKS[@]}"
 
 echo "==> APK Size:"
