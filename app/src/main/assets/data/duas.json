@@ -17,10 +17,17 @@
     },
     {
       "id": "fard_salah_adhkar",
-      "titleBn": "পাঁচ ওয়াক্ত সালাত পরবর্তী সুন্নাহ যিকির",
-      "titleEn": "Sunnah Adhkar After 5 Prayers",
+      "titleBn": "পাঁচ ওয়াক্ত সালাত পরবর্তী সুন্নাহ যিকির (শায়খ আহমাদুল্লাহ)",
+      "titleEn": "Sunnah Adhkar After 5 Prayers (Shaykh Ahmadullah)",
       "subtitleBn": "ফরজ সালাতের পর ধারাবাহিক মাসনূন আমল",
       "subtitleEn": "Sequential Sunnah adhkar after fard salah"
+    },
+    {
+      "id": "best_six_dhikr",
+      "titleBn": "পৃথিবীর শ্রেষ্ঠ ৬টি দোয়া ও জিকির (শায়খ আহমাদুল্লাহ)",
+      "titleEn": "6 Greatest Duas & Dhikr (Shaykh Ahmadullah)",
+      "subtitleBn": "দরূদ, ইস্তিগফার, দোয়ায়ে ইউনুস ও প্রিয় ৪ বাক্য",
+      "subtitleEn": "Durood, Istighfar, Dua Yunus & beloved dhikr"
     },
     {
       "id": "morning_evening",
@@ -178,7 +185,8 @@
       "id": "dua_durood_short",
       "categoryIds": [
         "morning_evening",
-        "daily_dhikr"
+        "daily_dhikr",
+        "best_six_dhikr"
       ],
       "titleBn": "দরূদ শরীফ (সংক্ষিপ্ত)",
       "titleEn": "Short Durood (Blessings on the Prophet)",
@@ -204,7 +212,8 @@
       "id": "dua_istighfar",
       "categoryIds": [
         "after_salah",
-        "daily_dhikr"
+        "daily_dhikr",
+        "best_six_dhikr"
       ],
       "titleBn": "ইস্তিগফার (ক্ষমা প্রার্থনা)",
       "titleEn": "Istighfar (Seeking Forgiveness)",
@@ -227,10 +236,37 @@
       ]
     },
     {
+      "id": "dua_sayyidul_istighfar",
+      "categoryIds": [
+        "best_six_dhikr",
+        "morning_evening"
+      ],
+      "titleBn": "সাইয়্যিদুল ইস্তিগফার (শ্রেষ্ঠ ক্ষমা প্রার্থনা)",
+      "titleEn": "Sayyidul Istighfar (Master Supplication for Forgiveness)",
+      "ar": "اَللّٰهُمَّ اَنْتَ رَبِّىْ لَاۤ اِلٰهَ اِلَّاۤ اَنْتَ خَلَقْتَنِىْ وَاَنَا عَبْدُكَ وَاَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ؕ اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ؕ اَبُوْۤءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَاَبُوْۤءُ لَكَ بِذَنْبِىْ فَاغْفِرْ لِىْ فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّاۤ اَنْتَ",
+      "bnPronunciation": "আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাক্বতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাতা'তু। আউযু বিকা মিন শাররি মা সানা'তু, আবূউ লাকা বিনি'মাতিকা আলাইয়্যা, ওয়া আবূউ লাকা বিযাম্বী, ফাগফির লী, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।",
+      "bn": "হে আল্লাহ! আপনি আমার প্রতিপালক, আপনি ছাড়া কোনো সত্য উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা। আমি আমার সাধ্যমতো আপনার সাথে কৃত অঙ্গীকার ও প্রতিশ্রুতির ওপর অটল আছি। আমি আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় প্রার্থনা করছি। আমার প্রতি আপনার প্রদত্ত নেয়ামত আমি স্বীকার করছি এবং আপনার কাছে আমার গুনাহসমূহও স্বীকার করছি। অতএব আমাকে ক্ষমা করুন; নিশ্চয় আপনি ছাড়া গুনাহ ক্ষমা করার আর কেউ নেই।",
+      "en": "O Allah, You are my Lord, there is no deity worthy of worship except You. You created me and I am Your servant, and I abide by Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin before You, so forgive me, for none forgives sins except You.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ৬৩০৬",
+      "referenceEn": "Sahih al-Bukhari 6306",
+      "repeatNoteBn": "দৃঢ় বিশ্বাসের সাথে প্রতিদিন সকাল ও সন্ধ্যায় ১ বার করে পাঠ করুন।",
+      "repeatNoteEn": "Recite once every morning and evening with firm conviction.",
+      "benefitsBn": [
+        "দৃঢ় বিশ্বাসের সাথে দিনে পাঠ করে সন্ধ্যার আগে মৃত্যুবরণ করলে এবং রাতে পাঠ করে সকালের আগে মৃত্যুবরণ করলে জান্নাতি হওয়ার সুসংবাদ রয়েছে।",
+        "এটি ক্ষমা প্রার্থনার সর্বশ্রেষ্ঠ ও পূর্ণাঙ্গ দোয়া (সাইয়্যিদুল ইস্তিগফার)।"
+      ],
+      "benefitsEn": [
+        "Whoever recites it with certainty in the day and passes away before evening—or at night before morning—is promised Paradise.",
+        "Known as the master supplication for seeking Allah's forgiveness."
+      ]
+    },
+    {
       "id": "dua_ya_zal_jalali",
       "categoryIds": [
         "after_salah",
-        "daily_dhikr"
+        "daily_dhikr",
+        "best_six_dhikr"
       ],
       "titleBn": "ইয়া যাল জালালি ওয়াল ইকরাম",
       "titleEn": "O Possessor of Majesty & Honor",
@@ -253,10 +289,38 @@
       ]
     },
     {
+      "id": "dua_hawqalah",
+      "categoryIds": [
+        "daily_dhikr",
+        "relief_provision",
+        "best_six_dhikr"
+      ],
+      "titleBn": "লা হাওলা ওয়ালা ক্বুওয়াতা ইল্লা বিল্লাহ",
+      "titleEn": "No Power Except Through Allah (Hawqalah)",
+      "ar": "لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",
+      "bnPronunciation": "লা হাওলা ওয়ালা ক্বুওয়াতা ইল্লা বিল্লাহ।",
+      "bn": "আল্লাহর সাহায্য ছাড়া (গুনাহ থেকে বাঁচার) কোনো উপায় নেই এবং (ভালো কাজ করার) কোনো শক্তি নেই।",
+      "en": "There is no power and no strength except with Allah.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ৪২০৫ / সহীহ মুসলিম ২৭০৪",
+      "referenceEn": "Sahih al-Bukhari 4205 / Sahih Muslim 2704",
+      "repeatNoteBn": "যেকোনো সময় বেশি বেশি এবং কাজকর্মে ক্লান্তি বা বাধা এলে পাঠ করুন।",
+      "repeatNoteEn": "Recite frequently anytime, especially during fatigue or obstacles.",
+      "benefitsBn": [
+        "এটি জান্নাতের অন্যতম মহামূল্যবান ভান্ডার (কাঞ্জুম মিন কুনূযিল জান্নাহ)।",
+        "অসহায়ত্ব দূর করে আল্লাহর ওপর ভরসা ও মানসিক শক্তি জোগায়।"
+      ],
+      "benefitsEn": [
+        "Described by the Prophet (SAW) as one of the treasures of Paradise.",
+        "Replaces helplessness with spiritual strength and reliance on Allah."
+      ]
+    },
+    {
       "id": "dua_yunus",
       "categoryIds": [
         "relief_provision",
-        "daily_dhikr"
+        "daily_dhikr",
+        "best_six_dhikr"
       ],
       "titleBn": "দোয়ায়ে ইউনুস (আ.)",
       "titleEn": "Dua of Prophet Yunus (AS)",
@@ -279,29 +343,29 @@
       ]
     },
     {
-      "id": "dua_hawqalah",
+      "id": "dua_four_beloved_words",
       "categoryIds": [
-        "daily_dhikr",
-        "relief_provision"
+        "best_six_dhikr",
+        "daily_dhikr"
       ],
-      "titleBn": "লা হাওলা ওয়ালা ক্বুওয়াতা ইল্লা বিল্লাহ",
-      "titleEn": "No Power Except Through Allah (Hawqalah)",
-      "ar": "لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",
-      "bnPronunciation": "লা হাওলা ওয়ালা ক্বুওয়াতা ইল্লা বিল্লাহ।",
-      "bn": "আল্লাহর সাহায্য ছাড়া (গুনাহ থেকে বাঁচার) কোনো উপায় নেই এবং (ভালো কাজ করার) কোনো শক্তি নেই।",
-      "en": "There is no power and no strength except with Allah.",
+      "titleBn": "সুবহানাল্লাহ, আলহামদুলিল্লাহ, লা ইলাহা ইল্লাল্লাহ, আল্লাহু আকবার",
+      "titleEn": "SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar",
+      "ar": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَاۤ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ",
+      "bnPronunciation": "সুবহানাল্লাহি ওয়ালহামদু লিল্লাহি ওয়ালা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার।",
+      "bn": "আল্লাহ পবিত্র ও মহান, সমস্ত প্রশংসা আল্লাহর জন্য, আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই এবং আল্লাহ সর্বমহান।",
+      "en": "Glory be to Allah, all praise is due to Allah, there is no deity worthy of worship except Allah, and Allah is the Greatest.",
       "repeatCount": 1,
-      "referenceBn": "সহীহ বুখারী ৪২০৫ / সহীহ মুসলিম ২৭০৪",
-      "referenceEn": "Sahih al-Bukhari 4205 / Sahih Muslim 2704",
-      "repeatNoteBn": "যেকোনো সময় বেশি বেশি এবং কাজকর্মে ক্লান্তি বা বাধা এলে পাঠ করুন।",
-      "repeatNoteEn": "Recite frequently anytime, especially during fatigue or obstacles.",
+      "referenceBn": "সহীহ মুসলিম ২১৩৭ ও ২৬৯৫",
+      "referenceEn": "Sahih Muslim 2137 & 2695",
+      "repeatNoteBn": "যেকোনো সময় বেশি বেশি পাঠ করুন; এই চারটি বাক্য যেকোনো ক্রমেই পড়া যায়।",
+      "repeatNoteEn": "Recite frequently anytime; these four words may be recited in any order.",
       "benefitsBn": [
-        "এটি জান্নাতের অন্যতম মহামূল্যবান ভান্ডার (কাঞ্জুম মিন কুনূযিল জান্নাহ)।",
-        "অসহায়ত্ব দূর করে আল্লাহর ওপর ভরসা ও মানসিক শক্তি জোগায়।"
+        "নবী করীম (সা.) বলেছেন: এই চারটি বাক্য পাঠ করা আমার কাছে পৃথিবীতে সূর্য যার ওপর উদিত হয় সেই সবকিছুর চেয়েও অধিক প্রিয়।",
+        "আল্লাহর নিকট সর্বাধিক প্রিয় চারটি বাক্য, যা গুনাহ মোচন করে ও জান্নাতে বৃক্ষ রোপণ করে।"
       ],
       "benefitsEn": [
-        "Described by the Prophet (SAW) as one of the treasures of Paradise.",
-        "Replaces helplessness with spiritual strength and reliance on Allah."
+        "The Prophet (SAW) said reciting these four words is dearer to him than everything upon which the sun rises.",
+        "The four words most beloved to Allah, erasing sins and planting trees in Paradise."
       ]
     },
     {

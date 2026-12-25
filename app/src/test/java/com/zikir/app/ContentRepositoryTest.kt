@@ -75,11 +75,11 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains31VerifiedItemsAcross6CategoriesWithVirtues() = runTest {
+    fun duasDatasetContains33VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
-        assertEquals(31, duas.duas.size)
-        val expectedCatIds = listOf("salah", "after_salah", "fard_salah_adhkar", "morning_evening", "daily_dhikr", "relief_provision")
+        assertEquals(33, duas.duas.size)
+        val expectedCatIds = listOf("salah", "after_salah", "fard_salah_adhkar", "best_six_dhikr", "morning_evening", "daily_dhikr", "relief_provision")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
         for (cat in duas.categories) {
             assertTrue("Empty category: ${cat.id}", duas.duas.any { cat.id in it.categoryIds })
@@ -87,6 +87,19 @@ class ContentRepositoryTest {
         }
         assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
         assertEquals(12, duas.duas.count { "fard_salah_adhkar" in it.categoryIds })
+        assertEquals(7, duas.duas.count { "best_six_dhikr" in it.categoryIds })
+        assertEquals(
+            listOf(
+                "dua_durood_short",
+                "dua_istighfar",
+                "dua_sayyidul_istighfar",
+                "dua_ya_zal_jalali",
+                "dua_hawqalah",
+                "dua_yunus",
+                "dua_four_beloved_words"
+            ),
+            duas.duas.filter { "best_six_dhikr" in it.categoryIds }.map { it.id }
+        )
         assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
         val validCatIds = expectedCatIds.toSet()
         for (dua in duas.duas) {
