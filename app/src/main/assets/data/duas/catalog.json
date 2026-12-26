@@ -93,13 +93,13 @@
       "id": "dua_istighfar",
       "titleBn": "ইস্তিগফার (ক্ষমা প্রার্থনা)",
       "titleEn": "Istighfar (Seeking Forgiveness)",
-      "ar": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِىْ لَاۤ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ وَاَتُوْبُ اِلَيْهِ",
-      "bnPronunciation": "আস্তাগফিরুল্লাহাল আযীমাল্লাযী লা ইলাহা ইল্লা হুয়াল হাইয়্যুল ক্বাইয়্যুমু ওয়া আতূবু ইলাইহ।",
-      "bn": "আমি মহান আল্লাহর নিকট ক্ষমা প্রার্থনা করছি, যিনি ছাড়া কোনো সত্য উপাস্য নেই, যিনি চিরঞ্জীব ও সর্ব-পরিচালক, এবং আমি তাঁরই দিকে তাওবা করছি।",
-      "en": "I seek the forgiveness of Allah the Almighty, besides whom there is no deity worthy of worship, the Ever-Living, the Sustainer, and I turn to Him in repentance.",
+      "ar": "أَسْتَغْفِرُ اللّٰهَ رَبِّىْ مِنْ كُلِّ ذَنْبٍ وَّأَتُوْبُ إِلَيْهِ ؕ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِىِّ الْعَظِيْمِ",
+      "bnPronunciation": "আস্তাগফিরুল্লাহা রাব্বী মিন কুল্লি যামবিওঁ ওয়া আতূবু ইলাইহি; লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহিল আলিয়্যিল আযীম।",
+      "bn": "আমি আমার প্রতিপালক আল্লাহর নিকট সকল গুনাহ থেকে ক্ষমা প্রার্থনা করছি এবং তাঁরই দিকে তাওবা করছি। মহান ও সুউচ্চ আল্লাহর সাহায্য ছাড়া (গুনাহ থেকে বাঁচার) কোনো উপায় নেই এবং (ভালো কাজ করার) কোনো শক্তি নেই।",
+      "en": "I seek forgiveness from Allah, my Lord, for every sin, and I turn to Him in repentance. There is no power and no strength except with Allah, the Most High, the Supreme.",
       "repeatCount": 3,
-      "referenceBn": "সুনানে আবু দাউদ ১৫১৭ / সুনানে তিরমিযী ৩৫৭৭",
-      "referenceEn": "Sunan Abi Dawud 1517 / Jami' at-Tirmidhi 3577",
+      "referenceBn": "প্রচলিত ইস্তিগফার ও হাওক্বালা (সহীহ বুখারী ৪২০৫ / সহীহ মুসলিম ২৭০৪)",
+      "referenceEn": "Commonly recited Istighfar with Hawqalah (Sahih al-Bukhari 4205 / Sahih Muslim 2704)",
       "repeatNoteBn": "প্রতিদিন ৩ বার বা নামাজের পর ও যেকোনো সময় বেশি বেশি।",
       "repeatNoteEn": "Recite 3 times daily, after prayer, or frequently anytime.",
       "benefitsBn": [
@@ -267,24 +267,24 @@
     },
     {
       "id": "dua_salah_qawmah",
-      "titleBn": "রুকু থেকে উঠে দাঁড়ানোর দোয়া (ক্বওমা)",
-      "titleEn": "Rising from Ruku (Qawmah)",
-      "ar": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ\nرَبَّنَا وَلَكَ الْحَمْدُ",
-      "bnPronunciation": "সামিআল্লাহু লিমান হামিদাহ।\nরাব্বানা ওয়া লাকাল হামদ।",
-      "bn": "আল্লাহ তার কথা শোনেন, যে তাঁর প্রশংসা করে। হে আমাদের প্রতিপালক! সমস্ত প্রশংসা আপনারই জন্য।",
-      "en": "Allah hears whoever praises Him. Our Lord, to You belongs all praise.",
+      "titleBn": "রুকু থেকে উঠে দাঁড়ানোর দোয়া",
+      "titleEn": "Rising from Ruku",
+      "ar": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ\nرَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُبَارَكًا فِيْهِ",
+      "bnPronunciation": "সামিআল্লাহু লিমান হামিদাহ।\nরাব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান তাইয়্যিবান মুবারাকান ফীহ।",
+      "bn": "আল্লাহ তার কথা শোনেন, যে তাঁর প্রশংসা করে। হে আমাদের প্রতিপালক! সমস্ত প্রশংসা আপনারই জন্য—অগণিত, পবিত্র ও বরকতময় প্রশংসা।",
+      "en": "Allah hears whoever praises Him. Our Lord, to You belongs all praise — abundant, good, and blessed praise.",
       "repeatCount": 1,
-      "referenceBn": "সহীহ বুখারী ৭৯৬ / সহীহ মুসলিম ৪০৯",
-      "referenceEn": "Sahih al-Bukhari 796 / Sahih Muslim 409",
-      "repeatNoteBn": "রুকু থেকে ওঠার সময় 'সামিআল্লাহু...' এবং সোজা হয়ে দাঁড়িয়ে 'রাব্বানা...' ১ বার।",
-      "repeatNoteEn": "Say 'Sami'Allahu...' while rising and 'Rabbana...' once standing upright.",
+      "referenceBn": "সহীহ বুখারী ৭৯৬ ও ৭৯৯ / সহীহ মুসলিম ৪০৯",
+      "referenceEn": "Sahih al-Bukhari 796 & 799 / Sahih Muslim 409",
+      "repeatNoteBn": "রুকু থেকে ওঠার সময় 'সামিআল্লাহু লিমান হামিদাহ' এবং সোজা হয়ে দাঁড়িয়ে 'রাব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান তাইয়্যিবান মুবারাকান ফীহ' ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Say 'Sami'Allahu liman hamidah' while rising and 'Rabbana wa lakal hamdu, hamdan kathiran tayyiban mubarakan fih' once standing upright.",
       "benefitsBn": [
-        "ইমামের সাথে একত্রে 'রাব্বানা ওয়া লাকাল হামদ' বলা ফেরেশতাদের কথার সাথে মিলে গেলে পূর্ববর্তী গুনাহ মাফ হয়।",
-        "আল্লাহর প্রতি কৃতজ্ঞতা প্রকাশের অন্যতম শ্রেষ্ঠ জিকির।"
+        "নবী করীম (সা.) বলেছেন: এই প্রশংসাবাক্য লেখার জন্য তিরিশটিরও বেশি ফেরেশতা প্রতিযোগিতা করছিলেন।",
+        "ইমামের সাথে 'রাব্বানা ওয়া লাকাল হামদ' বলা ফেরেশতাদের কথার সাথে মিলে গেলে পূর্ববর্তী গুনাহ মাফ হয়।"
       ],
       "benefitsEn": [
-        "When coinciding with the angels' words, past sins are forgiven.",
-        "One of the finest expressions of gratitude to Allah."
+        "The Prophet (SAW) saw over thirty angels racing to be the first to record these words of praise.",
+        "When coinciding with the angels' words, past sins are forgiven."
       ]
     },
     {
@@ -311,8 +311,8 @@
     },
     {
       "id": "dua_salah_jalsa",
-      "titleBn": "দুই সিজদার মাঝে বসার দোয়া (জলসা)",
-      "titleEn": "Between Two Sujoods (Jalsa)",
+      "titleBn": "দুই সিজদার মাঝে বসার দোয়া",
+      "titleEn": "Between Two Sujoods",
       "ar": "اَللّٰهُمَّ اغْفِرْ لِىْ وَارْحَمْنِىْ وَاهْدِنِىْ وَعَافِنِىْ وَارْزُقْنِىْ",
       "bnPronunciation": "আল্লাহুম্মাগফির লী, ওয়ারহামনী, ওয়াহদিনী, ওয়া আফিনী, ওয়ারযুক্বনী।",
       "bn": "হে আল্লাহ! আমাকে ক্ষমা করুন, আমার প্রতি দয়া করুন, আমাকে হিদায়াত দান করুন, আমাকে সুস্থতা ও নিরাপত্তা দিন এবং আমাকে রিযিক দান করুন।",
@@ -1094,6 +1094,182 @@
       "benefitsEn": [
         "Seeks Allah's bounty, sustenance, and blessing as one returns to daily livelihood.",
         "Connects leaving worship with reliance on Allah for lawful provision and success."
+      ]
+    },
+    {
+      "id": "dua_wake_up",
+      "titleBn": "ঘুম থেকে ওঠার দোয়া",
+      "titleEn": "Upon Waking Up",
+      "ar": "اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَحْيَانَا بَعْدَ مَا اَمَاتَنَا وَاِلَيْهِ النُّشُوْرُ",
+      "bnPronunciation": "আলহামদুলিল্লাহিল্লাযী আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশূর।",
+      "bn": "সমস্ত প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদের মৃত্যুর (ঘুমের) পর পুনরায় জীবিত করলেন (জাগ্রত করলেন) এবং তাঁরই কাছে আমাদের পুনরুত্থান।",
+      "en": "All praise is for Allah who gave us life after having taken it from us, and unto Him is the resurrection.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ৬৩১২ / সহীহ মুসলিম ২৭১১",
+      "referenceEn": "Sahih al-Bukhari 6312 / Sahih Muslim 2711",
+      "repeatNoteBn": "সকালে ঘুম থেকে জাগ্রত হওয়ার পরপরই ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once immediately upon waking up from sleep.",
+      "benefitsBn": [
+        "নতুন দিন শুরু হয় আল্লাহর প্রশংসা, কৃতজ্ঞতা ও আখিরাতের স্মরণের মাধ্যমে।",
+        "ঘুম থেকে ওঠার পর নবী করীম (সা.)-এর নিয়মিত প্রথম সুন্নাহ দোয়া।"
+      ],
+      "benefitsEn": [
+        "Begins the new day with gratitude to Allah and remembrance of the resurrection.",
+        "The Prophet's (SAW) consistent first supplication upon waking."
+      ]
+    },
+    {
+      "id": "dua_leave_home",
+      "titleBn": "ঘর থেকে বের হওয়ার দোয়া",
+      "titleEn": "Leaving the Home",
+      "ar": "بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",
+      "bnPronunciation": "বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ, ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।",
+      "bn": "আল্লাহর নামে (বের হচ্ছি), আমি আল্লাহর ওপর ভরসা করলাম। আল্লাহর সাহায্য ছাড়া কোনো উপায় ও শক্তি নেই।",
+      "en": "In the name of Allah, I place my trust in Allah; there is no power and no strength except with Allah.",
+      "repeatCount": 1,
+      "referenceBn": "সুনানে আবু দাউদ ৫০৯৫ / সুনানে তিরমিযী ৩৪২৬",
+      "referenceEn": "Sunan Abi Dawud 5095 / Jami' at-Tirmidhi 3426",
+      "repeatNoteBn": "ঘর থেকে বের হওয়ার সময় ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once when stepping out of your home.",
+      "benefitsBn": [
+        "ফেরেশতারা বলেন: তোমাকে হিদায়াত দেওয়া হলো, যথেষ্ট হওয়া হলো এবং রক্ষা করা হলো।",
+        "শয়তান পাঠকারীর কাছ থেকে দূরে সরে যায়।"
+      ],
+      "benefitsEn": [
+        "It is said to the reciter: You are guided, defended, and protected.",
+        "Shaytan turns away from the one who recites it."
+      ]
+    },
+    {
+      "id": "dua_enter_washroom",
+      "titleBn": "ওয়াশরুমে প্রবেশের দোয়া",
+      "titleEn": "Entering the Washroom",
+      "ar": "اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَاۤئِثِ",
+      "bnPronunciation": "আল্লাহুম্মা ইন্নী আউযু বিকা মিনাল খুবুসি ওয়াল খাবা-ইস।",
+      "bn": "হে আল্লাহ! আমি আপনার আশ্রয় প্রার্থনা করছি সকল অপবিত্রতা এবং দুষ্ট পুরুষ ও নারী জিন-শয়তানের অনিষ্ট থেকে।",
+      "en": "O Allah, I seek refuge in You from all evil and evil beings (male and female devils).",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ১৪২ / সহীহ মুসলিম ৩৭৫",
+      "referenceEn": "Sahih al-Bukhari 142 / Sahih Muslim 375",
+      "repeatNoteBn": "ওয়াশরুমে বাম পা দিয়ে প্রবেশ করার আগে বাইরে থেকেই ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once before stepping inside the washroom with your left foot.",
+      "benefitsBn": [
+        "দুষ্ট জিন ও শয়তানের অনিষ্ট এবং অপবিত্রতা থেকে আল্লাহর আশ্রয় লাভ হয়।",
+        "মানুষের সতর ও গোপনীয়তা শয়তানের দৃষ্টি থেকে আড়াল থাকে।"
+      ],
+      "benefitsEn": [
+        "Seeks Allah's protection from evil spirits and impurity.",
+        "Creates a barrier shielding one's privacy from the eyes of jinn."
+      ]
+    },
+    {
+      "id": "dua_exit_washroom",
+      "titleBn": "ওয়াশরুম থেকে বের হওয়ার দোয়া",
+      "titleEn": "Leaving the Washroom",
+      "ar": "غُفْرَانَكَ",
+      "bnPronunciation": "গুফরানাকা।",
+      "bn": "হে আল্লাহ! আমি আপনার ক্ষমা প্রার্থনা করছি।",
+      "en": "I seek Your forgiveness (O Allah).",
+      "repeatCount": 1,
+      "referenceBn": "সুনানে আবু দাউদ ৩০ / সুনানে তিরমিযী ৭",
+      "referenceEn": "Sunan Abi Dawud 30 / Jami' at-Tirmidhi 7",
+      "repeatNoteBn": "ওয়াশরুম থেকে ডান পা দিয়ে বের হওয়ার পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after stepping out of the washroom with your right foot.",
+      "benefitsBn": [
+        "যিকির থেকে সাময়িক বিরতির পর আল্লাহর কাছে ক্ষমা প্রার্থনা করার সুন্নাহ।",
+        "নবী করীম (সা.) প্রতিবার ওয়াশরুম থেকে বের হয়ে এই সংক্ষিপ্ত দোয়াটি পড়তেন।"
+      ],
+      "benefitsEn": [
+        "Humbly seeks forgiveness after a brief pause from remembrance of Allah.",
+        "A constant Sunnah of the Prophet (SAW) upon exiting."
+      ]
+    },
+    {
+      "id": "dua_before_meal",
+      "titleBn": "খাওয়ার শুরুর দোয়া (ভুলে গেলেসহ)",
+      "titleEn": "Before Eating (Including When Forgotten)",
+      "ar": "بِسْمِ اللّٰهِ\nبِسْمِ اللّٰهِ اَوَّلَهٗ وَاٰخِرَهٗ",
+      "bnPronunciation": "বিসমিল্লাহ।\n(শুরুতে ভুলে গেলে): বিসমিল্লাহি আউয়ালাহু ওয়া আখিরাহু।",
+      "bn": "আল্লাহর নামে শুরু করছি। (ভুলে গেলে): এর শুরু ও শেষ সবই আল্লাহর নামে।",
+      "en": "In the name of Allah. (If forgotten at the start): In the name of Allah at the beginning and at the end of it.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ বুখারী ৫৩৭৬ / সুনানে আবু দাউদ ৩৭৬৭ / তিরমিযী ১৮৫৮",
+      "referenceEn": "Sahih al-Bukhari 5376 / Sunan Abi Dawud 3767 / Jami' at-Tirmidhi 1858",
+      "repeatNoteBn": "খাওয়ার শুরুতে 'বিসমিল্লাহ' বলুন; মাঝখানে মনে পড়লে দ্বিতীয় বাক্যটি ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Say 'Bismillah' before eating; if forgotten, recite the second phrase upon remembering.",
+      "benefitsBn": [
+        "বিসমিল্লাহ বলে খাবার শুরু করলে খাবারে বরকত হয় এবং শয়তান তাতে শরীক হতে পারে না।",
+        "ভুলে গেলেও মাঝখানে পড়লে শয়তান খাবার থেকে বঞ্চিত হয়।"
+      ],
+      "benefitsEn": [
+        "Brings blessing to the meal and prevents Shaytan from sharing in it.",
+        "Reciting the second phrase restores blessing even if forgotten at the start."
+      ]
+    },
+    {
+      "id": "dua_after_meal",
+      "titleBn": "খাওয়ার পরের দোয়া",
+      "titleEn": "After Eating",
+      "ar": "اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَطْعَمَنِىْ هٰذَا وَرَزَقَنِيْهِ مِنْ غَيْرِ حَوْلٍ مِّنِّىْ وَلَا قُوَّةٍ",
+      "bnPronunciation": "আলহামদুলিল্লাহিল্লাযী আতআমানী হাযা ওয়া রাযাক্বানীহি মিন গাইরি হাওলিম মিন্নী ওয়া লা কুওয়াহ।",
+      "bn": "সমস্ত প্রশংসা সেই আল্লাহর, যিনি আমাকে এই খাবার আহার করিয়েছেন এবং আমার কোনো উপায় ও শক্তি ছাড়াই আমাকে এটি রিযিক হিসেবে দান করেছেন।",
+      "en": "All praise is for Allah who fed me this and provided it for me without any might or power from myself.",
+      "repeatCount": 1,
+      "referenceBn": "সুনানে আবু দাউদ ৪০২৩ / সুনানে তিরমিযী ৩৪৫৮",
+      "referenceEn": "Sunan Abi Dawud 4023 / Jami' at-Tirmidhi 3458",
+      "repeatNoteBn": "খাওয়া শেষ করার পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after finishing your meal.",
+      "benefitsBn": [
+        "হাদিসে এসেছে: যে ব্যক্তি খাওয়ার পর এই দোয়া পড়ে, তার পূর্ববর্তী (সগীরা) গুনাহসমূহ ক্ষমা করে দেওয়া হয়।",
+        "খাবারের নেয়ামতের জন্য আল্লাহর প্রতি গভীর কৃতজ্ঞতা ও বিনয় প্রকাশ পায়।"
+      ],
+      "benefitsEn": [
+        "The Prophet (SAW) mentioned that past (minor) sins are forgiven for one who recites it.",
+        "Cultivates humility and gratitude for every provision."
+      ]
+    },
+    {
+      "id": "dua_after_wudu",
+      "titleBn": "ওজু শেষের দোয়া",
+      "titleEn": "After Completing Wudu",
+      "ar": "اَشْهَدُ اَنْ لَّاۤ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ ؕ اَللّٰهُمَّ اجْعَلْنِىْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِىْ مِنَ الْمُتَطَهِّرِيْنَ",
+      "bnPronunciation": "আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু। আল্লাহুম্মাজআলনী মিনাত তাওয়াবীনা ওয়াজআলনী মিনাল মুতাতাহহিরীন।",
+      "bn": "আমি সাক্ষ্য দিচ্ছি যে আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই; এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মদ (সা.) তাঁর বান্দা ও রাসূল। হে আল্লাহ! আমাকে অধিক তাওবাকারীদের এবং পবিত্রতা অর্জনকারীদের অন্তর্ভুক্ত করুন।",
+      "en": "I bear witness that there is no deity worthy of worship except Allah alone, without partner, and I bear witness that Muhammad is His servant and Messenger. O Allah, make me among those who constantly repent and make me among those who purify themselves.",
+      "repeatCount": 1,
+      "referenceBn": "সহীহ মুসলিম ২৩৪ / সুনানে তিরমিযী ৫৫",
+      "referenceEn": "Sahih Muslim 234 / Jami' at-Tirmidhi 55",
+      "repeatNoteBn": "প্রতিবার ওজু শেষ করার পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once upon completing ablution (wudu).",
+      "benefitsBn": [
+        "নবী করীম (সা.) বলেছেন: তার জন্য জান্নাতের আটটি দরজাই খুলে দেওয়া হয়; যেটি দিয়ে ইচ্ছা সে প্রবেশ করতে পারবে।",
+        "তাওহীদের সাক্ষ্যের পাশাপাশি আত্মিক ও বাহ্যিক পবিত্রতার প্রার্থনা।"
+      ],
+      "benefitsEn": [
+        "All eight gates of Paradise are opened for the reciter to enter through whichever he wills.",
+        "Combines testimony of faith with prayers for spiritual and physical purity."
+      ]
+    },
+    {
+      "id": "dua_travel_vehicle",
+      "titleBn": "যানবাহনে ওঠার / সফরের দোয়া",
+      "titleEn": "Boarding a Vehicle / Travel Supplication",
+      "ar": "سُبْحَانَ الَّذِىْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ ۙ وَاِنَّاۤ اِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ",
+      "bnPronunciation": "সুবহানাল্লাযী সাখখারা লানা হাযা ওয়া মা কুন্না লাহু মুকরিনীন; ওয়া ইন্না ইলা রাব্বিনা লামুনক্বালিবূন।",
+      "bn": "পবিত্র ও মহান তিনি, যিনি এটিকে আমাদের অধীনস্থ করে দিয়েছেন; অথচ আমরা তা বশ করতে সক্ষম ছিলাম না। আর নিশ্চয়ই আমরা আমাদের প্রতিপালকের নিকটই ফিরে যাব।",
+      "en": "Exalted is He who has subjected this to us, and we could not have [otherwise] subdued it. And indeed we, to our Lord, will [surely] return.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আয-যুখরুফ ৪৩:১৩-১৪ / সহীহ মুসলিম ১৩৪২",
+      "referenceEn": "Surah Az-Zukhruf 43:13-14 / Sahih Muslim 1342",
+      "repeatNoteBn": "যেকোনো যানবাহনে উঠে (বিসমিল্লাহ ও ৩ বার আলহামদুলিল্লাহ/আল্লাহু আকবারসহ) ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after settling into a vehicle (along with Bismillah).",
+      "benefitsBn": [
+        "যাত্রাপথের নিরাপত্তা ও বিপদ-আপদ থেকে আল্লাহর হেফাজত লাভের কুরআনি দোয়া।",
+        "যাত্রা শুরুতেই আল্লাহর নিয়ামতের শুকরিয়া ও প্রত্যাবর্তনের কথা স্মরণ করায়।"
+      ],
+      "benefitsEn": [
+        "A Quranic supplication for safety and gratitude at the start of any journey.",
+        "Reminds the traveler of Allah's favors and ultimate return to Him."
       ]
     }
   ]

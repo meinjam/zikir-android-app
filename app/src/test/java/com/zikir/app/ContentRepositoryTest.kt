@@ -84,15 +84,15 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetResolves50UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
+    fun duasDatasetResolves58UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
         val repo = ContentRepository(fileReader)
         val surahsById = repo.getSurahs().associateBy { it.id }
         val duas = repo.getDuas()
-        assertEquals(50, duas.duas.size)
+        assertEquals(58, duas.duas.size)
         assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
         assertEquals(
             "Duplicate canonical Arabic text found in catalog.json",
-            50,
+            58,
             duas.duas.map { it.ar.trim() }.toSet().size
         )
 
@@ -119,7 +119,7 @@ class ContentRepositoryTest {
         }
 
         assertEquals(9, duas.duasForCategory("salah").size)
-        assertEquals(17, duas.duasForCategory("after_fard_salah").size)
+        assertEquals(18, duas.duasForCategory("after_fard_salah").size)
         assertEquals(
             listOf(
                 "dua_allahu_akbar",
@@ -135,6 +135,7 @@ class ContentRepositoryTest {
                 "dua_afs_rabbi_inni_lima",
                 "dua_afs_rabbi_habli",
                 "dua_ajirni_minannar",
+                "dua_salah_durood",
                 "dua_afs_rabbana_atina",
                 "dua_afs_rabbir_hamhuma",
                 "dua_afs_rabbana_zalamna",
@@ -146,7 +147,7 @@ class ContentRepositoryTest {
         assertEquals(7, duas.duasForCategory("best_six_dhikr").size)
         assertEquals(
             listOf(
-                "dua_durood_short",
+                "dua_salah_durood",
                 "dua_istighfar",
                 "dua_sayyidul_istighfar",
                 "dua_ya_zal_jalali",
@@ -158,9 +159,20 @@ class ContentRepositoryTest {
         )
         assertEquals(5, duas.duasForCategory("morning_evening").size)
         assertEquals(10, duas.duasForCategory("before_sleep").size)
-        assertEquals(2, duas.duasForCategory("daily_duas").size)
+        assertEquals(10, duas.duasForCategory("daily_duas").size)
         assertEquals(
-            listOf("dua_enter_mosque", "dua_exit_mosque"),
+            listOf(
+                "dua_enter_mosque",
+                "dua_exit_mosque",
+                "dua_wake_up",
+                "dua_leave_home",
+                "dua_enter_washroom",
+                "dua_exit_washroom",
+                "dua_before_meal",
+                "dua_after_meal",
+                "dua_after_wudu",
+                "dua_travel_vehicle"
+            ),
             duas.duasForCategory("daily_duas").map { it.id }
         )
 

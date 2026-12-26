@@ -187,6 +187,11 @@
           ]
         },
         {
+          "duaId": "dua_salah_durood",
+          "repeatNoteBn": "ফরজ নামাজের পর দোয়ার মধ্যে ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once during your post-prayer supplications."
+        },
+        {
           "duaId": "dua_afs_rabbana_atina"
         },
         {
@@ -279,7 +284,9 @@
       "referenceVideoUrl": "https://youtu.be/V6nSNQgdUDI?si=Tyub5H4n22o7E9vz",
       "items": [
         {
-          "duaId": "dua_durood_short"
+          "duaId": "dua_salah_durood",
+          "repeatNoteBn": "যেকোনো সময় বেশি বেশি পাঠ করুন (প্রতিদিন নিয়মিত পড়া উত্তম)।",
+          "repeatNoteEn": "Recite frequently anytime (recommended daily)."
         },
         {
           "duaId": "dua_istighfar"
@@ -366,6 +373,30 @@
         },
         {
           "duaId": "dua_exit_mosque"
+        },
+        {
+          "duaId": "dua_wake_up"
+        },
+        {
+          "duaId": "dua_leave_home"
+        },
+        {
+          "duaId": "dua_enter_washroom"
+        },
+        {
+          "duaId": "dua_exit_washroom"
+        },
+        {
+          "duaId": "dua_before_meal"
+        },
+        {
+          "duaId": "dua_after_meal"
+        },
+        {
+          "duaId": "dua_after_wudu"
+        },
+        {
+          "duaId": "dua_travel_vehicle"
         }
       ]
     }
