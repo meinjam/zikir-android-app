@@ -61,6 +61,8 @@ import com.zikir.app.ui.features.TasbihViewModel
 import com.zikir.app.ui.home.HomeScreen
 import com.zikir.app.ui.home.HomeViewModel
 import com.zikir.app.ui.i18n.LocalAppStrings
+import com.zikir.app.ui.search.GlobalSearchScreen
+import com.zikir.app.ui.search.GlobalSearchViewModel
 import com.zikir.app.ui.settings.SettingsScreen
 import com.zikir.app.ui.settings.SettingsViewModel
 import com.zikir.app.ui.surah.SurahDetailScreen
@@ -79,6 +81,7 @@ object Routes {
     const val AMOL_TRACKER = "amol_tracker"
     const val TASBIH = "tasbih"
     const val ASMAUL_HUSNA = "asmaul_husna"
+    const val SEARCH = "search"
     const val SETTINGS = "settings"
 
     fun duaCategory(id: String) = "dua_category/$id"
@@ -136,6 +139,9 @@ fun ZikirNavHost(
     val asmaulHusnaVm: AsmaulHusnaViewModel = viewModel(
         factory = AsmaulHusnaViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
+    val searchVm: GlobalSearchViewModel = viewModel(
+        factory = GlobalSearchViewModel.Factory(container.contentRepository, container.settingsRepository)
+    )
     val settingsVm: SettingsViewModel = viewModel(
         factory = SettingsViewModel.Factory(
             container.contentRepository,
@@ -179,6 +185,7 @@ fun ZikirNavHost(
                     onOpenSurah = { navigateTab(Routes.SURAH) },
                     onOpenLocationSettings = { navigateTab(Routes.SETTINGS) },
                     onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
+                    onOpenSearch = { navController.navigate(Routes.SEARCH) },
                     onTogglePrayerCompleted = homeVm::togglePrayerCompleted
                 )
             }
@@ -201,7 +208,8 @@ fun ZikirNavHost(
                 DuaCategoryListScreen(
                     state = state,
                     contentPadding = innerPadding,
-                    onOpenCategory = { catId -> navController.navigate(Routes.duaCategory(catId)) }
+                    onOpenCategory = { catId -> navController.navigate(Routes.duaCategory(catId)) },
+                    onOpenDua = { catId, duaId -> navController.navigate(Routes.duaDetail(catId, duaId)) }
                 )
             }
 
@@ -338,6 +346,16 @@ fun ZikirNavHost(
                 AsmaulHusnaScreen(
                     state = state,
                     onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.SEARCH) {
+                val state by searchVm.uiState.collectAsStateWithLifecycle()
+                GlobalSearchScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onOpenDua = { catId, duaId -> navController.navigate(Routes.duaDetail(catId, duaId)) },
+                    onOpenSurah = { id -> navController.navigate(Routes.surahDetail(id)) }
                 )
             }
 

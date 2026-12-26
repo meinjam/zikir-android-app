@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zikir.app.R
+import com.zikir.app.data.engine.ContentSearchEngine
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.model.AllahNameItem
 import com.zikir.app.data.model.AppLanguage
@@ -74,22 +75,7 @@ fun AsmaulHusnaScreen(
     var selectedNumber by remember { mutableStateOf<Int?>(null) }
 
     val filteredNames = remember(state.names, query) {
-        val trimmed = query.trim()
-        if (trimmed.isEmpty()) {
-            state.names
-        } else {
-            val lower = trimmed.lowercase()
-            state.names.filter { item ->
-                val bnDigits = NumberFormatter.localizeDigits(item.number.toString(), AppLanguage.BANGLA)
-                item.number.toString() == trimmed ||
-                    bnDigits == trimmed ||
-                    item.bnName.contains(trimmed, ignoreCase = true) ||
-                    item.enTransliteration.lowercase().contains(lower) ||
-                    item.meaningBn.contains(trimmed, ignoreCase = true) ||
-                    item.meaningEn.lowercase().contains(lower) ||
-                    item.ar.contains(trimmed)
-            }
-        }
+        ContentSearchEngine.searchAllahNames(query, state.names)
     }
 
     val selectedIndex = remember(state.names, selectedNumber) {
@@ -339,7 +325,7 @@ private fun AllahNameRowCard(
 }
 
 @Composable
-private fun AllahNameDetailSheetContent(
+fun AllahNameDetailSheetContent(
     item: AllahNameItem,
     total: Int,
     settings: UserSettings,

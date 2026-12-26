@@ -178,7 +178,17 @@ data class AppStrings(
     val asmaulHusnaEmptySearch: String,
     val asmaulHusnaMeaningLabel: String,
     val asmaulHusnaExplanationLabel: String,
-    val asmaulHusnaReferenceLabel: String
+    val asmaulHusnaReferenceLabel: String,
+    val searchTitle: String,
+    val searchGlobalHint: String,
+    val searchDuasHint: String,
+    val searchSurahsHint: String,
+    val searchFilterAll: String,
+    val searchFilterDuas: String,
+    val searchFilterSurahs: String,
+    val searchFilterNames: String,
+    val searchQuickSuggestionsLabel: String,
+    val searchNoResults: String
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -365,7 +375,17 @@ val BnStrings = AppStrings(
     asmaulHusnaEmptySearch = "কোনো নাম পাওয়া যায়নি",
     asmaulHusnaMeaningLabel = "অর্থ",
     asmaulHusnaExplanationLabel = "ব্যাখ্যা",
-    asmaulHusnaReferenceLabel = "সূত্র"
+    asmaulHusnaReferenceLabel = "সূত্র",
+    searchTitle = "অনুসন্ধান",
+    searchGlobalHint = "দোয়া, সূরা বা আল্লাহর নাম খুঁজুন...",
+    searchDuasHint = "দোয়া বা ক্যাটাগরি খুঁজুন...",
+    searchSurahsHint = "সূরা বা আয়াত খুঁজুন...",
+    searchFilterAll = "সব",
+    searchFilterDuas = "দোয়া",
+    searchFilterSurahs = "সূরা",
+    searchFilterNames = "৯৯ নাম",
+    searchQuickSuggestionsLabel = "জনপ্রিয় অনুসন্ধান",
+    searchNoResults = "কোনো ফলাফল পাওয়া যায়নি"
 )
 
 val EnStrings = AppStrings(
@@ -543,7 +563,17 @@ val EnStrings = AppStrings(
     asmaulHusnaEmptySearch = "No matching names found",
     asmaulHusnaMeaningLabel = "Meaning",
     asmaulHusnaExplanationLabel = "Explanation",
-    asmaulHusnaReferenceLabel = "Reference"
+    asmaulHusnaReferenceLabel = "Reference",
+    searchTitle = "Search",
+    searchGlobalHint = "Search duas, surahs or 99 names...",
+    searchDuasHint = "Search duas or categories...",
+    searchSurahsHint = "Search surahs or ayat...",
+    searchFilterAll = "All",
+    searchFilterDuas = "Duas",
+    searchFilterSurahs = "Surahs",
+    searchFilterNames = "99 Names",
+    searchQuickSuggestionsLabel = "Popular searches",
+    searchNoResults = "No matching results found"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

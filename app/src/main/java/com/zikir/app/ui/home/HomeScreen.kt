@@ -114,6 +114,7 @@ fun HomeScreen(
     onOpenSurah: () -> Unit,
     onOpenLocationSettings: () -> Unit,
     onOpenCalendar: () -> Unit,
+    onOpenSearch: () -> Unit,
     onTogglePrayerCompleted: (PrayerName) -> Unit
 ) {
     val strings = LocalAppStrings.current
@@ -220,29 +221,50 @@ fun HomeScreen(
 
                             Spacer(modifier = Modifier.width(8.dp))
 
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(Color.White.copy(alpha = 0.14f))
-                                    .clickable { onOpenLocationSettings() },
-                                contentAlignment = Alignment.Center
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_bell),
-                                    contentDescription = strings.alarmAction,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                if (state.notificationsEnabled) {
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(top = 7.dp, end = 7.dp)
-                                            .size(8.dp)
-                                            .clip(CircleShape)
-                                            .background(PrayerDotAmber)
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(Color.White.copy(alpha = 0.14f))
+                                        .clickable { onOpenSearch() },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_search),
+                                        contentDescription = strings.searchTitle,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
                                     )
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(Color.White.copy(alpha = 0.14f))
+                                        .clickable { onOpenLocationSettings() },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_bell),
+                                        contentDescription = strings.alarmAction,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    if (state.notificationsEnabled) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(top = 7.dp, end = 7.dp)
+                                                .size(8.dp)
+                                                .clip(CircleShape)
+                                                .background(PrayerDotAmber)
+                                        )
+                                    }
                                 }
                             }
                         }

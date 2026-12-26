@@ -28,12 +28,18 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,9 +52,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.zikir.app.R
+import com.zikir.app.data.engine.ContentSearchEngine
+import com.zikir.app.data.engine.DuaSearchResult
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.DuaCategory
+import com.zikir.app.data.model.DuaDataset
 import com.zikir.app.data.model.DuaItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.i18n.LocalAppStrings
@@ -59,12 +68,23 @@ import com.zikir.app.ui.theme.IndoPakFont
 fun DuaCategoryListScreen(
     state: DuaUiState,
     contentPadding: PaddingValues,
-    onOpenCategory: (String) -> Unit
+    onOpenCategory: (String) -> Unit,
+    onOpenDua: (categoryId: String, duaId: String) -> Unit
 ) {
     val strings = LocalAppStrings.current
     val lang = state.settings.appLanguage
     val catCountText = NumberFormatter.localizeDigits(state.categories.size.toString(), lang)
     val duaCountText = NumberFormatter.localizeDigits(state.allDuas.size.toString(), lang)
+    var query by rememberSaveable { mutableStateOf("") }
+    val hasQuery = query.isNotBlank()
+    val searchResults = remember(state.categories, state.allDuas, state.duasByCategory, query) {
+        if (query.isBlank()) {
+            emptyList()
+        } else {
+            val dataset = DuaDataset(1, state.categories, state.allDuas, state.duasByCategory)
+            ContentSearchEngine.searchDuas(query, dataset)
+        }
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -91,22 +111,170 @@ fun DuaCategoryListScreen(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = {
+                        Text(
+                            text = strings.searchDuasHint,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_search),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    },
+                    trailingIcon = {
+                        if (query.isNotEmpty()) {
+                            IconButton(onClick = { query = "" }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_close),
+                                    contentDescription = strings.reset,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp)
+                )
             }
         }
 
-        itemsIndexed(
-            items = state.categories,
-            key = { _, item -> item.id },
-            contentType = { _, _ -> "category" }
-        ) { index, category ->
-            val count = state.duasForCategory(category.id).size
-            DuaCategoryRowCard(
-                index = index + 1,
-                category = category,
-                duaCount = count,
-                language = lang,
-                duaUnitLabel = strings.quickDuaSubtitle,
-                onClick = { onOpenCategory(category.id) }
+        if (!hasQuery) {
+            itemsIndexed(
+                items = state.categories,
+                key = { _, item -> item.id },
+                contentType = { _, _ -> "category" }
+            ) { index, category ->
+                val count = state.duasForCategory(category.id).size
+                DuaCategoryRowCard(
+                    index = index + 1,
+                    category = category,
+                    duaCount = count,
+                    language = lang,
+                    duaUnitLabel = strings.quickDuaSubtitle,
+                    onClick = { onOpenCategory(category.id) }
+                )
+            }
+        } else if (searchResults.isEmpty()) {
+            item(key = "empty_search", contentType = "empty") {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 48.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = strings.searchNoResults,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        } else {
+            items(
+                items = searchResults,
+                key = { "search_${it.primaryCategoryId}_${it.dua.id}" },
+                contentType = { "dua_search" }
+            ) { result ->
+                DuaSearchRowCard(
+                    result = result,
+                    language = lang,
+                    showBanglaPronunciation = state.settings.showBanglaPronunciation,
+                    onClick = { onOpenDua(result.primaryCategoryId, result.dua.id) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DuaSearchRowCard(
+    result: DuaSearchResult,
+    language: AppLanguage,
+    showBanglaPronunciation: Boolean,
+    onClick: () -> Unit
+) {
+    val dua = result.dua
+    val title = if (language == AppLanguage.BANGLA) dua.titleBn else dua.titleEn
+    val categoryTitle = if (language == AppLanguage.BANGLA) result.primaryCategoryTitleBn else result.primaryCategoryTitleEn
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        onClick = onClick
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (categoryTitle.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f))
+                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = categoryTitle,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Text(
+                        text = dua.ar,
+                        modifier = Modifier.fillMaxWidth(),
+                        fontFamily = IndoPakFont,
+                        fontSize = MaterialTheme.typography.titleLarge.fontSize,
+                        lineHeight = MaterialTheme.typography.displaySmall.lineHeight,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Right,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (showBanglaPronunciation && dua.bnPronunciation.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = dua.bnPronunciation,
+                        fontFamily = BanglaFont,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
             )
         }
     }
