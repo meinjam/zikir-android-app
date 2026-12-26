@@ -82,19 +82,60 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains33VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
+    fun duasDatasetContains56VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
-        assertEquals(33, duas.duas.size)
-        val expectedCatIds = listOf("salah", "after_salah", "fard_salah_adhkar", "best_six_dhikr", "morning_evening", "daily_dhikr", "relief_provision")
+        assertEquals(56, duas.duas.size)
+        val expectedCatIds = listOf("salah", "after_fard_salah", "morning_evening", "fard_salah_adhkar", "best_six_dhikr", "before_sleep", "daily_duas")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
+        val categoriesById = duas.categories.associateBy { it.id }
+        assertEquals(
+            "https://youtu.be/g6JW4z0ZTjU?si=GC2Ib8b7fH8IRpYg",
+            categoriesById["fard_salah_adhkar"]?.referenceVideoUrl
+        )
+        assertEquals(
+            "https://youtu.be/V6nSNQgdUDI?si=Tyub5H4n22o7E9vz",
+            categoriesById["best_six_dhikr"]?.referenceVideoUrl
+        )
         for (cat in duas.categories) {
             assertTrue("Empty category: ${cat.id}", duas.duas.any { cat.id in it.categoryIds })
             assertTrue("Missing subtitleBn on ${cat.id}", cat.subtitleBn.isNotBlank())
+            val videoUrl = cat.referenceVideoUrl
+            if (cat.id !in setOf("fard_salah_adhkar", "best_six_dhikr")) {
+                assertEquals("Unexpected referenceVideoUrl on ${cat.id}", null, videoUrl)
+            } else {
+                assertTrue("Invalid video URL scheme on ${cat.id}: $videoUrl", videoUrl != null && videoUrl.startsWith("https://"))
+            }
         }
         assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
+        assertEquals(13, duas.duas.count { "after_fard_salah" in it.categoryIds })
+        assertEquals(
+            listOf(
+                "dua_afs_allahu_akbar",
+                "dua_afs_istighfar",
+                "dua_afs_antas_salam",
+                "dua_afs_ayatul_kursi",
+                "dua_afs_tasbih_10",
+                "dua_afs_tahlil_yuhyi",
+                "dua_afs_hawqalah_azim",
+                "dua_afs_yunus",
+                "dua_afs_ya_hayyu",
+                "dua_afs_hasbiyallah",
+                "dua_afs_rabbi_inni_lima",
+                "dua_afs_rabbi_habli",
+                "dua_afs_ajirni_minannar"
+            ),
+            duas.duas.filter { "after_fard_salah" in it.categoryIds }.map { it.id }
+        )
         assertEquals(12, duas.duas.count { "fard_salah_adhkar" in it.categoryIds })
         assertEquals(7, duas.duas.count { "best_six_dhikr" in it.categoryIds })
+        assertEquals(5, duas.duas.count { "morning_evening" in it.categoryIds })
+        assertEquals(10, duas.duas.count { "before_sleep" in it.categoryIds })
+        assertEquals(2, duas.duas.count { "daily_duas" in it.categoryIds })
+        assertEquals(
+            listOf("dua_enter_mosque", "dua_exit_mosque"),
+            duas.duas.filter { "daily_duas" in it.categoryIds }.map { it.id }
+        )
         assertEquals(
             listOf(
                 "dua_durood_short",
@@ -110,6 +151,7 @@ class ContentRepositoryTest {
         assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
         val validCatIds = expectedCatIds.toSet()
         for (dua in duas.duas) {
+            assertTrue("Orphaned dua: ${dua.id}", dua.categoryIds.isNotEmpty())
             assertTrue("Unknown categoryId in ${dua.id}", dua.categoryIds.all { it in validCatIds })
             assertTrue(dua.titleBn.isNotBlank())
             assertTrue(dua.titleEn.isNotBlank())

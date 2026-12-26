@@ -45,7 +45,8 @@ data class DuaCategory(
     val titleBn: String,
     val titleEn: String,
     val subtitleBn: String = "",
-    val subtitleEn: String = ""
+    val subtitleEn: String = "",
+    val referenceVideoUrl: String? = null
 )
 
 @Serializable

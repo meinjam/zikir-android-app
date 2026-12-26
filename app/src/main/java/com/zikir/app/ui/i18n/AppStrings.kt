@@ -165,7 +165,10 @@ data class AppStrings(
     val tasbihCustomArabicHint: String,
     val featuresToolsSection: String,
     val calendarToggleGrid: String,
-    val calendarToggleList: String
+    val calendarToggleList: String,
+    val referenceVideoLabel: String,
+    val referenceVideoSubtitle: String,
+    val videoAppUnavailable: String
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -339,7 +342,10 @@ val BnStrings = AppStrings(
     tasbihCustomArabicHint = "আরবি (ঐচ্ছিক)",
     featuresToolsSection = "টুলস",
     calendarToggleGrid = "মাসিক গ্রিড",
-    calendarToggleList = "দৈনিক তালিকা"
+    calendarToggleList = "দৈনিক তালিকা",
+    referenceVideoLabel = "রেফারেন্স ভিডিও",
+    referenceVideoSubtitle = "ইউটিউবে মূল ভিডিও আলোচনা দেখুন",
+    videoAppUnavailable = "ভিডিও খোলার মতো কোনো অ্যাপ পাওয়া যায়নি"
 )
 
 val EnStrings = AppStrings(
@@ -504,7 +510,10 @@ val EnStrings = AppStrings(
     tasbihCustomArabicHint = "Arabic text (optional)",
     featuresToolsSection = "Tools",
     calendarToggleGrid = "Monthly Grid",
-    calendarToggleList = "Daily List"
+    calendarToggleList = "Daily List",
+    referenceVideoLabel = "Reference Video",
+    referenceVideoSubtitle = "Watch source video lecture on YouTube",
+    videoAppUnavailable = "No video or browser app found"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

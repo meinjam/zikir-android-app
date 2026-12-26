@@ -1,5 +1,10 @@
 package com.zikir.app.ui.dua
 
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +37,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -198,6 +204,7 @@ fun DuaCategoryDuasScreen(
     onOpenDua: (String) -> Unit
 ) {
     val strings = LocalAppStrings.current
+    val context = LocalContext.current
     val lang = settings.appLanguage
     val title = if (lang == AppLanguage.BANGLA) category.titleBn else category.titleEn
     val countText = "${NumberFormatter.localizeDigits(duas.size.toString(), lang)} ${strings.quickDuaSubtitle}"
@@ -244,6 +251,61 @@ fun DuaCategoryDuasScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            val videoUrl = category.referenceVideoUrl
+            if (!videoUrl.isNullOrBlank()) {
+                item(key = "reference_video", contentType = "reference_video") {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        onClick = {
+                            openReferenceVideo(context, videoUrl, strings.videoAppUnavailable)
+                        }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_play_circle),
+                                    contentDescription = strings.referenceVideoLabel,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = strings.referenceVideoLabel,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = strings.referenceVideoSubtitle,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(
+                                painter = painterResource(R.drawable.ic_chevron_right),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
             items(
                 items = duas,
                 key = { it.id },
@@ -325,5 +387,19 @@ private fun DuaRowCard(
                 modifier = Modifier.size(18.dp)
             )
         }
+    }
+}
+
+private fun openReferenceVideo(context: Context, url: String, fallbackMessage: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    if (context !is Activity) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    val launched = runCatching {
+        context.startActivity(intent)
+        true
+    }.getOrDefault(false)
+    if (!launched) {
+        Toast.makeText(context, fallbackMessage, Toast.LENGTH_SHORT).show()
     }
 }
