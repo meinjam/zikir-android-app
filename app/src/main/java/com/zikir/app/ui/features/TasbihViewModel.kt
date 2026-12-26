@@ -3,6 +3,7 @@ package com.zikir.app.ui.features
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.zikir.app.data.model.CustomTasbih
 import com.zikir.app.data.model.TASBIH_PRESETS
 import com.zikir.app.data.model.TasbihData
 import com.zikir.app.data.model.TasbihPreset
@@ -23,8 +24,20 @@ data class TasbihUiState(
     val data: TasbihData = TasbihData(),
     val displayTodayTotal: Int = 0
 ) {
+    val activeCustom: CustomTasbih?
+        get() = data.customTasbihs.firstOrNull { it.id == data.selectedPresetId }
+
     val activePreset: TasbihPreset
         get() = TASBIH_PRESETS.firstOrNull { it.id == data.selectedPresetId } ?: TASBIH_PRESETS.first()
+
+    val activeTitleBn: String
+        get() = activeCustom?.title ?: activePreset.titleBn
+
+    val activeTitleEn: String
+        get() = activeCustom?.title ?: activePreset.titleEn
+
+    val activeArabic: String
+        get() = activeCustom?.ar ?: activePreset.ar
 }
 
 class TasbihViewModel(
@@ -72,6 +85,24 @@ class TasbihViewModel(
     fun selectPreset(preset: TasbihPreset) {
         viewModelScope.launch {
             featureRepository.updateTasbih { TasbihReducer.selectPreset(it, preset) }
+        }
+    }
+
+    fun selectCustomTasbih(custom: CustomTasbih) {
+        viewModelScope.launch {
+            featureRepository.updateTasbih { TasbihReducer.selectCustom(it, custom) }
+        }
+    }
+
+    fun addCustomTasbih(title: String, ar: String, target: Int) {
+        viewModelScope.launch {
+            featureRepository.addCustomTasbih(title, ar, target)
+        }
+    }
+
+    fun deleteCustomTasbih(id: String) {
+        viewModelScope.launch {
+            featureRepository.deleteCustomTasbih(id)
         }
     }
 

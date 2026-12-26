@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -44,6 +45,7 @@ import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.LocationSource
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.i18n.LocalAppStrings
+import kotlin.math.roundToInt
 
 private data class FeatureTile(
     val id: String,
@@ -93,26 +95,20 @@ fun FeaturesScreen(
         launchNearbyMosques(granted)
     }
 
-    val amolBadge = if (amolTotalToday > 0) {
-        "${NumberFormatter.localizeDigits(amolCompletedToday.toString(), lang)}/${NumberFormatter.localizeDigits(amolTotalToday.toString(), lang)}"
+    val amolProgress = if (amolTotalToday > 0) {
+        (amolCompletedToday.toFloat() / amolTotalToday).coerceIn(0f, 1f)
     } else {
-        null
+        0f
     }
+    val amolPctText = "${NumberFormatter.localizeDigits((amolProgress * 100f).roundToInt().toString(), lang)}%"
+    val amolBadge = "${NumberFormatter.localizeDigits(amolCompletedToday.toString(), lang)}/${NumberFormatter.localizeDigits(amolTotalToday.toString(), lang)}"
     val tasbihBadge = if (tasbihTotalToday > 0) {
         "${NumberFormatter.localizeDigits(tasbihTotalToday.toString(), lang)} ${strings.tasbihTodayLabel}"
     } else {
         null
     }
 
-    val tiles = listOf(
-        FeatureTile(
-            id = "amol_tracker",
-            iconRes = R.drawable.ic_amol_tracker,
-            title = strings.featureAmolTrackerTitle,
-            subtitle = strings.featureAmolTrackerSubtitle,
-            badge = amolBadge,
-            onClick = onOpenAmolTracker
-        ),
+    val toolTiles = listOf(
         FeatureTile(
             id = "tasbih",
             iconRes = R.drawable.ic_tasbih,
@@ -171,8 +167,79 @@ fun FeaturesScreen(
             }
         }
 
+        // Featured Amol Tracker banner card (Muslim Day style)
+        item(
+            key = "amol_banner",
+            contentType = "banner",
+            span = { GridItemSpan(maxLineSpan) }
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                onClick = onOpenAmolTracker
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CircularPercentRing(
+                        progress = amolProgress,
+                        label = amolPctText,
+                        modifier = Modifier.size(56.dp)
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.amolTrackTodayTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.tertiaryContainer)
+                                .padding(horizontal = 10.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = amolBadge,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                        }
+                    }
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+        }
+
+        item(
+            key = "tools_title",
+            contentType = "section_title",
+            span = { GridItemSpan(maxLineSpan) }
+        ) {
+            Text(
+                text = strings.featuresToolsSection,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+
         items(
-            items = tiles,
+            items = toolTiles,
             key = { it.id },
             contentType = { "feature_tile" }
         ) { tile ->

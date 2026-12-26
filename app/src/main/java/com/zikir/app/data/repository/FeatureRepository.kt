@@ -8,7 +8,9 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.zikir.app.data.model.AmolTrackerData
 import com.zikir.app.data.model.CustomAmol
+import com.zikir.app.data.model.CustomTasbih
 import com.zikir.app.data.model.PrayerName
+import com.zikir.app.data.model.TASBIH_PRESETS
 import com.zikir.app.data.model.TasbihData
 import com.zikir.app.data.model.prayerAmolId
 import kotlinx.coroutines.flow.Flow
@@ -55,6 +57,22 @@ class FeatureRepository(private val context: Context) {
         }
     }
 
+    suspend fun togglePrayerBonus(dateIso: String, bonusId: String) {
+        updateAmolData { current ->
+            val daySet = current.prayerBonusesByDate[dateIso].orEmpty().toMutableSet()
+            if (!daySet.add(bonusId)) {
+                daySet.remove(bonusId)
+            }
+            val nextMap = current.prayerBonusesByDate.toMutableMap()
+            if (daySet.isEmpty()) {
+                nextMap.remove(dateIso)
+            } else {
+                nextMap[dateIso] = daySet
+            }
+            current.copy(prayerBonusesByDate = pruneOldDates(nextMap, dateIso))
+        }
+    }
+
     suspend fun syncPrayerSetForDate(dateIso: String, prayers: Set<PrayerName>) {
         updateAmolData { current ->
             val existing = current.completedByDate[dateIso].orEmpty()
@@ -92,6 +110,44 @@ class FeatureRepository(private val context: Context) {
                 customAmols = remaining,
                 completedByDate = cleanedDates
             )
+        }
+    }
+
+    suspend fun addCustomTasbih(title: String, ar: String, target: Int) {
+        val trimmedTitle = title.trim()
+        if (trimmedTitle.isEmpty()) return
+        val item = CustomTasbih(
+            id = "tasbih_${System.currentTimeMillis()}",
+            title = trimmedTitle,
+            ar = ar.trim(),
+            target = target.coerceAtLeast(0)
+        )
+        updateTasbih { current ->
+            current.copy(
+                customTasbihs = current.customTasbihs + item,
+                selectedPresetId = item.id,
+                target = item.target,
+                count = 0,
+                rounds = 0
+            )
+        }
+    }
+
+    suspend fun deleteCustomTasbih(id: String) {
+        updateTasbih { current ->
+            val remaining = current.customTasbihs.filterNot { it.id == id }
+            if (current.selectedPresetId == id) {
+                val fallback = TASBIH_PRESETS.first()
+                current.copy(
+                    customTasbihs = remaining,
+                    selectedPresetId = fallback.id,
+                    target = fallback.defaultTarget,
+                    count = 0,
+                    rounds = 0
+                )
+            } else {
+                current.copy(customTasbihs = remaining)
+            }
         }
     }
 

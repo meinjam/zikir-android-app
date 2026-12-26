@@ -11,6 +11,8 @@ import com.zikir.app.data.model.DEFAULT_SUNNAH_AMOLS
 import com.zikir.app.data.model.PrayerName
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.data.model.prayerAmolId
+import com.zikir.app.data.model.prayerJamaahId
+import com.zikir.app.data.model.prayerTakbirUlaId
 import com.zikir.app.data.repository.FeatureRepository
 import com.zikir.app.data.repository.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +29,7 @@ data class AmolTrackerUiState(
     val selectedDate: LocalDate = LocalDate.now(),
     val today: LocalDate = LocalDate.now(),
     val completedIds: Set<String> = emptySet(),
+    val completedBonuses: Set<String> = emptySet(),
     val customAmols: List<CustomAmol> = emptyList(),
     val streakDays: Int = 0,
     val totalCount: Int = ALL_OBLIGATORY_PRAYERS.size + DEFAULT_SUNNAH_AMOLS.size,
@@ -76,6 +79,7 @@ class AmolTrackerViewModel(
 
         val completedForSelected = mergedByDate[selectedIso].orEmpty().intersect(validIds)
         val completedForToday = mergedByDate[todayIso].orEmpty().intersect(validIds)
+        val bonusesForSelected = amolData.prayerBonusesByDate[selectedIso].orEmpty()
         val streak = AmolStreakCalculator.calculateStreak(mergedByDate, today)
 
         AmolTrackerUiState(
@@ -83,6 +87,7 @@ class AmolTrackerViewModel(
             selectedDate = selectedDate,
             today = today,
             completedIds = completedForSelected,
+            completedBonuses = bonusesForSelected,
             customAmols = amolData.customAmols,
             streakDays = streak,
             totalCount = validIds.size,
@@ -93,6 +98,13 @@ class AmolTrackerViewModel(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = AmolTrackerUiState()
     )
+
+    fun selectDate(date: LocalDate) {
+        val today = LocalDate.now(zoneId)
+        if (!date.isAfter(today)) {
+            selectedDateFlow.value = date
+        }
+    }
 
     fun togglePrayer(prayer: PrayerName) {
         val current = uiState.value
@@ -111,6 +123,21 @@ class AmolTrackerViewModel(
                 featureRepository.syncPrayerSetForDate(selectedIso, nextPrayers)
             } else {
                 featureRepository.toggleAmol(selectedIso, prayerAmolId(prayer))
+            }
+        }
+    }
+
+    fun togglePrayerBonus(prayer: PrayerName, isJamaah: Boolean) {
+        val current = uiState.value
+        val selectedIso = current.selectedDate.toString()
+        val bonusId = if (isJamaah) prayerJamaahId(prayer) else prayerTakbirUlaId(prayer)
+        val turningOn = bonusId !in current.completedBonuses
+        val prayerDone = prayerAmolId(prayer) in current.completedIds
+        viewModelScope.launch {
+            featureRepository.togglePrayerBonus(selectedIso, bonusId)
+            // Automatically mark parent prayer completed when a bonus tag is checked
+            if (turningOn && !prayerDone) {
+                togglePrayer(prayer)
             }
         }
     }

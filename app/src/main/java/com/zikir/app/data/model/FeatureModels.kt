@@ -12,11 +12,20 @@ data class CustomAmol(
 @Serializable
 data class AmolTrackerData(
     val customAmols: List<CustomAmol> = emptyList(),
-    val completedByDate: Map<String, Set<String>> = emptyMap()
+    val completedByDate: Map<String, Set<String>> = emptyMap(),
+    val prayerBonusesByDate: Map<String, Set<String>> = emptyMap()
 )
+
+enum class AmolCategory {
+    NAFL,
+    QURAN_ILM,
+    PROTECTION_DUAS,
+    SELF_DEV
+}
 
 data class BuiltInAmol(
     val id: String,
+    val category: AmolCategory,
     val titleBn: String,
     val titleEn: String,
     val subtitleBn: String,
@@ -24,51 +33,122 @@ data class BuiltInAmol(
 )
 
 val DEFAULT_SUNNAH_AMOLS: List<BuiltInAmol> = listOf(
+    // নফল নামাজ সমূহ (2)
+    BuiltInAmol(
+        id = "amol_duha",
+        category = AmolCategory.NAFL,
+        titleBn = "দুহা (ইশরাক ও চাশত)",
+        titleEn = "Duha (Ishraq & Chasht)",
+        subtitleBn = "সূর্যোদয়ের পর থেকে জাওয়ালের আগে",
+        subtitleEn = "Between sunrise and Zawal"
+    ),
+    BuiltInAmol(
+        id = "amol_tahajjud",
+        category = AmolCategory.NAFL,
+        titleBn = "তাহাজ্জুদ",
+        titleEn = "Tahajjud",
+        subtitleBn = "রাতের শেষ তৃতীয়াংশে নফল সালাত",
+        subtitleEn = "Night prayer in the last third"
+    ),
+
+    // কুরআন ও দ্বীনী ইলম (3)
     BuiltInAmol(
         id = "amol_quran",
+        category = AmolCategory.QURAN_ILM,
         titleBn = "কুরআন তিলাওয়াত",
         titleEn = "Quran Recitation",
-        subtitleBn = "অল্প হলেও প্রতিদিন অর্থসহ বা তিলাওয়াত",
+        subtitleBn = "অল্প হলেও প্রতিদিন নিয়মিত তিলাওয়াত",
         subtitleEn = "Daily recitation, even a few verses"
     ),
     BuiltInAmol(
+        id = "amol_quran_meaning",
+        category = AmolCategory.QURAN_ILM,
+        titleBn = "অর্থসহ কুরআন অধ্যয়ন",
+        titleEn = "Quran with Translation",
+        subtitleBn = "অন্তত ১ রুকু বা কিছু আয়াতের অর্থ পড়া",
+        subtitleEn = "Reflect on meanings of selected verses"
+    ),
+    BuiltInAmol(
+        id = "amol_hadith_ilm",
+        category = AmolCategory.QURAN_ILM,
+        titleBn = "হাদীস বা দ্বীনী ইলম চর্চা",
+        titleEn = "Hadith & Islamic Study",
+        subtitleBn = "সহীহ হাদীস বা উপকারী ইসলামী বই পড়া",
+        subtitleEn = "Read a hadith or beneficial knowledge"
+    ),
+
+    // হেফাজতের দুআ ও যিকির (5)
+    BuiltInAmol(
         id = "amol_morning_evening",
+        category = AmolCategory.PROTECTION_DUAS,
         titleBn = "সকাল-সন্ধ্যার যিকির",
         titleEn = "Morning & Evening Adhkar",
         subtitleBn = "ফজর ও মাগরিবের পর মাসনূন যিকির",
         subtitleEn = "Sunnah adhkar after Fajr & Maghrib"
     ),
     BuiltInAmol(
+        id = "amol_ayatul_kursi",
+        category = AmolCategory.PROTECTION_DUAS,
+        titleBn = "ফরজ নামাজের পর আয়াতুল কুরসি",
+        titleEn = "Ayatul Kursi After Prayer",
+        subtitleBn = "প্রতি ফরজ সালাতের পর পাঠ",
+        subtitleEn = "Recite after every obligatory prayer"
+    ),
+    BuiltInAmol(
+        id = "amol_sleep_surah",
+        category = AmolCategory.PROTECTION_DUAS,
+        titleBn = "ঘুমানোর আগে সূরা মুলক / তিন কুল",
+        titleEn = "Bedtime Surah Mulk / 3 Quls",
+        subtitleBn = "রাতে সুরক্ষার মাসনূন আমল",
+        subtitleEn = "Sunnah bedtime protection recitation"
+    ),
+    BuiltInAmol(
         id = "amol_istighfar",
-        titleBn = "ইস্তিগফার পাঠ",
-        titleEn = "Seeking Forgiveness (Istighfar)",
-        subtitleBn = "কমপক্ষে ১০০ বার আস্তাগফিরুল্লাহ",
-        subtitleEn = "At least 100 times Astaghfirullah"
+        category = AmolCategory.PROTECTION_DUAS,
+        titleBn = "ইস্তিগফার (১০০ বার)",
+        titleEn = "Istighfar (100x)",
+        subtitleBn = "সকাল-সন্ধ্যা ও সারাদিনে ক্ষমা প্রার্থনা",
+        subtitleEn = "Seeking Allah's forgiveness daily"
     ),
     BuiltInAmol(
         id = "amol_durood",
+        category = AmolCategory.PROTECTION_DUAS,
         titleBn = "দরূদ শরীফ পাঠ",
         titleEn = "Sending Durood",
-        subtitleBn = "সকাল-সন্ধ্যা ও সারাদিনে দরূদ শরীফ",
+        subtitleBn = "নবী করীম (সা.)-এর ওপর দরূদ ও সালাম",
         subtitleEn = "Blessings upon the Prophet (SAW)"
     ),
-    BuiltInAmol(
-        id = "amol_nafl",
-        titleBn = "নফল / তাহাজ্জুদ / দুহা সালাত",
-        titleEn = "Nafl, Tahajjud or Duha Prayer",
-        subtitleBn = "ইশরাক, চাশত, আওয়াবিন বা তাহাজ্জুদ",
-        subtitleEn = "Optional prayers during the day or night"
-    ),
+
+    // আত্ম উন্নয়ন (3)
     BuiltInAmol(
         id = "amol_sadaqah",
-        titleBn = "সদকা বা ভালো কাজ",
-        titleEn = "Charity or Good Deed",
-        subtitleBn = "দান, সাহায্য বা উত্তম আচরণ",
-        subtitleEn = "Giving charity or helping someone"
+        category = AmolCategory.SELF_DEV,
+        titleBn = "সদকা বা দান-খয়রাত",
+        titleEn = "Charity (Sadaqah)",
+        subtitleBn = "অল্প হলেও দান বা কারও উপকার করা",
+        subtitleEn = "Give charity or help someone in need"
+    ),
+    BuiltInAmol(
+        id = "amol_avoid_backbiting",
+        category = AmolCategory.SELF_DEV,
+        titleBn = "গীবত ও অপ্রয়োজনীয় কথা বর্জন",
+        titleEn = "Avoid Backbiting & Idle Talk",
+        subtitleBn = "জিহ্বা ও আচরণে সংযম বজায় রাখা",
+        subtitleEn = "Guard speech and conduct today"
+    ),
+    BuiltInAmol(
+        id = "amol_family_service",
+        category = AmolCategory.SELF_DEV,
+        titleBn = "পিতা-মাতা ও পরিবারের খেদমত",
+        titleEn = "Serving Parents & Family",
+        subtitleBn = "উত্তম আচরণ, খোঁজখবর ও দোয়া",
+        subtitleEn = "Kindness, care and dua for family"
     )
 )
 
 fun prayerAmolId(prayer: PrayerName): String = "prayer_${prayer.name}"
+fun prayerJamaahId(prayer: PrayerName): String = "jamaah_${prayer.name}"
+fun prayerTakbirUlaId(prayer: PrayerName): String = "takbir_${prayer.name}"
 
 object AmolStreakCalculator {
     fun calculateStreak(
@@ -89,6 +169,14 @@ object AmolStreakCalculator {
     }
 }
 
+@Serializable
+data class CustomTasbih(
+    val id: String,
+    val title: String,
+    val ar: String = "",
+    val target: Int = 33
+)
+
 data class TasbihPreset(
     val id: String,
     val ar: String,
@@ -98,6 +186,13 @@ data class TasbihPreset(
 )
 
 val TASBIH_PRESETS: List<TasbihPreset> = listOf(
+    TasbihPreset(
+        id = "general",
+        ar = "",
+        titleBn = "সাধারণ",
+        titleEn = "General",
+        defaultTarget = 100
+    ),
     TasbihPreset(
         id = "subhanallah",
         ar = "سُبْحَانَ اللّٰهِ",
@@ -151,14 +246,15 @@ val TASBIH_PRESETS: List<TasbihPreset> = listOf(
 
 @Serializable
 data class TasbihData(
-    val selectedPresetId: String = "subhanallah",
+    val selectedPresetId: String = "general",
     val count: Int = 0,
-    val target: Int = 33,
+    val target: Int = 100,
     val rounds: Int = 0,
     val todayDateIso: String = "",
     val todayTotal: Int = 0,
     val allTimeTotal: Long = 0L,
-    val hapticEnabled: Boolean = true
+    val hapticEnabled: Boolean = true,
+    val customTasbihs: List<CustomTasbih> = emptyList()
 )
 
 object TasbihReducer {
@@ -199,6 +295,13 @@ object TasbihReducer {
         count = 0,
         rounds = 0,
         target = preset.defaultTarget
+    )
+
+    fun selectCustom(state: TasbihData, custom: CustomTasbih): TasbihData = state.copy(
+        selectedPresetId = custom.id,
+        count = 0,
+        rounds = 0,
+        target = custom.target.coerceAtLeast(0)
     )
 
     fun setTarget(state: TasbihData, newTarget: Int): TasbihData = state.copy(

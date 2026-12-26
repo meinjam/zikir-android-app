@@ -179,6 +179,43 @@ object HijriCalendarEngine {
         return NumberFormatter.localizeDigits(text, language)
     }
 
+    fun gregorianMonthName(monthValue: Int, language: AppLanguage): String {
+        val idx = (monthValue - 1).coerceIn(0, 11)
+        return if (language == AppLanguage.BANGLA) GREGORIAN_MONTHS_BN[idx] else GREGORIAN_MONTHS_FULL_EN[idx]
+    }
+
+    fun weekdayShort(dayOfWeek: java.time.DayOfWeek, language: AppLanguage): String {
+        val idx = dayOfWeek.value - 1
+        return if (language == AppLanguage.BANGLA) WEEKDAYS_SHORT_BN[idx] else WEEKDAYS_SHORT_EN[idx]
+    }
+
+    fun weekdayFull(dayOfWeek: java.time.DayOfWeek, language: AppLanguage): String {
+        val idx = dayOfWeek.value - 1
+        return if (language == AppLanguage.BANGLA) WEEKDAYS_FULL_BN[idx] else WEEKDAYS_FULL_EN[idx]
+    }
+
+    fun formatDateWithWeekday(date: LocalDate, language: AppLanguage): String {
+        val month = if (language == AppLanguage.BANGLA) {
+            GREGORIAN_MONTHS_BN[date.monthValue - 1]
+        } else {
+            GREGORIAN_MONTHS_EN[date.monthValue - 1]
+        }
+        val weekday = weekdayFull(date.dayOfWeek, language)
+        val text = "${date.dayOfMonth} $month, ${date.year} - $weekday"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
+    fun formatWeekdayMonthDayYear(date: LocalDate, language: AppLanguage): String {
+        val month = if (language == AppLanguage.BANGLA) {
+            GREGORIAN_MONTHS_BN[date.monthValue - 1]
+        } else {
+            GREGORIAN_MONTHS_EN[date.monthValue - 1]
+        }
+        val weekday = weekdayFull(date.dayOfWeek, language)
+        val text = "$weekday, $month ${date.dayOfMonth}, ${date.year}"
+        return NumberFormatter.localizeDigits(text, language)
+    }
+
     fun formatMonthSpan(yearMonth: YearMonth, offsetDays: Int, language: AppLanguage): String {
         val first = fromGregorianDate(yearMonth.atDay(1), offsetDays)
         val last = fromGregorianDate(yearMonth.atEndOfMonth(), offsetDays)

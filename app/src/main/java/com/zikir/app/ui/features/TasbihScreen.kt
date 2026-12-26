@@ -19,29 +19,30 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +65,7 @@ import androidx.compose.ui.unit.sp
 import com.zikir.app.R
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.model.AppLanguage
+import com.zikir.app.data.model.CustomTasbih
 import com.zikir.app.data.model.TASBIH_PRESETS
 import com.zikir.app.data.model.TasbihPreset
 import com.zikir.app.ui.components.ArabicText
@@ -79,6 +81,9 @@ fun TasbihScreen(
     onBack: () -> Unit,
     onTap: (() -> Unit) -> Unit,
     onSelectPreset: (TasbihPreset) -> Unit,
+    onSelectCustom: (CustomTasbih) -> Unit,
+    onAddCustom: (String, String, Int) -> Unit,
+    onDeleteCustom: (String) -> Unit,
     onSetTarget: (Int) -> Unit,
     onReset: () -> Unit,
     onToggleHaptic: () -> Unit
@@ -87,8 +92,10 @@ fun TasbihScreen(
     val lang = state.settings.appLanguage
     val haptics = LocalHapticFeedback.current
     val data = state.data
-    val preset = state.activePreset
+
+    var showPresetSheet by remember { mutableStateOf(false) }
     var showTargetDialog by remember { mutableStateOf(false) }
+    var showAddCustomDialog by remember { mutableStateOf(false) }
 
     val progressTarget = if (data.target > 0) {
         (data.count.toFloat() / data.target).coerceIn(0f, 1f)
@@ -102,15 +109,17 @@ fun TasbihScreen(
     )
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
     val activeColor = MaterialTheme.colorScheme.primary
-    val presetTitle = if (lang == AppLanguage.BANGLA) preset.titleBn else preset.titleEn
+    val activeTitle = if (lang == AppLanguage.BANGLA) state.activeTitleBn else state.activeTitleEn
+    val activeArabic = state.activeArabic
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 title = {
                     Text(
                         text = strings.featureTasbihTitle,
                         style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -151,72 +160,66 @@ fun TasbihScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(top = innerPadding.calculateTopPadding())
                 .consumeWindowInsets(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(
-                    top = innerPadding.calculateTopPadding() + 8.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 28.dp
-                ),
+                .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                items(items = TASBIH_PRESETS, key = { it.id }) { item ->
-                    val selected = item.id == preset.id
-                    FilterChip(
-                        selected = selected,
-                        onClick = { onSelectPreset(item) },
-                        label = {
-                            Text(
-                                text = if (lang == AppLanguage.BANGLA) item.titleBn else item.titleEn,
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                SectionCard {
-                    if (preset.ar.isNotBlank()) {
-                        ArabicText(
-                            text = preset.ar,
-                            fontSizeSp = state.settings.arabicFontSizeSp.coerceAtMost(32f),
-                            textAlign = TextAlign.Center,
-                            tajweedEnabled = state.settings.tajweedColorEnabled
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                    }
-                    Text(
-                        text = presetTitle,
-                        modifier = Modifier.fillMaxWidth(),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            // Large circular tap counter
-            val interactionSource = remember { MutableInteractionSource() }
-            Box(
+            // Top dropdown selector card (Muslim Day style)
+            Surface(
                 modifier = Modifier
-                    .size(240.dp)
-                    .clip(CircleShape)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                onClick = { showPresetSheet = true }
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_tasbih),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = activeTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_down),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+
+            // Full-screen zen tap area (Muslim Day style)
+            val tapInteraction = remember { MutableInteractionSource() }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
                     .clickable(
-                        interactionSource = interactionSource,
+                        interactionSource = tapInteraction,
                         indication = null
                     ) {
                         if (data.hapticEnabled) {
@@ -227,82 +230,79 @@ fun TasbihScreen(
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                             }
                         }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val strokePx = 12.dp.toPx()
-                    drawCircle(
-                        color = trackColor,
-                        style = Stroke(width = strokePx)
-                    )
-                    if (data.target > 0) {
-                        drawArc(
-                            color = activeColor,
-                            startAngle = -90f,
-                            sweepAngle = animatedProgress * 360f,
-                            useCenter = false,
-                            style = Stroke(width = strokePx, cap = StrokeCap.Round)
-                        )
-                    } else {
-                        drawCircle(
-                            color = activeColor.copy(alpha = 0.45f),
-                            style = Stroke(width = strokePx)
-                        )
                     }
+                    .padding(horizontal = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                if (activeArabic.isNotBlank()) {
+                    ArabicText(
+                        text = activeArabic,
+                        fontSizeSp = state.settings.arabicFontSizeSp.coerceAtMost(32f),
+                        textAlign = TextAlign.Center,
+                        tajweedEnabled = state.settings.tajweedColorEnabled
+                    )
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
 
-                Surface(
-                    modifier = Modifier.size(196.dp),
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    shadowElevation = 2.dp
+                Box(
+                    modifier = Modifier.size(256.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = NumberFormatter.localizeDigits(data.count.toString(), lang),
-                            fontSize = 52.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val strokePx = 10.dp.toPx()
+                        drawCircle(
+                            color = trackColor,
+                            style = Stroke(width = strokePx)
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MaterialTheme.colorScheme.surfaceVariant)
-                                .clickable { showTargetDialog = true }
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
-                        ) {
-                            val targetLabel = if (data.target > 0) {
-                                "${strings.repeatTarget}: ${NumberFormatter.localizeDigits(data.target.toString(), lang)}"
-                            } else {
-                                strings.tasbihFreeLabel
-                            }
-                            Text(
-                                text = targetLabel,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                        if (data.target > 0) {
+                            drawArc(
+                                color = activeColor,
+                                startAngle = -90f,
+                                sweepAngle = animatedProgress * 360f,
+                                useCenter = false,
+                                style = Stroke(width = strokePx, cap = StrokeCap.Round)
+                            )
+                        } else {
+                            drawCircle(
+                                color = activeColor.copy(alpha = 0.45f),
+                                style = Stroke(width = strokePx)
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = strings.tasbihTapHint,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = NumberFormatter.localizeDigits(data.count.toString(), lang),
+                            fontSize = 64.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        val targetLabel = if (data.target > 0) {
+                            "/ ${NumberFormatter.localizeDigits(data.target.toString(), lang)}"
+                        } else {
+                            strings.tasbihFreeLabel
+                        }
+                        Text(
+                            text = targetLabel,
+                            fontSize = 18.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { showTargetDialog = true }
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
-
-            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+            // Unobtrusive bottom stats bar
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+            ) {
                 SectionCard {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -316,7 +316,7 @@ fun TasbihScreen(
                         Box(
                             modifier = Modifier
                                 .width(1.dp)
-                                .height(38.dp)
+                                .height(34.dp)
                                 .background(MaterialTheme.colorScheme.outlineVariant)
                         )
                         TasbihStatItem(
@@ -327,7 +327,7 @@ fun TasbihScreen(
                         Box(
                             modifier = Modifier
                                 .width(1.dp)
-                                .height(38.dp)
+                                .height(34.dp)
                                 .background(MaterialTheme.colorScheme.outlineVariant)
                         )
                         TasbihStatItem(
@@ -339,6 +339,238 @@ fun TasbihScreen(
                 }
             }
         }
+    }
+
+    // Bottom sheet preset selector (Muslim Day style)
+    if (showPresetSheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showPresetSheet = false },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = strings.tasbihSelectTitle,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    IconButton(onClick = { showPresetSheet = false }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_close),
+                            contentDescription = strings.closeLabel,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    contentPadding = PaddingValues(top = 8.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    // Add custom tasbih banner
+                    item(key = "add_custom") {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                            onClick = {
+                                showPresetSheet = false
+                                showAddCustomDialog = true
+                            }
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(MaterialTheme.colorScheme.primaryContainer),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_add),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = strings.tasbihAddCustomTitle,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        text = strings.tasbihAddCustomSubtitle,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_chevron_right),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    // My custom tasbihs
+                    item(key = "my_section") {
+                        Text(
+                            text = strings.tasbihMyListSection,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp, start = 4.dp)
+                        )
+                    }
+
+                    if (data.customTasbihs.isEmpty()) {
+                        item(key = "my_empty") {
+                            Text(
+                                text = strings.tasbihNoCustomYet,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp)
+                            )
+                        }
+                    } else {
+                        items(items = data.customTasbihs, key = { it.id }) { custom ->
+                            val selected = data.selectedPresetId == custom.id
+                            TasbihChoiceCard(
+                                title = custom.title,
+                                arabic = custom.ar,
+                                targetLabel = if (custom.target > 0) {
+                                    "${strings.repeatTarget} ${NumberFormatter.localizeDigits(custom.target.toString(), lang)}"
+                                } else {
+                                    strings.tasbihFreeLabel
+                                },
+                                selected = selected,
+                                onSelect = {
+                                    onSelectCustom(custom)
+                                    showPresetSheet = false
+                                },
+                                onDelete = { onDeleteCustom(custom.id) }
+                            )
+                        }
+                    }
+
+                    item(key = "divider") {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = 4.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant
+                        )
+                    }
+
+                    // Predefined section
+                    item(key = "predefined_section") {
+                        Text(
+                            text = strings.tasbihPredefinedSection,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
+                    items(items = TASBIH_PRESETS, key = { it.id }) { item ->
+                        val selected = data.selectedPresetId == item.id
+                        val targetLabel = when {
+                            item.id == "general" -> null
+                            item.defaultTarget > 0 -> "${strings.repeatTarget} ${NumberFormatter.localizeDigits(item.defaultTarget.toString(), lang)}"
+                            else -> strings.tasbihFreeLabel
+                        }
+                        TasbihChoiceCard(
+                            title = if (lang == AppLanguage.BANGLA) item.titleBn else item.titleEn,
+                            arabic = item.ar,
+                            targetLabel = targetLabel,
+                            selected = selected,
+                            onSelect = {
+                                onSelectPreset(item)
+                                showPresetSheet = false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showAddCustomDialog) {
+        var name by remember { mutableStateOf("") }
+        var arabic by remember { mutableStateOf("") }
+        var targetText by remember { mutableStateOf("33") }
+        AlertDialog(
+            onDismissRequest = { showAddCustomDialog = false },
+            title = { Text(strings.tasbihAddCustomTitle) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        placeholder = { Text(strings.tasbihCustomNameHint) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = arabic,
+                        onValueChange = { arabic = it },
+                        placeholder = { Text(strings.tasbihCustomArabicHint) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = targetText,
+                        onValueChange = { raw -> targetText = raw.filter { it.isDigit() }.take(5) },
+                        placeholder = { Text(strings.tasbihCustomTargetHint) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        if (name.isNotBlank()) {
+                            onAddCustom(name, arabic, targetText.toIntOrNull() ?: 33)
+                            showAddCustomDialog = false
+                        }
+                    }
+                ) {
+                    Text(strings.saveLabel)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddCustomDialog = false }) {
+                    Text(strings.cancelLabel)
+                }
+            }
+        )
     }
 
     if (showTargetDialog) {
@@ -406,6 +638,111 @@ fun TasbihScreen(
 }
 
 @Composable
+private fun TasbihChoiceCard(
+    title: String,
+    arabic: String,
+    targetLabel: String?,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    onDelete: (() -> Unit)? = null
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+        },
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+        ),
+        onClick = onSelect
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_tasbih),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (arabic.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = arabic,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (!targetLabel.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = targetLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+            if (onDelete != null) {
+                IconButton(onClick = onDelete) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_delete),
+                        contentDescription = "Delete",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Surface(
+                modifier = Modifier.size(26.dp),
+                shape = CircleShape,
+                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(
+                    width = 1.6.dp,
+                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                )
+            ) {
+                if (selected) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_check),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun TasbihStatItem(
     label: String,
     value: String,
@@ -417,7 +754,7 @@ private fun TasbihStatItem(
     ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )

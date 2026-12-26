@@ -146,7 +146,26 @@ data class AppStrings(
     val tasbihCustomTargetHint: String,
     val tasbihVibrationOn: String,
     val tasbihVibrationOff: String,
-    val mosqueMapUnavailable: String
+    val mosqueMapUnavailable: String,
+    val amolTrackTodayTitle: String,
+    val amolPrayedInJamaah: String,
+    val amolTakbirUla: String,
+    val amolFutureNotAllowed: String,
+    val amolNaflSection: String,
+    val amolQuranIlmSection: String,
+    val amolProtectionDuasSection: String,
+    val amolSelfDevSection: String,
+    val tasbihSelectTitle: String,
+    val tasbihAddCustomTitle: String,
+    val tasbihAddCustomSubtitle: String,
+    val tasbihMyListSection: String,
+    val tasbihNoCustomYet: String,
+    val tasbihPredefinedSection: String,
+    val tasbihCustomNameHint: String,
+    val tasbihCustomArabicHint: String,
+    val featuresToolsSection: String,
+    val calendarToggleGrid: String,
+    val calendarToggleList: String
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -301,7 +320,26 @@ val BnStrings = AppStrings(
     tasbihCustomTargetHint = "নিজের সংখ্যা লিখুন",
     tasbihVibrationOn = "ভাইব্রেশন চালু",
     tasbihVibrationOff = "ভাইব্রেশন বন্ধ",
-    mosqueMapUnavailable = "ম্যাপ খোলার মতো কোনো অ্যাপ পাওয়া যায়নি"
+    mosqueMapUnavailable = "ম্যাপ খোলার মতো কোনো অ্যাপ পাওয়া যায়নি",
+    amolTrackTodayTitle = "আজকের আমল ট্র্যাক করুন",
+    amolPrayedInJamaah = "জামাতে নামাজ পড়েছি",
+    amolTakbirUla = "তাকবীরে উলা",
+    amolFutureNotAllowed = "ভবিষ্যতের আমল ট্র্যাক করা সম্ভব নয়",
+    amolNaflSection = "নফল নামাজ সমূহ",
+    amolQuranIlmSection = "কুরআন ও দ্বীনী ইলম",
+    amolProtectionDuasSection = "হেফাজতের দুআ ও যিকির",
+    amolSelfDevSection = "আত্ম উন্নয়ন",
+    tasbihSelectTitle = "তাসবীহ নির্বাচন করুন",
+    tasbihAddCustomTitle = "কাস্টম তাসবীহ যোগ করুন",
+    tasbihAddCustomSubtitle = "নিজের যিকির ও লক্ষ্য যোগ করুন",
+    tasbihMyListSection = "আমার তাসবীহসমূহ",
+    tasbihNoCustomYet = "এখনো কোনো কাস্টম তাসবীহ নেই",
+    tasbihPredefinedSection = "প্রি-ডিফাইন্ড",
+    tasbihCustomNameHint = "তাসবীহের নাম (যেমন: সুবহানাল্লাহি ওয়া বিহামদিহি)",
+    tasbihCustomArabicHint = "আরবি (ঐচ্ছিক)",
+    featuresToolsSection = "টুলস",
+    calendarToggleGrid = "মাসিক গ্রিড",
+    calendarToggleList = "দৈনিক তালিকা"
 )
 
 val EnStrings = AppStrings(
@@ -447,7 +485,26 @@ val EnStrings = AppStrings(
     tasbihCustomTargetHint = "Enter custom count",
     tasbihVibrationOn = "Vibration On",
     tasbihVibrationOff = "Vibration Off",
-    mosqueMapUnavailable = "No map or browser app found"
+    mosqueMapUnavailable = "No map or browser app found",
+    amolTrackTodayTitle = "Track Today's Deeds",
+    amolPrayedInJamaah = "Prayed in Jama'ah",
+    amolTakbirUla = "Takbir-e-Ula",
+    amolFutureNotAllowed = "Cannot track future dates",
+    amolNaflSection = "Nafl Prayers",
+    amolQuranIlmSection = "Quran & Islamic Knowledge",
+    amolProtectionDuasSection = "Protection Duas & Dhikr",
+    amolSelfDevSection = "Self Development",
+    tasbihSelectTitle = "Select Tasbih",
+    tasbihAddCustomTitle = "Add Custom Tasbih",
+    tasbihAddCustomSubtitle = "Add your own dhikr & target",
+    tasbihMyListSection = "My Tasbihs",
+    tasbihNoCustomYet = "No custom tasbih yet",
+    tasbihPredefinedSection = "Predefined",
+    tasbihCustomNameHint = "Tasbih name",
+    tasbihCustomArabicHint = "Arabic text (optional)",
+    featuresToolsSection = "Tools",
+    calendarToggleGrid = "Monthly Grid",
+    calendarToggleList = "Daily List"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

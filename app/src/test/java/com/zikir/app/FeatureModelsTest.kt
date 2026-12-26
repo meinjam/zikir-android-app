@@ -1,6 +1,9 @@
 package com.zikir.app
 
+import com.zikir.app.data.model.ALL_OBLIGATORY_PRAYERS
 import com.zikir.app.data.model.AmolStreakCalculator
+import com.zikir.app.data.model.CustomTasbih
+import com.zikir.app.data.model.DEFAULT_SUNNAH_AMOLS
 import com.zikir.app.data.model.TASBIH_PRESETS
 import com.zikir.app.data.model.TasbihData
 import com.zikir.app.data.model.TasbihReducer
@@ -103,5 +106,21 @@ class FeatureModelsTest {
             "2026-12-24" to setOf("amol_quran")
         )
         assertEquals(0, AmolStreakCalculator.calculateStreak(broken, today))
+    }
+
+    @Test
+    fun builtInAmolsCountIs18AndCustomTasbihSelectionResetsCurrentCycle() {
+        assertEquals(18, ALL_OBLIGATORY_PRAYERS.size + DEFAULT_SUNNAH_AMOLS.size)
+        val custom = CustomTasbih(id = "tasbih_1", title = "সুবহানাল্লাহি ওয়া বিহামদিহি", ar = "", target = 100)
+        val selected = TasbihReducer.selectCustom(
+            TasbihData(count = 15, rounds = 1, todayTotal = 48, allTimeTotal = 200L),
+            custom
+        )
+        assertEquals("tasbih_1", selected.selectedPresetId)
+        assertEquals(100, selected.target)
+        assertEquals(0, selected.count)
+        assertEquals(0, selected.rounds)
+        assertEquals(48, selected.todayTotal)
+        assertEquals(200L, selected.allTimeTotal)
     }
 }

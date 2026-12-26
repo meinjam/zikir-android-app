@@ -33,8 +33,19 @@ data class CalendarDayCell(
     val isFriday: Boolean
 )
 
+data class CalendarDayScheduleItem(
+    val date: LocalDate,
+    val isToday: Boolean,
+    val isFriday: Boolean,
+    val gregorianHeader: String,
+    val hijriAndBanglaSub: String,
+    val schedule: DailyPrayerSchedule
+)
+
 data class CalendarUiState(
     val displayedMonth: YearMonth = YearMonth.now(),
+    val displayedMonthValue: Int = LocalDate.now().monthValue,
+    val displayedYear: Int = LocalDate.now().year,
     val selectedDate: LocalDate = LocalDate.now(),
     val today: LocalDate = LocalDate.now(),
     val language: AppLanguage = AppLanguage.BANGLA,
@@ -44,6 +55,7 @@ data class CalendarUiState(
     val banglaMonthSpan: String = "",
     val hijriMonthSpan: String = "",
     val cells: List<CalendarDayCell?> = emptyList(),
+    val dailyItems: List<CalendarDayScheduleItem> = emptyList(),
     val selectedHijriFull: String = "",
     val selectedBanglaFull: String = "",
     val selectedGregorianFull: String = "",
@@ -89,19 +101,41 @@ class CalendarViewModel(
 
         val firstOfMonth = month.atDay(1)
         val leadingEmpty = firstOfMonth.dayOfWeek.value % 7
+        val dailyItems = ArrayList<CalendarDayScheduleItem>(month.lengthOfMonth())
         val cells = buildList<CalendarDayCell?> {
             repeat(leadingEmpty) { add(null) }
             for (day in 1..month.lengthOfMonth()) {
                 val date = month.atDay(day)
                 val hd = HijriCalendarEngine.fromGregorianDate(date, settings.hijriOffsetDays)
+                val isToday = date == today
+                val isFriday = date.dayOfWeek == DayOfWeek.FRIDAY
                 add(
                     CalendarDayCell(
                         date = date,
                         gregorianDay = NumberFormatter.localizeDigits(day.toString(), lang),
                         hijriDay = NumberFormatter.localizeDigits(hd.day.toString(), lang),
-                        isToday = date == today,
+                        isToday = isToday,
                         isSelected = date == selectedDate,
-                        isFriday = date.dayOfWeek == DayOfWeek.FRIDAY
+                        isFriday = isFriday
+                    )
+                )
+                val daySchedule = PrayerTimeEngine.calculate(
+                    date = date,
+                    now = date.atTime(LocalTime.NOON).atZone(zoneId).toInstant(),
+                    lat = lat,
+                    lng = lng,
+                    zoneId = zoneId
+                )
+                val hijriText = HijriCalendarEngine.formatDateOnly(date, settings.hijriOffsetDays, lang)
+                val banglaText = BanglaCalendarEngine.format(date, lang)
+                dailyItems.add(
+                    CalendarDayScheduleItem(
+                        date = date,
+                        isToday = isToday,
+                        isFriday = isFriday,
+                        gregorianHeader = HijriCalendarEngine.formatDateWithWeekday(date, lang),
+                        hijriAndBanglaSub = "$hijriText • $banglaText",
+                        schedule = daySchedule
                     )
                 )
             }
@@ -110,16 +144,19 @@ class CalendarViewModel(
             }
         }
 
-        val schedule = PrayerTimeEngine.calculate(
-            date = selectedDate,
-            now = selectedDate.atTime(LocalTime.NOON).atZone(zoneId).toInstant(),
-            lat = lat,
-            lng = lng,
-            zoneId = zoneId
-        )
+        val schedule = dailyItems.firstOrNull { it.date == selectedDate }?.schedule
+            ?: PrayerTimeEngine.calculate(
+                date = selectedDate,
+                now = selectedDate.atTime(LocalTime.NOON).atZone(zoneId).toInstant(),
+                lat = lat,
+                lng = lng,
+                zoneId = zoneId
+            )
 
         CalendarUiState(
             displayedMonth = month,
+            displayedMonthValue = month.monthValue,
+            displayedYear = month.year,
             selectedDate = selectedDate,
             today = today,
             language = lang,
@@ -129,6 +166,7 @@ class CalendarViewModel(
             banglaMonthSpan = BanglaCalendarEngine.formatMonthSpan(month, lang),
             hijriMonthSpan = HijriCalendarEngine.formatMonthSpan(month, settings.hijriOffsetDays, lang),
             cells = cells,
+            dailyItems = dailyItems,
             selectedHijriFull = HijriCalendarEngine.formatDateOnly(selectedDate, settings.hijriOffsetDays, lang),
             selectedBanglaFull = BanglaCalendarEngine.format(selectedDate, lang),
             selectedGregorianFull = HijriCalendarEngine.formatGregorian(selectedDate, lang),
@@ -146,6 +184,14 @@ class CalendarViewModel(
 
     fun nextMonth() {
         displayedMonthFlow.value = displayedMonthFlow.value.plusMonths(1)
+    }
+
+    fun selectMonthYear(year: Int, month: Int) {
+        val target = YearMonth.of(year, month.coerceIn(1, 12))
+        displayedMonthFlow.value = target
+        val currentSelected = selectedDateFlow.value
+        val clampedDay = currentSelected.dayOfMonth.coerceAtMost(target.lengthOfMonth())
+        selectedDateFlow.value = target.atDay(clampedDay)
     }
 
     fun selectDate(date: LocalDate) {

@@ -184,6 +184,7 @@ fun ZikirNavHost(
                     onBack = { navController.popBackStack() },
                     onPreviousMonth = calendarVm::previousMonth,
                     onNextMonth = calendarVm::nextMonth,
+                    onSelectMonthYear = calendarVm::selectMonthYear,
                     onSelectDate = calendarVm::selectDate,
                     onJumpToToday = calendarVm::jumpToToday
                 )
@@ -295,10 +296,10 @@ fun ZikirNavHost(
                 AmolTrackerScreen(
                     state = state,
                     onBack = { navController.popBackStack() },
-                    onPreviousDay = amolTrackerVm::previousDay,
-                    onNextDay = amolTrackerVm::nextDay,
+                    onSelectDate = amolTrackerVm::selectDate,
                     onJumpToToday = amolTrackerVm::jumpToToday,
                     onTogglePrayer = amolTrackerVm::togglePrayer,
+                    onTogglePrayerBonus = amolTrackerVm::togglePrayerBonus,
                     onToggleAmol = amolTrackerVm::toggleAmol,
                     onAddCustomAmol = amolTrackerVm::addCustomAmol,
                     onDeleteCustomAmol = amolTrackerVm::deleteCustomAmol
@@ -312,6 +313,9 @@ fun ZikirNavHost(
                     onBack = { navController.popBackStack() },
                     onTap = { onReached -> tasbihVm.tap(onReached) },
                     onSelectPreset = tasbihVm::selectPreset,
+                    onSelectCustom = tasbihVm::selectCustomTasbih,
+                    onAddCustom = tasbihVm::addCustomTasbih,
+                    onDeleteCustom = tasbihVm::deleteCustomTasbih,
                     onSetTarget = tasbihVm::setTarget,
                     onReset = tasbihVm::reset,
                     onToggleHaptic = tasbihVm::toggleHaptic

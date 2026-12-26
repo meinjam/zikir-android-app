@@ -10,15 +10,15 @@ object NearbyMosqueHelper {
 
     fun openNearbyMosques(context: Context, lat: Double?, lng: Double?): Boolean {
         val geoUri = if (lat != null && lng != null) {
-            Uri.parse("geo:$lat,$lng?q=mosque")
+            Uri.parse("geo:$lat,$lng?q=nearby+mosque")
         } else {
-            Uri.parse("geo:0,0?q=mosque+near+me")
+            Uri.parse("geo:0,0?q=nearby+mosque")
         }
 
         val webUri = if (lat != null && lng != null) {
-            Uri.parse("https://www.google.com/maps/search/mosque/@$lat,$lng,15z")
+            Uri.parse("https://www.google.com/maps/search/nearby+mosque/@$lat,$lng,15z")
         } else {
-            Uri.parse("https://www.google.com/maps/search/?api=1&query=mosque")
+            Uri.parse("https://www.google.com/maps/search/?api=1&query=nearby+mosque")
         }
 
         val candidates = listOf(
