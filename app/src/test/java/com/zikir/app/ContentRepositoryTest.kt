@@ -1,8 +1,10 @@
 package com.zikir.app
 
+import com.zikir.app.data.model.DuaCatalogDataset
 import com.zikir.app.data.repository.AssetReader
 import com.zikir.app.data.repository.ContentRepository
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,10 +84,18 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains60VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
+    fun duasDatasetResolves50UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
         val repo = ContentRepository(fileReader)
+        val surahsById = repo.getSurahs().associateBy { it.id }
         val duas = repo.getDuas()
-        assertEquals(60, duas.duas.size)
+        assertEquals(50, duas.duas.size)
+        assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
+        assertEquals(
+            "Duplicate canonical Arabic text found in catalog.json",
+            50,
+            duas.duas.map { it.ar.trim() }.toSet().size
+        )
+
         val expectedCatIds = listOf("salah", "after_fard_salah", "morning_evening", "fard_salah_adhkar", "best_six_dhikr", "before_sleep", "daily_duas")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
         val categoriesById = duas.categories.associateBy { it.id }
@@ -98,7 +108,7 @@ class ContentRepositoryTest {
             categoriesById["best_six_dhikr"]?.referenceVideoUrl
         )
         for (cat in duas.categories) {
-            assertTrue("Empty category: ${cat.id}", duas.duas.any { cat.id in it.categoryIds })
+            assertTrue("Empty category: ${cat.id}", duas.duasForCategory(cat.id).isNotEmpty())
             assertTrue("Missing subtitleBn on ${cat.id}", cat.subtitleBn.isNotBlank())
             val videoUrl = cat.referenceVideoUrl
             if (cat.id !in setOf("fard_salah_adhkar", "best_six_dhikr")) {
@@ -107,39 +117,33 @@ class ContentRepositoryTest {
                 assertTrue("Invalid video URL scheme on ${cat.id}: $videoUrl", videoUrl != null && videoUrl.startsWith("https://"))
             }
         }
-        assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
-        assertEquals(17, duas.duas.count { "after_fard_salah" in it.categoryIds })
+
+        assertEquals(9, duas.duasForCategory("salah").size)
+        assertEquals(17, duas.duasForCategory("after_fard_salah").size)
         assertEquals(
             listOf(
-                "dua_afs_allahu_akbar",
-                "dua_afs_istighfar",
-                "dua_afs_antas_salam",
-                "dua_afs_ayatul_kursi",
-                "dua_afs_tasbih_10",
+                "dua_allahu_akbar",
+                "dua_istighfar_short",
+                "dua_antas_salam",
+                "dua_ayatul_kursi",
+                "dua_tasbih_combined",
                 "dua_afs_tahlil_yuhyi",
                 "dua_afs_hawqalah_azim",
-                "dua_afs_yunus",
-                "dua_afs_ya_hayyu",
-                "dua_afs_hasbiyallah",
+                "dua_yunus",
+                "dua_ya_hayyu",
+                "dua_hasbiyallah",
                 "dua_afs_rabbi_inni_lima",
                 "dua_afs_rabbi_habli",
-                "dua_afs_ajirni_minannar",
+                "dua_ajirni_minannar",
                 "dua_afs_rabbana_atina",
                 "dua_afs_rabbir_hamhuma",
                 "dua_afs_rabbana_zalamna",
-                "dua_afs_subhana_rabbika"
+                "dua_subhana_rabbika"
             ),
-            duas.duas.filter { "after_fard_salah" in it.categoryIds }.map { it.id }
+            duas.duasForCategory("after_fard_salah").map { it.id }
         )
-        assertEquals(12, duas.duas.count { "fard_salah_adhkar" in it.categoryIds })
-        assertEquals(7, duas.duas.count { "best_six_dhikr" in it.categoryIds })
-        assertEquals(5, duas.duas.count { "morning_evening" in it.categoryIds })
-        assertEquals(10, duas.duas.count { "before_sleep" in it.categoryIds })
-        assertEquals(2, duas.duas.count { "daily_duas" in it.categoryIds })
-        assertEquals(
-            listOf("dua_enter_mosque", "dua_exit_mosque"),
-            duas.duas.filter { "daily_duas" in it.categoryIds }.map { it.id }
-        )
+        assertEquals(12, duas.duasForCategory("fard_salah_adhkar").size)
+        assertEquals(7, duas.duasForCategory("best_six_dhikr").size)
         assertEquals(
             listOf(
                 "dua_durood_short",
@@ -150,33 +154,76 @@ class ContentRepositoryTest {
                 "dua_yunus",
                 "dua_four_beloved_words"
             ),
-            duas.duas.filter { "best_six_dhikr" in it.categoryIds }.map { it.id }
+            duas.duasForCategory("best_six_dhikr").map { it.id }
         )
-        assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
+        assertEquals(5, duas.duasForCategory("morning_evening").size)
+        assertEquals(10, duas.duasForCategory("before_sleep").size)
+        assertEquals(2, duas.duasForCategory("daily_duas").size)
+        assertEquals(
+            listOf("dua_enter_mosque", "dua_exit_mosque"),
+            duas.duasForCategory("daily_duas").map { it.id }
+        )
+
+        // Verify per-category overrides resolve accurately
+        assertEquals(7, duas.findDua("morning_evening", "dua_ajirni_minannar")?.repeatCount)
+        assertEquals(1, duas.findDua("after_fard_salah", "dua_ajirni_minannar")?.repeatCount)
+        assertEquals(7, duas.findDua("morning_evening", "dua_hasbiyallah")?.repeatCount)
+        assertEquals(1, duas.findDua("after_fard_salah", "dua_hasbiyallah")?.repeatCount)
+        assertEquals(34, duas.findDua("fard_salah_adhkar", "dua_allahu_akbar")?.repeatCount)
+        assertEquals(1, duas.findDua("after_fard_salah", "dua_allahu_akbar")?.repeatCount)
+        assertEquals(100, duas.findDua("before_sleep", "dua_tasbih_combined")?.repeatCount)
+        assertEquals(30, duas.findDua("after_fard_salah", "dua_tasbih_combined")?.repeatCount)
+
+        // Verify Quranic surahRefs pull verbatim from surahs.json
+        val ayatulKursiAr = surahsById.getValue("ayat_002_255").ayahs.first().ar
+        for (catId in listOf("after_fard_salah", "fard_salah_adhkar", "before_sleep")) {
+            assertEquals(ayatulKursiAr, duas.findDua(catId, "dua_ayatul_kursi")?.ar)
+        }
+        assertTrue(duas.findDua("before_sleep", "dua_ayatul_kursi")!!.titleBn.contains("ঘুমানোর আগে"))
+
+        // Verify raw catalog.json omits duplicated Quranic text on surahRefs entries
+        val rawCatalog = Json { ignoreUnknownKeys = true }
+            .decodeFromString<DuaCatalogDataset>(fileReader.readText("data/duas/catalog.json"))
+        val surahRefItems = rawCatalog.duas.filter { it.surahRefs.isNotEmpty() }
+        assertEquals(7, surahRefItems.size)
+        for (rawItem in surahRefItems) {
+            assertTrue("Expected empty ar on ${rawItem.id}", rawItem.ar.isEmpty())
+            assertTrue("Expected empty bnPronunciation on ${rawItem.id}", rawItem.bnPronunciation.isEmpty())
+            assertTrue("Expected empty bn on ${rawItem.id}", rawItem.bn.isEmpty())
+            assertTrue("Expected empty en on ${rawItem.id}", rawItem.en.isEmpty())
+        }
+
         val validCatIds = expectedCatIds.toSet()
         for (dua in duas.duas) {
             assertTrue("Orphaned dua: ${dua.id}", dua.categoryIds.isNotEmpty())
             assertTrue("Unknown categoryId in ${dua.id}", dua.categoryIds.all { it in validCatIds })
-            assertTrue(dua.titleBn.isNotBlank())
-            assertTrue(dua.titleEn.isNotBlank())
-            assertTrue(dua.ar.isNotBlank())
-            assertTrue("Missing bnPronunciation in ${dua.id}", dua.bnPronunciation.isNotBlank())
-            assertTrue(
-                "bnPronunciation has no Bangla chars in ${dua.id}",
-                dua.bnPronunciation.any { it in '\u0980'..'\u09FF' }
-            )
-            assertTrue(dua.bn.isNotBlank())
-            assertTrue(dua.en.isNotBlank())
-            assertTrue("Missing repeatNoteBn in ${dua.id}", dua.repeatNoteBn.isNotBlank())
-            assertTrue("Missing repeatNoteEn in ${dua.id}", dua.repeatNoteEn.isNotBlank())
-            assertTrue("Missing benefitsBn in ${dua.id}", dua.benefitsBn.isNotEmpty())
-            assertTrue("Missing benefitsEn in ${dua.id}", dua.benefitsEn.isNotEmpty())
-            assertTrue(dua.repeatCount >= 1)
-            assertFalse(dua.titleBn.contains("আল্লাহুম্মা"))
-            assertFalse(dua.titleBn.contains("ইয়া হাইয়্যু"))
-            assertFalse("Unnormalized U+06E1 in ${dua.id}", dua.ar.contains('\u06E1'))
-            assertFalse("PUA glyph in ${dua.id}", dua.ar.any { it in '\uE000'..'\uF8FF' })
-            assertFalse("ZWSP/BOM in ${dua.id}", dua.ar.any { it == '\u200B' || it == '\uFEFF' })
+        }
+
+        // Check every resolved dua in every category satisfies all invariants
+        for (cat in duas.categories) {
+            for (dua in duas.duasForCategory(cat.id)) {
+                val loc = "${cat.id}/${dua.id}"
+                assertTrue("Blank titleBn in $loc", dua.titleBn.isNotBlank())
+                assertTrue("Blank titleEn in $loc", dua.titleEn.isNotBlank())
+                assertTrue("Blank ar in $loc", dua.ar.isNotBlank())
+                assertTrue("Missing bnPronunciation in $loc", dua.bnPronunciation.isNotBlank())
+                assertTrue(
+                    "bnPronunciation has no Bangla chars in $loc",
+                    dua.bnPronunciation.any { it in '\u0980'..'\u09FF' }
+                )
+                assertTrue("Blank bn in $loc", dua.bn.isNotBlank())
+                assertTrue("Blank en in $loc", dua.en.isNotBlank())
+                assertTrue("Missing repeatNoteBn in $loc", dua.repeatNoteBn.isNotBlank())
+                assertTrue("Missing repeatNoteEn in $loc", dua.repeatNoteEn.isNotBlank())
+                assertTrue("Missing benefitsBn in $loc", dua.benefitsBn.isNotEmpty())
+                assertTrue("Missing benefitsEn in $loc", dua.benefitsEn.isNotEmpty())
+                assertTrue("Invalid repeatCount in $loc", dua.repeatCount >= 1)
+                assertFalse("Forbidden titleBn in $loc", dua.titleBn.contains("আল্লাহুম্মা"))
+                assertFalse("Forbidden titleBn in $loc", dua.titleBn.contains("ইয়া হাইয়্যু"))
+                assertFalse("Unnormalized U+06E1 in $loc", dua.ar.contains('\u06E1'))
+                assertFalse("PUA glyph in $loc", dua.ar.any { it in '\uE000'..'\uF8FF' })
+                assertFalse("ZWSP/BOM in $loc", dua.ar.any { it == '\u200B' || it == '\uFEFF' })
+            }
         }
     }
 

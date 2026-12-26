@@ -56,7 +56,7 @@ fun DuaDetailScreen(
     val reference = if (lang == AppLanguage.BANGLA) dua.referenceBn else dua.referenceEn
     val repeatNote = if (lang == AppLanguage.BANGLA) dua.repeatNoteBn else dua.repeatNoteEn
     val benefits = if (lang == AppLanguage.BANGLA) dua.benefitsBn else dua.benefitsEn
-    var count by rememberSaveable(dua.id) { mutableIntStateOf(0) }
+    var count by rememberSaveable(dua.id, dua.repeatCount) { mutableIntStateOf(0) }
 
     Scaffold(
         topBar = {

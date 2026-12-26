@@ -17,10 +17,15 @@ import kotlinx.coroutines.flow.stateIn
 data class DuaUiState(
     val categories: List<DuaCategory> = emptyList(),
     val allDuas: List<DuaItem> = emptyList(),
+    val duasByCategory: Map<String, List<DuaItem>> = emptyMap(),
     val settings: UserSettings = UserSettings()
 ) {
     fun duasForCategory(categoryId: String): List<DuaItem> =
-        allDuas.filter { categoryId in it.categoryIds }
+        duasByCategory[categoryId] ?: allDuas.filter { categoryId in it.categoryIds }
+
+    fun findDua(categoryId: String?, duaId: String): DuaItem? =
+        categoryId?.let { duasByCategory[it]?.firstOrNull { d -> d.id == duaId } }
+            ?: allDuas.firstOrNull { it.id == duaId }
 }
 
 class DuaViewModel(
@@ -39,6 +44,7 @@ class DuaViewModel(
         DuaUiState(
             categories = dataset.categories,
             allDuas = dataset.duas,
+            duasByCategory = dataset.duasByCategory,
             settings = settings
         )
     }.stateIn(

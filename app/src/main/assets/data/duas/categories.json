@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "salah",
+      "titleBn": "নামাজের দোয়া",
+      "titleEn": "Salah Duas",
+      "subtitleBn": "সানা থেকে দোয়ায়ে কুনূত পর্যন্ত",
+      "subtitleEn": "From Sana to Dua Qunoot",
+      "items": [
+        {
+          "duaId": "dua_salah_sana"
+        },
+        {
+          "duaId": "dua_salah_ruku"
+        },
+        {
+          "duaId": "dua_salah_qawmah"
+        },
+        {
+          "duaId": "dua_salah_sujood"
+        },
+        {
+          "duaId": "dua_salah_jalsa"
+        },
+        {
+          "duaId": "dua_salah_tashahhud"
+        },
+        {
+          "duaId": "dua_salah_durood"
+        },
+        {
+          "duaId": "dua_salah_masura"
+        },
+        {
+          "duaId": "dua_salah_qunoot"
+        }
+      ]
+    },
+    {
+      "id": "after_fard_salah",
+      "titleBn": "ফরজ নামাজের পরের দোয়া ও যিকির",
+      "titleEn": "After Fard Salah Duas & Dhikr",
+      "subtitleBn": "ফরজ সালাত শেষে ধারাবাহিকভাবে পঠিতব্য দোয়া ও যিকির",
+      "subtitleEn": "Sequential duas & dhikr after obligatory prayers",
+      "items": [
+        {
+          "duaId": "dua_allahu_akbar",
+          "repeatCount": 1,
+          "repeatNoteBn": "ফরজ নামাজের সালাম ফেরানোর পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once immediately after concluding the obligatory prayer with salam.",
+          "benefitsBn": [
+            "নবী করীম (সা.)-এর যুগে ফরজ সালাত শেষ হওয়ার পর তাকবীর ধ্বনির মাধ্যমে সালাত সমাপ্তির নিদর্শন পাওয়া যেত।",
+            "আল্লাহর বড়ত্ব ও মহিমা ঘোষণার মাধ্যমে সালাত পরবর্তী যিকির শুরু হয়।"
+          ],
+          "benefitsEn": [
+            "Historically noted by Ibn Abbas (RA) as the sign that the Prophet's obligatory prayer had concluded.",
+            "Opens post-prayer remembrance by magnifying the greatness of Allah."
+          ],
+          "referenceBn": "সহীহ বুখারী ৮৪২ / সহীহ মুসলিম ৫৮৩",
+          "referenceEn": "Sahih al-Bukhari 842 / Sahih Muslim 583"
+        },
+        {
+          "duaId": "dua_istighfar_short",
+          "titleBn": "ইস্তিগফার — আস্তাগফিরুল্লাহ",
+          "titleEn": "Istighfar — Astaghfirullah",
+          "repeatNoteBn": "ফরজ সালাতের সালাম ফেরানোর পর ৩ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite 3 times after completing the obligatory prayer.",
+          "benefitsBn": [
+            "সালাতের ভেতরের অনিচ্ছাকৃত ত্রুটি-বিচ্যুতি ও অমনোযোগিতার জন্য আল্লাহর ক্ষমা লাভ হয়।",
+            "নবী করীম (সা.) প্রতি ফরজ সালাতের সালাম ফেরানোর পর নিয়মিত ৩ বার আস্তাগফিরুল্লাহ পড়তেন।"
+          ],
+          "benefitsEn": [
+            "Seeks Allah's forgiveness for any shortcomings or lapses in focus during prayer.",
+            "A constant Sunnah of the Prophet (SAW) immediately after salam."
+          ],
+          "referenceBn": "সহীহ মুসলিম ৫৯১"
+        },
+        {
+          "duaId": "dua_antas_salam",
+          "bn": "হে আল্লাহ! আপনিই শান্তিদাতা এবং আপনার পক্ষ থেকেই শান্তি আসে। হে মহিমাময় ও সম্মানিত, আপনি বরকতময়।",
+          "en": "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honor.",
+          "repeatNoteBn": "৩ বার আস্তাগফিরুল্লাহ বলার পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once right after saying Astaghfirullah 3 times.",
+          "benefitsBn": [
+            "আল্লাহর মহিমা, শান্তি ও বরকতের স্বীকৃতি দিয়ে হৃদয়ে প্রশান্তি লাভ হয়।",
+            "প্রতিটি ফরজ সালাতের পর রাসূলুল্লাহ (সা.)-এর নিয়মিত সুন্নাহ দোয়া।"
+          ],
+          "benefitsEn": [
+            "Acknowledges Allah as the source of all peace, majesty, and blessing.",
+            "Regularly recited by the Prophet (SAW) after every obligatory prayer."
+          ],
+          "referenceBn": "সহীহ মুসলিম ৫৯১"
+        },
+        {
+          "duaId": "dua_ayatul_kursi",
+          "benefitsBn": [
+            "যে ব্যক্তি প্রতিটি ফরজ সালাতের পর আয়াতুল কুরসি পাঠ করে, মৃত্যু ব্যতীত আর কোনো কিছুই তাকে জান্নাতে প্রবেশে বাধা দিতে পারে না।",
+            "কুরআনের সর্বশ্রেষ্ঠ আয়াত, যা শয়তান ও সকল অনিষ্ট থেকে সুরক্ষা দেয়।"
+          ],
+          "benefitsEn": [
+            "Whoever recites Ayatul Kursi after every obligatory prayer, nothing prevents him from entering Paradise except death.",
+            "The greatest verse of the Quran, granting spiritual protection."
+          ],
+          "referenceBn": "সূরা আল-বাকারা ২:২৫৫ / সুনানুন নাসাঈ (কুবরা) ৯৯২৮"
+        },
+        {
+          "duaId": "dua_tasbih_combined",
+          "repeatCount": 30,
+          "titleBn": "তাসবীহ (সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার)",
+          "titleEn": "Tasbih (10x Each)",
+          "bnPronunciation": "সুবহানাল্লাহ (১০ বার), আলহামদুলিল্লাহ (১০ বার), আল্লাহু আকবার (১০ বার)।",
+          "bn": "আল্লাহ পবিত্র ও মহান (১০ বার), সমস্ত প্রশংসা আল্লাহর (১০ বার), আল্লাহ সর্বমহান (১০ বার)।",
+          "en": "Glory be to Allah (10x), all praise is due to Allah (10x), and Allah is the Greatest (10x).",
+          "repeatNoteBn": "প্রতিটি ফরজ সালাতের পর ১০ বার সুবহানাল্লাহ, ১০ বার আলহামদুলিল্লাহ ও ১০ বার আল্লাহু আকবার (মোট ৩০ বার) পাঠ করুন।",
+          "repeatNoteEn": "Recite 10x SubhanAllah, 10x Alhamdulillah, and 10x Allahu Akbar (30 total) after each obligatory prayer.",
+          "benefitsBn": [
+            "পাঁচ ওয়াক্তে মোট ১৫০ বার মুখে পড়া হলেও মীযানের পাল্লায় ১,৫০০ নেকি হিসেবে ওজন হবে।",
+            "সংক্ষিপ্ত সময়ে সহজে আমলযোগ্য সহীহ সুন্নাহ তাসবীহ।"
+          ],
+          "benefitsEn": [
+            "Totals 150 utterances across the five daily prayers, weighing 1,500 good deeds on the Scale.",
+            "A concise, authentic Prophetic tasbih easy to maintain after every prayer."
+          ],
+          "referenceBn": "সহীহ বুখারী ৬৩২৯ / সুনানে আবু দাউদ ৫০৬৫ / তিরমিযী ৩৪১০",
+          "referenceEn": "Sahih al-Bukhari 6329 / Sunan Abi Dawud 5065 / Jami' at-Tirmidhi 3410"
+        },
+        {
+          "duaId": "dua_afs_tahlil_yuhyi"
+        },
+        {
+          "duaId": "dua_afs_hawqalah_azim"
+        },
+        {
+          "duaId": "dua_yunus",
+          "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once after obligatory prayers.",
+          "benefitsBn": [
+            "যেকোনো মুসলিম কোনো প্রয়োজনে বা বিপদে এই দোয়া করলে আল্লাহ তা অবশ্যই কবুল করেন।",
+            "তাওহীদ, তাসবীহ এবং বিনীতভাবে গুনাহ স্বীকারের সমন্বয়ে গঠিত অন্যতম শ্রেষ্ঠ দোয়া।"
+          ],
+          "benefitsEn": [
+            "No Muslim supplicates with this in any matter except that Allah responds to him.",
+            "Combines monotheism, glorification, and humble repentance."
+          ]
+        },
+        {
+          "duaId": "dua_ya_hayyu",
+          "bn": "হে চিরঞ্জীব, হে সর্ব-পরিচালক! আমি আপনার রহমতের অসিলায় সাহায্য প্রার্থনা করছি।",
+          "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once after obligatory prayers."
+        },
+        {
+          "duaId": "dua_hasbiyallah",
+          "repeatCount": 1,
+          "titleEn": "Reliance on Allah (Hasbiyallah)",
+          "bn": "আমার জন্য আল্লাহই যথেষ্ট। তিনি ছাড়া কোনো সত্য উপাস্য নেই। আমি তাঁরই ওপর ভরসা করেছি, আর তিনি মহান আরশের অধিপতি।",
+          "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once after obligatory prayers.",
+          "benefitsBn": [
+            "দুনিয়া ও আখিরাতের সব দুশ্চিন্তা ও প্রয়োজনের জন্য আল্লাহ নিজেই যথেষ্ট হয়ে যান।",
+            "হৃদয়ে অটল ভরসা, সাহস ও মানসিক প্রশান্তি সৃষ্টি করে।"
+          ],
+          "benefitsEn": [
+            "Allah suffices the reciter against all worldly and hereafter worries.",
+            "Cultivates deep trust, courage, and peace of mind."
+          ]
+        },
+        {
+          "duaId": "dua_afs_rabbi_inni_lima"
+        },
+        {
+          "duaId": "dua_afs_rabbi_habli"
+        },
+        {
+          "duaId": "dua_ajirni_minannar",
+          "repeatCount": 1,
+          "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন (ফজর ও মাগরিবের পর ৭ বার পড়াও সুন্নাহ)।",
+          "repeatNoteEn": "Recite once after obligatory prayers (also Sunnah to recite 7 times after Fajr and Maghrib).",
+          "benefitsBn": [
+            "জাহান্নামের আজাব থেকে আল্লাহর নিকট আশ্রয় ও মুক্তির প্রার্থনা।",
+            "নিয়মিত পাঠে আল্লাহর ক্ষমা ও নিরাপত্তার আশা লাভ হয়।"
+          ],
+          "benefitsEn": [
+            "Seeks Allah's refuge and salvation from the punishment of Hellfire.",
+            "Brings hope of Allah's mercy, forgiveness, and protection."
+          ]
+        },
+        {
+          "duaId": "dua_afs_rabbana_atina"
+        },
+        {
+          "duaId": "dua_afs_rabbir_hamhuma"
+        },
+        {
+          "duaId": "dua_afs_rabbana_zalamna"
+        },
+        {
+          "duaId": "dua_subhana_rabbika"
+        }
+      ]
+    },
+    {
+      "id": "morning_evening",
+      "titleBn": "সকাল ও সন্ধ্যার দোয়া",
+      "titleEn": "Morning & Evening",
+      "subtitleBn": "প্রতিদিন সকাল-সন্ধ্যায় পাঠ্য",
+      "subtitleEn": "Daily morning & evening adhkar",
+      "items": [
+        {
+          "duaId": "dua_ya_hayyu"
+        },
+        {
+          "duaId": "dua_ajirni_minannar"
+        },
+        {
+          "duaId": "dua_hasbiyallah"
+        },
+        {
+          "duaId": "dua_durood_short"
+        },
+        {
+          "duaId": "dua_sayyidul_istighfar"
+        }
+      ]
+    },
+    {
+      "id": "fard_salah_adhkar",
+      "titleBn": "পাঁচ ওয়াক্ত সালাত পরবর্তী সুন্নাহ যিকির (শায়খ আহমাদুল্লাহ)",
+      "titleEn": "Sunnah Adhkar After 5 Prayers (Shaykh Ahmadullah)",
+      "subtitleBn": "ফরজ সালাতের পর ধারাবাহিক মাসনূন আমল",
+      "subtitleEn": "Sequential Sunnah adhkar after fard salah",
+      "referenceVideoUrl": "https://youtu.be/g6JW4z0ZTjU?si=GC2Ib8b7fH8IRpYg",
+      "items": [
+        {
+          "duaId": "dua_istighfar_short"
+        },
+        {
+          "duaId": "dua_antas_salam"
+        },
+        {
+          "duaId": "dua_ayatul_kursi"
+        },
+        {
+          "duaId": "dua_fard_la_mania"
+        },
+        {
+          "duaId": "dua_fard_ainni"
+        },
+        {
+          "duaId": "dua_fard_subhanallah"
+        },
+        {
+          "duaId": "dua_fard_alhamdulillah"
+        },
+        {
+          "duaId": "dua_allahu_akbar"
+        },
+        {
+          "duaId": "dua_surah_ikhlas"
+        },
+        {
+          "duaId": "dua_surah_falaq"
+        },
+        {
+          "duaId": "dua_surah_nas"
+        },
+        {
+          "duaId": "dua_fard_tawhid_ikhlas"
+        }
+      ]
+    },
+    {
+      "id": "best_six_dhikr",
+      "titleBn": "পৃথিবীর শ্রেষ্ঠ ৬টি দোয়া ও জিকির (শায়খ আহমাদুল্লাহ)",
+      "titleEn": "6 Greatest Duas & Dhikr (Shaykh Ahmadullah)",
+      "subtitleBn": "দরূদ, ইস্তিগফার, দোয়ায়ে ইউনুস ও প্রিয় ৪ বাক্য",
+      "subtitleEn": "Durood, Istighfar, Dua Yunus & beloved dhikr",
+      "referenceVideoUrl": "https://youtu.be/V6nSNQgdUDI?si=Tyub5H4n22o7E9vz",
+      "items": [
+        {
+          "duaId": "dua_durood_short"
+        },
+        {
+          "duaId": "dua_istighfar"
+        },
+        {
+          "duaId": "dua_sayyidul_istighfar"
+        },
+        {
+          "duaId": "dua_ya_zal_jalali"
+        },
+        {
+          "duaId": "dua_hawqalah"
+        },
+        {
+          "duaId": "dua_yunus"
+        },
+        {
+          "duaId": "dua_four_beloved_words"
+        }
+      ]
+    },
+    {
+      "id": "before_sleep",
+      "titleBn": "রাতে ঘুমানোর আগের দোয়া",
+      "titleEn": "Before Sleeping Duas",
+      "subtitleBn": "ঘুমানোর পূর্বে পঠিতব্য সহীহ সুন্নাহ দোয়া ও আমল",
+      "subtitleEn": "Authentic Sunnah duas & recitations before sleep",
+      "items": [
+        {
+          "duaId": "dua_sleep_bismika"
+        },
+        {
+          "duaId": "dua_sleep_qini_azabaka"
+        },
+        {
+          "duaId": "dua_sleep_bismika_rabbi"
+        },
+        {
+          "duaId": "dua_sleep_alhamdulillah_atamana"
+        },
+        {
+          "duaId": "dua_sleep_aslamtu_nafsi"
+        },
+        {
+          "duaId": "dua_tasbih_combined"
+        },
+        {
+          "duaId": "dua_ayatul_kursi",
+          "titleBn": "আয়াতুল কুরসি (ঘুমানোর আগে)",
+          "titleEn": "Ayatul Kursi Before Sleep",
+          "repeatNoteBn": "প্রতিদিন রাতে বিছানায় শোয়ার পর ১ বার পাঠ করুন।",
+          "repeatNoteEn": "Recite once every night upon lying down to sleep.",
+          "benefitsBn": [
+            "সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন ফেরেশতা হেফাজতকারী হিসেবে নিযুক্ত থাকেন।",
+            "পুরো রাতে কোনো শয়তান পাঠকারীর নিকটবর্তী হতে পারে না।"
+          ],
+          "benefitsEn": [
+            "A guardian from Allah stays with the reciter until morning.",
+            "No devil can come near the reciter throughout the night."
+          ],
+          "referenceBn": "সূরা আল-বাকারা ২:২৫৫ / সহীহ বুখারী ২৩১১ ও ৫০১০",
+          "referenceEn": "Surah Al-Baqarah 2:255 / Sahih al-Bukhari 2311"
+        },
+        {
+          "duaId": "dua_baqarah_last_2"
+        },
+        {
+          "duaId": "dua_three_quls"
+        },
+        {
+          "duaId": "dua_sleep_nightmare_refuge"
+        }
+      ]
+    },
+    {
+      "id": "daily_duas",
+      "titleBn": "দৈনন্দিন দোয়া",
+      "titleEn": "Daily Duas",
+      "subtitleBn": "প্রতিদিনের কাজকর্মে পঠিতব্য সহীহ সুন্নাহ দোয়া",
+      "subtitleEn": "Authentic Sunnah duas for daily life",
+      "items": [
+        {
+          "duaId": "dua_enter_mosque"
+        },
+        {
+          "duaId": "dua_exit_mosque"
+        }
+      ]
+    }
+  ]
+}

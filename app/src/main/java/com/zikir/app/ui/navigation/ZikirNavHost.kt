@@ -72,7 +72,7 @@ object Routes {
     const val CALENDAR = "calendar"
     const val DUA = "dua"
     const val DUA_CATEGORY = "dua_category/{categoryId}"
-    const val DUA_DETAIL = "dua/{id}"
+    const val DUA_DETAIL = "dua/{categoryId}/{id}"
     const val SURAH = "surah"
     const val SURAH_DETAIL = "surah/{id}"
     const val FEATURES = "features"
@@ -82,7 +82,7 @@ object Routes {
     const val SETTINGS = "settings"
 
     fun duaCategory(id: String) = "dua_category/$id"
-    fun duaDetail(id: String) = "dua/$id"
+    fun duaDetail(categoryId: String, id: String) = "dua/$categoryId/$id"
     fun surahDetail(id: String) = "surah/$id"
 }
 
@@ -218,18 +218,22 @@ fun ZikirNavHost(
                         duas = state.duasForCategory(category.id),
                         settings = state.settings,
                         onBack = { navController.popBackStack() },
-                        onOpenDua = { id -> navController.navigate(Routes.duaDetail(id)) }
+                        onOpenDua = { id -> navController.navigate(Routes.duaDetail(category.id, id)) }
                     )
                 }
             }
 
             composable(
                 route = Routes.DUA_DETAIL,
-                arguments = listOf(navArgument("id") { type = NavType.StringType })
+                arguments = listOf(
+                    navArgument("categoryId") { type = NavType.StringType },
+                    navArgument("id") { type = NavType.StringType }
+                )
             ) { entry ->
+                val categoryId = entry.arguments?.getString("categoryId")
                 val duaId = entry.arguments?.getString("id")
                 val state by duaVm.uiState.collectAsStateWithLifecycle()
-                val dua = state.allDuas.firstOrNull { it.id == duaId }
+                val dua = duaId?.let { state.findDua(categoryId, it) }
                 if (dua != null) {
                     DuaDetailScreen(
                         dua = dua,

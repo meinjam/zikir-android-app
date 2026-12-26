@@ -32,11 +32,77 @@ data class AyahItem(
     val en: String
 )
 
-@Serializable
 data class DuaDataset(
     val version: Int,
     val categories: List<DuaCategory>,
-    val duas: List<DuaItem>
+    val duas: List<DuaItem>,
+    val duasByCategory: Map<String, List<DuaItem>> = emptyMap()
+) {
+    fun duasForCategory(categoryId: String): List<DuaItem> =
+        duasByCategory[categoryId] ?: duas.filter { categoryId in it.categoryIds }
+
+    fun findDua(categoryId: String?, duaId: String): DuaItem? =
+        categoryId?.let { cid -> duasForCategory(cid).firstOrNull { it.id == duaId } }
+            ?: duas.firstOrNull { it.id == duaId }
+}
+
+@Serializable
+data class DuaCatalogDataset(
+    val version: Int,
+    val duas: List<DuaCatalogItem>
+)
+
+@Serializable
+data class DuaCatalogItem(
+    val id: String,
+    val titleBn: String,
+    val titleEn: String,
+    val ar: String = "",
+    val bnPronunciation: String = "",
+    val bn: String = "",
+    val en: String = "",
+    val surahRefs: List<String> = emptyList(),
+    val repeatCount: Int = 1,
+    val repeatNoteBn: String = "",
+    val repeatNoteEn: String = "",
+    val benefitsBn: List<String> = emptyList(),
+    val benefitsEn: List<String> = emptyList(),
+    val referenceBn: String,
+    val referenceEn: String
+)
+
+@Serializable
+data class DuaCategoriesDataset(
+    val version: Int,
+    val categories: List<DuaCategoryConfig>
+)
+
+@Serializable
+data class DuaCategoryConfig(
+    val id: String,
+    val titleBn: String,
+    val titleEn: String,
+    val subtitleBn: String = "",
+    val subtitleEn: String = "",
+    val referenceVideoUrl: String? = null,
+    val items: List<DuaCategoryEntry>
+)
+
+@Serializable
+data class DuaCategoryEntry(
+    val duaId: String,
+    val repeatCount: Int? = null,
+    val titleBn: String? = null,
+    val titleEn: String? = null,
+    val bnPronunciation: String? = null,
+    val bn: String? = null,
+    val en: String? = null,
+    val repeatNoteBn: String? = null,
+    val repeatNoteEn: String? = null,
+    val benefitsBn: List<String>? = null,
+    val benefitsEn: List<String>? = null,
+    val referenceBn: String? = null,
+    val referenceEn: String? = null
 )
 
 @Serializable
@@ -52,7 +118,7 @@ data class DuaCategory(
 @Serializable
 data class DuaItem(
     val id: String,
-    val categoryIds: List<String>,
+    val categoryIds: List<String> = emptyList(),
     val titleBn: String,
     val titleEn: String,
     val ar: String,
