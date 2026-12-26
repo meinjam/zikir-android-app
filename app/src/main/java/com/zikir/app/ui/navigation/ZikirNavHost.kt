@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +51,11 @@ import com.zikir.app.ui.dua.DuaCategoryDuasScreen
 import com.zikir.app.ui.dua.DuaCategoryListScreen
 import com.zikir.app.ui.dua.DuaDetailScreen
 import com.zikir.app.ui.dua.DuaViewModel
+import com.zikir.app.ui.features.AmolTrackerScreen
+import com.zikir.app.ui.features.AmolTrackerViewModel
+import com.zikir.app.ui.features.FeaturesScreen
+import com.zikir.app.ui.features.TasbihScreen
+import com.zikir.app.ui.features.TasbihViewModel
 import com.zikir.app.ui.home.HomeScreen
 import com.zikir.app.ui.home.HomeViewModel
 import com.zikir.app.ui.i18n.LocalAppStrings
@@ -67,6 +73,9 @@ object Routes {
     const val DUA_DETAIL = "dua/{id}"
     const val SURAH = "surah"
     const val SURAH_DETAIL = "surah/{id}"
+    const val FEATURES = "features"
+    const val AMOL_TRACKER = "amol_tracker"
+    const val TASBIH = "tasbih"
     const val SETTINGS = "settings"
 
     fun duaCategory(id: String) = "dua_category/$id"
@@ -83,6 +92,7 @@ private val BOTTOM_TABS = listOf(
     BottomTab(Routes.HOME, R.drawable.ic_home),
     BottomTab(Routes.DUA, R.drawable.ic_dua),
     BottomTab(Routes.SURAH, R.drawable.ic_surah),
+    BottomTab(Routes.FEATURES, R.drawable.ic_features),
     BottomTab(Routes.SETTINGS, R.drawable.ic_settings)
 )
 
@@ -94,7 +104,13 @@ fun ZikirNavHost(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val showBottomBar = currentRoute in setOf(Routes.HOME, Routes.DUA, Routes.SURAH, Routes.SETTINGS)
+    val showBottomBar = currentRoute in setOf(
+        Routes.HOME,
+        Routes.DUA,
+        Routes.SURAH,
+        Routes.FEATURES,
+        Routes.SETTINGS
+    )
 
     val homeVm: HomeViewModel = viewModel(
         factory = HomeViewModel.Factory(container.contentRepository, container.settingsRepository)
@@ -107,6 +123,12 @@ fun ZikirNavHost(
     )
     val surahVm: SurahViewModel = viewModel(
         factory = SurahViewModel.Factory(container.contentRepository, container.settingsRepository)
+    )
+    val amolTrackerVm: AmolTrackerViewModel = viewModel(
+        factory = AmolTrackerViewModel.Factory(container.settingsRepository, container.featureRepository)
+    )
+    val tasbihVm: TasbihViewModel = viewModel(
+        factory = TasbihViewModel.Factory(container.settingsRepository, container.featureRepository)
     )
     val settingsVm: SettingsViewModel = viewModel(
         factory = SettingsViewModel.Factory(
@@ -247,6 +269,55 @@ fun ZikirNavHost(
                 }
             }
 
+            composable(Routes.FEATURES) {
+                val amolState by amolTrackerVm.uiState.collectAsStateWithLifecycle()
+                val tasbihState by tasbihVm.uiState.collectAsStateWithLifecycle()
+                val districts by produceState(initialValue = emptyList<com.zikir.app.data.model.District>()) {
+                    value = container.contentRepository.getDistricts()
+                }
+                val selectedDistrict = districts.firstOrNull {
+                    it.id == amolState.settings.selectedDistrictId
+                } ?: districts.firstOrNull { it.id == "dhaka" }
+                FeaturesScreen(
+                    settings = amolState.settings,
+                    amolCompletedToday = amolState.completedTodayCount,
+                    amolTotalToday = amolState.totalCount,
+                    tasbihTotalToday = tasbihState.displayTodayTotal,
+                    fallbackDistrictCoords = selectedDistrict?.let { it.lat to it.lng },
+                    contentPadding = innerPadding,
+                    onOpenAmolTracker = { navController.navigate(Routes.AMOL_TRACKER) },
+                    onOpenTasbih = { navController.navigate(Routes.TASBIH) }
+                )
+            }
+
+            composable(Routes.AMOL_TRACKER) {
+                val state by amolTrackerVm.uiState.collectAsStateWithLifecycle()
+                AmolTrackerScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onPreviousDay = amolTrackerVm::previousDay,
+                    onNextDay = amolTrackerVm::nextDay,
+                    onJumpToToday = amolTrackerVm::jumpToToday,
+                    onTogglePrayer = amolTrackerVm::togglePrayer,
+                    onToggleAmol = amolTrackerVm::toggleAmol,
+                    onAddCustomAmol = amolTrackerVm::addCustomAmol,
+                    onDeleteCustomAmol = amolTrackerVm::deleteCustomAmol
+                )
+            }
+
+            composable(Routes.TASBIH) {
+                val state by tasbihVm.uiState.collectAsStateWithLifecycle()
+                TasbihScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onTap = { onReached -> tasbihVm.tap(onReached) },
+                    onSelectPreset = tasbihVm::selectPreset,
+                    onSetTarget = tasbihVm::setTarget,
+                    onReset = tasbihVm::reset,
+                    onToggleHaptic = tasbihVm::toggleHaptic
+                )
+            }
+
             composable(Routes.SETTINGS) {
                 val state by settingsVm.uiState.collectAsStateWithLifecycle()
                 SettingsScreen(
@@ -287,7 +358,7 @@ private fun FloatingBottomBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 for (tab in tabs) {
@@ -295,6 +366,7 @@ private fun FloatingBottomBar(
                         Routes.HOME -> strings.tabHome
                         Routes.DUA -> strings.tabDua
                         Routes.SURAH -> strings.tabSurah
+                        Routes.FEATURES -> strings.tabFeatures
                         else -> strings.tabSettings
                     }
                     val isSelected = currentRoute == tab.route
@@ -328,7 +400,7 @@ private fun FloatingBottomBar(
                         Text(
                             text = label,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 11.sp,
+                                fontSize = 10.5.sp,
                                 lineHeight = 14.sp
                             ),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
