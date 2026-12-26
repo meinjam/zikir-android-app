@@ -76,3 +76,23 @@ data class District(
     val lat: Double,
     val lng: Double
 )
+
+@Serializable
+data class AsmaulHusnaDataset(
+    val version: Int,
+    val names: List<AllahNameItem>
+)
+
+@Serializable
+data class AllahNameItem(
+    val number: Int,
+    val ar: String,
+    val bnName: String,
+    val enTransliteration: String,
+    val meaningBn: String,
+    val meaningEn: String,
+    val descriptionBn: String,
+    val descriptionEn: String,
+    val referenceBn: String = "",
+    val referenceEn: String = ""
+)

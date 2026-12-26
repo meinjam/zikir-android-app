@@ -65,7 +65,8 @@ fun FeaturesScreen(
     fallbackDistrictCoords: Pair<Double, Double>?,
     contentPadding: PaddingValues,
     onOpenAmolTracker: () -> Unit,
-    onOpenTasbih: () -> Unit
+    onOpenTasbih: () -> Unit,
+    onOpenAsmaulHusna: () -> Unit
 ) {
     val strings = LocalAppStrings.current
     val context = LocalContext.current
@@ -130,6 +131,14 @@ fun FeaturesScreen(
                     locationPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                 }
             }
+        ),
+        FeatureTile(
+            id = "asmaul_husna",
+            iconRes = R.drawable.ic_asmaul_husna,
+            title = strings.featureAsmaulHusnaTitle,
+            subtitle = strings.featureAsmaulHusnaSubtitle,
+            badge = NumberFormatter.localizeDigits("99", lang),
+            onClick = onOpenAsmaulHusna
         )
     )
 

@@ -168,7 +168,17 @@ data class AppStrings(
     val calendarToggleList: String,
     val referenceVideoLabel: String,
     val referenceVideoSubtitle: String,
-    val videoAppUnavailable: String
+    val videoAppUnavailable: String,
+    val featureAsmaulHusnaTitle: String,
+    val featureAsmaulHusnaSubtitle: String,
+    val asmaulHusnaTitle: String,
+    val asmaulHusnaSubtitle: String,
+    val asmaulHusnaSearchHint: String,
+    val asmaulHusnaHadithNote: String,
+    val asmaulHusnaEmptySearch: String,
+    val asmaulHusnaMeaningLabel: String,
+    val asmaulHusnaExplanationLabel: String,
+    val asmaulHusnaReferenceLabel: String
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -345,7 +355,17 @@ val BnStrings = AppStrings(
     calendarToggleList = "দৈনিক তালিকা",
     referenceVideoLabel = "রেফারেন্স ভিডিও",
     referenceVideoSubtitle = "ইউটিউবে মূল ভিডিও আলোচনা দেখুন",
-    videoAppUnavailable = "ভিডিও খোলার মতো কোনো অ্যাপ পাওয়া যায়নি"
+    videoAppUnavailable = "ভিডিও খোলার মতো কোনো অ্যাপ পাওয়া যায়নি",
+    featureAsmaulHusnaTitle = "আল্লাহর ৯৯টি নাম",
+    featureAsmaulHusnaSubtitle = "আসমাউল হুসনা, অর্থ ও ব্যাখ্যা",
+    asmaulHusnaTitle = "আসমাউল হুসনা",
+    asmaulHusnaSubtitle = "আল্লাহর ৯৯টি গুণবাচক নাম",
+    asmaulHusnaSearchHint = "নাম বা অর্থ খুঁজুন...",
+    asmaulHusnaHadithNote = "“আল্লাহর নিরানব্বইটি নাম রয়েছে; যে ব্যক্তি এগুলো আয়ত্ত করবে, সে জান্নাতে প্রবেশ করবে।” — সহীহ বুখারী ২৭৩৬",
+    asmaulHusnaEmptySearch = "কোনো নাম পাওয়া যায়নি",
+    asmaulHusnaMeaningLabel = "অর্থ",
+    asmaulHusnaExplanationLabel = "ব্যাখ্যা",
+    asmaulHusnaReferenceLabel = "সূত্র"
 )
 
 val EnStrings = AppStrings(
@@ -513,7 +533,17 @@ val EnStrings = AppStrings(
     calendarToggleList = "Daily List",
     referenceVideoLabel = "Reference Video",
     referenceVideoSubtitle = "Watch source video lecture on YouTube",
-    videoAppUnavailable = "No video or browser app found"
+    videoAppUnavailable = "No video or browser app found",
+    featureAsmaulHusnaTitle = "99 Names of Allah",
+    featureAsmaulHusnaSubtitle = "Asma-ul-Husna, meanings & virtues",
+    asmaulHusnaTitle = "Asma-ul-Husna",
+    asmaulHusnaSubtitle = "The 99 Beautiful Names of Allah",
+    asmaulHusnaSearchHint = "Search name or meaning...",
+    asmaulHusnaHadithNote = "“Allah has ninety-nine names; whoever memorizes and lives by them will enter Paradise.” — Sahih al-Bukhari 2736",
+    asmaulHusnaEmptySearch = "No matching names found",
+    asmaulHusnaMeaningLabel = "Meaning",
+    asmaulHusnaExplanationLabel = "Explanation",
+    asmaulHusnaReferenceLabel = "Reference"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

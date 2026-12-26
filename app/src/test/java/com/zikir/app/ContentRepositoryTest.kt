@@ -82,10 +82,10 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetContains56VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
+    fun duasDatasetContains60VerifiedItemsAcross7CategoriesWithVirtues() = runTest {
         val repo = ContentRepository(fileReader)
         val duas = repo.getDuas()
-        assertEquals(56, duas.duas.size)
+        assertEquals(60, duas.duas.size)
         val expectedCatIds = listOf("salah", "after_fard_salah", "morning_evening", "fard_salah_adhkar", "best_six_dhikr", "before_sleep", "daily_duas")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
         val categoriesById = duas.categories.associateBy { it.id }
@@ -108,7 +108,7 @@ class ContentRepositoryTest {
             }
         }
         assertEquals(9, duas.duas.count { "salah" in it.categoryIds })
-        assertEquals(13, duas.duas.count { "after_fard_salah" in it.categoryIds })
+        assertEquals(17, duas.duas.count { "after_fard_salah" in it.categoryIds })
         assertEquals(
             listOf(
                 "dua_afs_allahu_akbar",
@@ -123,7 +123,11 @@ class ContentRepositoryTest {
                 "dua_afs_hasbiyallah",
                 "dua_afs_rabbi_inni_lima",
                 "dua_afs_rabbi_habli",
-                "dua_afs_ajirni_minannar"
+                "dua_afs_ajirni_minannar",
+                "dua_afs_rabbana_atina",
+                "dua_afs_rabbir_hamhuma",
+                "dua_afs_rabbana_zalamna",
+                "dua_afs_subhana_rabbika"
             ),
             duas.duas.filter { "after_fard_salah" in it.categoryIds }.map { it.id }
         )
@@ -186,6 +190,30 @@ class ContentRepositoryTest {
         for (d in districts) {
             assertTrue("lat out of BD bounds: $d", d.lat in 20.5..26.7)
             assertTrue("lng out of BD bounds: $d", d.lng in 88.0..92.7)
+        }
+    }
+
+    @Test
+    fun asmaulHusnaDatasetContainsExact99VerifiedNames() = runTest {
+        val repo = ContentRepository(fileReader)
+        val names = repo.getAsmaulHusna()
+        assertEquals(99, names.size)
+        assertEquals((1..99).toList(), names.map { it.number })
+        assertEquals("Ar-Rahman", names.first().enTransliteration)
+        assertEquals("As-Sabur", names.last().enTransliteration)
+        for (item in names) {
+            assertTrue("Blank ar on #${item.number}", item.ar.isNotBlank())
+            assertTrue("Missing Bangla chars in bnName on #${item.number}", item.bnName.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank enTransliteration on #${item.number}", item.enTransliteration.isNotBlank())
+            assertTrue("Missing Bangla chars in meaningBn on #${item.number}", item.meaningBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank meaningEn on #${item.number}", item.meaningEn.isNotBlank())
+            assertTrue("Missing Bangla chars in descriptionBn on #${item.number}", item.descriptionBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank descriptionEn on #${item.number}", item.descriptionEn.isNotBlank())
+            assertTrue("Blank referenceBn on #${item.number}", item.referenceBn.isNotBlank())
+            assertTrue("Blank referenceEn on #${item.number}", item.referenceEn.isNotBlank())
+            assertFalse("Unnormalized U+06E1 in #${item.number}", item.ar.contains('\u06E1'))
+            assertFalse("PUA glyph in #${item.number}", item.ar.any { it in '\uE000'..'\uF8FF' })
+            assertFalse("ZWSP/BOM in #${item.number}", item.ar.any { it == '\u200B' || it == '\uFEFF' })
         }
     }
 }

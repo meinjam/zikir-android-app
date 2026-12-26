@@ -1,6 +1,8 @@
 package com.zikir.app.data.repository
 
 import android.content.res.AssetManager
+import com.zikir.app.data.model.AllahNameItem
+import com.zikir.app.data.model.AsmaulHusnaDataset
 import com.zikir.app.data.model.District
 import com.zikir.app.data.model.DuaDataset
 import com.zikir.app.data.model.SurahDataset
@@ -32,6 +34,9 @@ class ContentRepository(private val assetReader: AssetReader) {
 
     @Volatile
     private var cachedDistricts: List<District>? = null
+
+    @Volatile
+    private var cachedAsmaulHusna: List<AllahNameItem>? = null
 
     suspend fun getSurahs(): List<SurahItem> {
         cachedSurahs?.let { return it }
@@ -68,6 +73,19 @@ class ContentRepository(private val assetReader: AssetReader) {
                 json.decodeFromString<List<District>>(raw)
             }
             cachedDistricts = loaded
+            loaded
+        }
+    }
+
+    suspend fun getAsmaulHusna(): List<AllahNameItem> {
+        cachedAsmaulHusna?.let { return it }
+        return mutex.withLock {
+            cachedAsmaulHusna?.let { return@withLock it }
+            val loaded = withContext(Dispatchers.IO) {
+                val raw = assetReader.readText("data/asmaul_husna.json")
+                json.decodeFromString<AsmaulHusnaDataset>(raw).names
+            }
+            cachedAsmaulHusna = loaded
             loaded
         }
     }

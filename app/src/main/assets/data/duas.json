@@ -1407,6 +1407,106 @@
       ]
     },
     {
+      "id": "dua_afs_rabbana_atina",
+      "categoryIds": [
+        "after_fard_salah"
+      ],
+      "titleBn": "দুনিয়া ও আখিরাতের কল্যাণের দোয়া",
+      "titleEn": "Good in This World and the Hereafter",
+      "ar": "رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",
+      "bnPronunciation": "রাব্বানা আতিনা ফিদ্দুনিয়া হাসানাতাওঁ ওয়া ফিল আখিরাতি হাসানাতাওঁ ওয়া ক্বিনা আযাবান্নার।",
+      "bn": "হে আমাদের প্রতিপালক! আমাদের দুনিয়াতে কল্যাণ দান করুন এবং আখিরাতেও কল্যাণ দান করুন, আর আমাদেরকে জাহান্নামের আজাব থেকে রক্ষা করুন।",
+      "en": "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-বাকারা ২:২০১ / সহীহ বুখারী ৬৩৮৯",
+      "referenceEn": "Surah Al-Baqarah 2:201 / Sahih al-Bukhari 6389",
+      "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after obligatory prayers.",
+      "benefitsBn": [
+        "নবী করীম (সা.) এই দোয়াটি সবচেয়ে বেশি পাঠ করতেন (সহীহ বুখারী ৬৩৮৯)।",
+        "দুনিয়ার সুখ-সমৃদ্ধি, আখিরাতের সফলতা এবং জাহান্নাম থেকে মুক্তি—সব কল্যাণ একসাথে প্রার্থনার পূর্ণাঙ্গ কুরআনি দোয়া।"
+      ],
+      "benefitsEn": [
+        "The supplication most frequently recited by the Prophet (SAW) (Sahih al-Bukhari 6389).",
+        "A comprehensive Quranic dua encompassing all good of this world, the Hereafter, and refuge from the Fire."
+      ]
+    },
+    {
+      "id": "dua_afs_rabbir_hamhuma",
+      "categoryIds": [
+        "after_fard_salah"
+      ],
+      "titleBn": "মা-বাবার জন্য দোয়া",
+      "titleEn": "Supplication for Parents",
+      "ar": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِىْ صَغِيْرًا",
+      "bnPronunciation": "রাব্বির হামহুমা কামা রাব্বায়ানী সাগীরা।",
+      "bn": "হে আমার প্রতিপালক! তাঁদের উভয়ের প্রতি দয়া করুন, যেমন তাঁরা আমাকে শৈশবে লালন-পালন করেছেন।",
+      "en": "My Lord, have mercy upon them as they brought me up [when I was] small.",
+      "repeatCount": 3,
+      "referenceBn": "সূরা আল-ইসরা (বনী ইসরাঈল) ১৭:২৪",
+      "referenceEn": "Surah Al-Isra 17:24",
+      "repeatNoteBn": "ফরজ নামাজের পর মা-বাবার জন্য ৩ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite 3 times for your parents after obligatory prayers.",
+      "benefitsBn": [
+        "জীবিত ও মৃত মা-বাবার জন্য আল্লাহর রহমত ও মাগফিরাত প্রার্থনার শ্রেষ্ঠ কুরআনি দোয়া।",
+        "নেক সন্তানের দোয়া মা-বাবার জন্য সদকায়ে জারিয়া হিসেবে অব্যাহত সওয়াব পৌঁছাতে থাকে।"
+      ],
+      "benefitsEn": [
+        "The premier Quranic supplication seeking Allah's mercy for living or deceased parents.",
+        "A righteous child's dua continues to benefit parents as an ongoing charity."
+      ]
+    },
+    {
+      "id": "dua_afs_rabbana_zalamna",
+      "categoryIds": [
+        "after_fard_salah"
+      ],
+      "titleBn": "ক্ষমা ও তাওবার দোয়া (হযরত আদম আ.)",
+      "titleEn": "Supplication of Repentance (Prophet Adam AS)",
+      "ar": "رَبَّنَا ظَلَمْنَاۤ اَنْفُسَنَا وَاِنْ لَّمْ تَغْفِرْ لَـنَا وَتَرْحَمْنَا لَـنَكُوْنَنَّ مِنَ الْخٰسِرِيْنَ",
+      "bnPronunciation": "রাব্বানা যালামনা আনফুসানা ওয়া ইল্লাম তাগফির লানা ওয়া তারহামনা লানাকূনান্না মিনাল খাসিরীন।",
+      "bn": "হে আমাদের প্রতিপালক! আমরা নিজেদের প্রতি জুলুম করেছি। আপনি যদি আমাদের ক্ষমা না করেন এবং আমাদের প্রতি দয়া না করেন, তবে নিশ্চয়ই আমরা ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হয়ে যাব।",
+      "en": "Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-আ'রাফ ৭:২৩",
+      "referenceEn": "Surah Al-A'raf 7:23",
+      "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after obligatory prayers.",
+      "benefitsBn": [
+        "হযরত আদম (আ.) ও হাওয়া (আ.)-এর এই তাওবার দোয়ার মাধ্যমে আল্লাহ তাঁদের ক্ষমা করে দিয়েছিলেন।",
+        "বিনীতভাবে নিজের ভুল স্বীকার করে আল্লাহর ক্ষমা ও রহমত লাভের অতুলনীয় কুরআনি দোয়া।"
+      ],
+      "benefitsEn": [
+        "The repentance supplication of Prophet Adam (AS) and Hawwa (AS) accepted by Allah.",
+        "Humbly acknowledges one's shortcomings while turning wholly to Allah's forgiveness and mercy."
+      ]
+    },
+    {
+      "id": "dua_afs_subhana_rabbika",
+      "categoryIds": [
+        "after_fard_salah"
+      ],
+      "titleBn": "দোয়া সমাপ্তির তাসবীহ ও প্রশংসা",
+      "titleEn": "Concluding Glorification & Praise",
+      "ar": "سُبْحٰنَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ\nوَسَلٰمٌ عَلَى الْمُرْسَلِيْنَ\nوَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ",
+      "bnPronunciation": "সুবহানা রাব্বিকা রাব্বিল ইয্যাতি আম্মা ইয়াসিফূন। ওয়া সালামুন আলাল মুরসালীন। ওয়ালহামদু লিল্লাহি রাব্বিল আলামীন।",
+      "bn": "সকল সম্মান ও ক্ষমতার রব্ব, তোমার প্রতিপালক পবিত্র ও মহান সে সকল কথাবার্তা হতে যা তারা আরোপ করে। শান্তি বর্ষিত হোক রসূলদের প্রতি। আর যাবতীয় প্রশংসা বিশ্বজগতের প্রতিপালক আল্লাহর জন্যই।",
+      "en": "Exalted is your Lord, the Lord of might, above what they describe. And peace upon the messengers. And praise to Allāh, Lord of the worlds.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আস-সাফফাত ৩৭:১৮০-১৮২",
+      "referenceEn": "Surah As-Saffat 37:180-182",
+      "repeatNoteBn": "ফরজ নামাজ পরবর্তী দোয়া ও যিকিরের শেষে ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once to conclude your post-prayer duas and dhikr.",
+      "benefitsBn": [
+        "আল্লাহর পবিত্রতা, রাসূলগণের প্রতি সালাম এবং বিশ্বজগতের প্রতিপালকের প্রশংসার মাধ্যমে দোয়া ও মুনাজাত সুন্দরভাবে সমাপ্ত হয়।",
+        "কুরআনে বর্ণিত মহিমান্বিত এই তিন আয়াতে আল্লাহর গুণগান ও তাওহীদের পূর্ণতা প্রকাশ পায়।"
+      ],
+      "benefitsEn": [
+        "Brings supplications to a blessed close with glorification of Allah, peace upon the messengers, and praise of the Lord of the worlds.",
+        "Celebrates Allah's absolute transcendence and perfection in three concise Quranic verses."
+      ]
+    },
+    {
       "id": "dua_enter_mosque",
       "categoryIds": [
         "daily_duas"

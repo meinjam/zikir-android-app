@@ -53,6 +53,8 @@ import com.zikir.app.ui.dua.DuaDetailScreen
 import com.zikir.app.ui.dua.DuaViewModel
 import com.zikir.app.ui.features.AmolTrackerScreen
 import com.zikir.app.ui.features.AmolTrackerViewModel
+import com.zikir.app.ui.features.AsmaulHusnaScreen
+import com.zikir.app.ui.features.AsmaulHusnaViewModel
 import com.zikir.app.ui.features.FeaturesScreen
 import com.zikir.app.ui.features.TasbihScreen
 import com.zikir.app.ui.features.TasbihViewModel
@@ -76,6 +78,7 @@ object Routes {
     const val FEATURES = "features"
     const val AMOL_TRACKER = "amol_tracker"
     const val TASBIH = "tasbih"
+    const val ASMAUL_HUSNA = "asmaul_husna"
     const val SETTINGS = "settings"
 
     fun duaCategory(id: String) = "dua_category/$id"
@@ -129,6 +132,9 @@ fun ZikirNavHost(
     )
     val tasbihVm: TasbihViewModel = viewModel(
         factory = TasbihViewModel.Factory(container.settingsRepository, container.featureRepository)
+    )
+    val asmaulHusnaVm: AsmaulHusnaViewModel = viewModel(
+        factory = AsmaulHusnaViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
     val settingsVm: SettingsViewModel = viewModel(
         factory = SettingsViewModel.Factory(
@@ -287,7 +293,8 @@ fun ZikirNavHost(
                     fallbackDistrictCoords = selectedDistrict?.let { it.lat to it.lng },
                     contentPadding = innerPadding,
                     onOpenAmolTracker = { navController.navigate(Routes.AMOL_TRACKER) },
-                    onOpenTasbih = { navController.navigate(Routes.TASBIH) }
+                    onOpenTasbih = { navController.navigate(Routes.TASBIH) },
+                    onOpenAsmaulHusna = { navController.navigate(Routes.ASMAUL_HUSNA) }
                 )
             }
 
@@ -319,6 +326,14 @@ fun ZikirNavHost(
                     onSetTarget = tasbihVm::setTarget,
                     onReset = tasbihVm::reset,
                     onToggleHaptic = tasbihVm::toggleHaptic
+                )
+            }
+
+            composable(Routes.ASMAUL_HUSNA) {
+                val state by asmaulHusnaVm.uiState.collectAsStateWithLifecycle()
+                AsmaulHusnaScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() }
                 )
             }
 
