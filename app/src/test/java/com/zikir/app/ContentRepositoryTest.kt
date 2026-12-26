@@ -22,9 +22,14 @@ class ContentRepositoryTest {
 
     private val expectedCounts = mapOf(
         "surah_001" to 7,
+        "ayat_002_001_004" to 4,
         "ayat_002_255" to 1,
+        "ayat_002_285_286" to 2,
+        "ayat_029_56_60" to 5,
         "ayat_037_180_182" to 3,
         "ayat_059_22_24" to 3,
+        "ayat_087_14_19" to 6,
+        "ayat_088_17_26" to 10,
         "ayat_089_27_30" to 4,
         "surah_093" to 11,
         "surah_095" to 8,
@@ -44,10 +49,12 @@ class ContentRepositoryTest {
     )
 
     @Test
-    fun surahsDatasetContainsExact20VerifiedItems() = runTest {
+    fun surahsDatasetContainsExact25VerifiedItems() = runTest {
         val repo = ContentRepository(fileReader)
         val surahs = repo.getSurahs()
-        assertEquals(20, surahs.size)
+        assertEquals(25, surahs.size)
+        assertEquals(surahs.size, surahs.map { it.id }.toSet().size)
+        assertEquals(surahs.map { it.surahNumber }.sorted(), surahs.map { it.surahNumber })
         for (item in surahs) {
             assertEquals("Count mismatch for ${item.id}", expectedCounts[item.id], item.ayahs.size)
             assertTrue("Missing সূরা prefix in ${item.id}: ${item.nameBn}", item.nameBn.startsWith("সূরা "))

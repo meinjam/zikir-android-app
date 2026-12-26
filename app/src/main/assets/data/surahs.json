@@ -65,6 +65,48 @@
       ]
     },
     {
+      "id": "ayat_002_001_004",
+      "surahNumber": 2,
+      "type": "ayat",
+      "nameAr": "البقرة",
+      "nameBn": "সূরা আল-বাকারা — প্রথম ৪ আয়াত",
+      "nameEn": "Surah Al-Baqarah — First 4 Ayat",
+      "revelationBn": "মাদানী",
+      "revelationEn": "Medinan",
+      "ayahRange": "1-4",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 1,
+          "ar": "الٓمّٓ",
+          "bnPronunciation": "আলিফ-লাম-মীম।",
+          "bn": "আলিফ, লাম, মীম।",
+          "en": "Alif, Lām, Meem."
+        },
+        {
+          "number": 2,
+          "ar": "ذٰلِكَ الْڪِتٰبُ لَا رَيْبَۛۚۖ فِيْهِۛۚ هُدًى لِّلْمُتَّقِيْنَ",
+          "bnPronunciation": "যালিকাল কিতাবু লা রাইবা ফীহ, হুদাল লিল মুত্তাক্বীন।",
+          "bn": "এটা ঐ (মহান) কিতাব যাতে কোন সন্দেহ নেই, মুত্তাকীদের জন্য পথ নির্দেশ।",
+          "en": "This is the Book about which there is no doubt, a guidance for those conscious of Allāh -"
+        },
+        {
+          "number": 3,
+          "ar": "الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَ يُقِيْمُوْنَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَ",
+          "bnPronunciation": "আল্লাযীনা ইউ'মিনূনা বিল গাইবি ওয়া ইউক্বীমূনাস সালাতা ওয়া মিম্মা রাযাক্বনাহুম ইউনফিকূন।",
+          "bn": "যারা গায়বের প্রতি ঈমান আনে, নামায কায়িম করে এবং আমি যে জীবনোপকরণ তাদেরকে দিয়েছি তা থেকে তারা ব্যয় করে।",
+          "en": "Who believe in the unseen, establish prayer, and spend out of what We have provided for them,"
+        },
+        {
+          "number": 4,
+          "ar": "وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَۤا اُنْزِلَ اِلَيْكَ وَمَاۤ اُنْزِلَ مِنْ قَبْلِكَۚ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَ",
+          "bnPronunciation": "ওয়াল্লাযীনা ইউ'মিনূনা বিমা উনযিলা ইলাইকা ওয়া মা উনযিলা মিন ক্বাবলিকা ওয়া বিল আখিরাতি হুম ইউক্বিনূন।",
+          "bn": "আর তোমার প্রতি যা নাযিল হয়েছে ও তোমার পূর্বে যা নাযিল হয়েছে তাতে তারা বিশ্বাস স্থাপন করে এবং পরকালের প্রতিও তারা নিশ্চিত বিশ্বাসী।",
+          "en": "And who believe in what has been revealed to you, [O Muḥammad], and what was revealed before you, and of the Hereafter they are certain [in faith]."
+        }
+      ]
+    },
+    {
       "id": "ayat_002_255",
       "surahNumber": 2,
       "type": "ayat",
@@ -82,6 +124,83 @@
           "bnPronunciation": "আল্লাহু লা ইলাহা ইল্লা হুয়াল হাইয়্যুল ক্বাইয়্যুম; লা তা'খুযুহু সিনাতুওঁ ওয়ালা নাউম; লাহু মা ফিস সামাওয়াতি ওয়ামা ফিল আরদ; মান যাল্লাযী ইয়াশফাউ ইনদাহু ইল্লা বিইযনিহ; ইয়া'লামু মা বাইনা আইদীহিম ওয়ামা খালফাহুম; ওয়ালা ইউহীতূনা বিশাইইম মিন ইলমিহি ইল্লা বিমা শাআ; ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ; ওয়ালা ইয়াঊদুহু হিফযুহুমা; ওয়া হুয়াল আলিয়্যুল আযীম।",
           "bn": "আল্লাহ, তিনি ছাড়া সত্যিকারের কোন উপাস্য নেই, তিনি চিরঞ্জীব, সর্বদা রক্ষণাবেক্ষণকারী। তাঁকে তন্দ্রা ও নিদ্রা স্পর্শ করে না। আকাশমন্ডলে ও ভূমন্ডলে যা কিছু আছে, তাঁরই। কে সেই ব্যক্তি যে তাঁর অনুমতি ছাড়া তাঁর নিকট সুপারিশ করে? তিনি লোকদের সমুদয় প্রকাশ্য ও অপ্রকাশ্য অবস্থা জানেন। পক্ষান্তরে মানুষ তাঁর জ্ঞানের কোনকিছুই আয়ত্ত করতে সক্ষম নয়, তিনি যে পরিমাণ ইচ্ছে করেন সেটুকু ছাড়া। তাঁর কুরসী আকাশ ও পৃথিবী পরিবেষ্টন করে আছে এবং এ দু’য়ের রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না, তিনি উচ্চ মর্যাদাশীল, মহান।",
           "en": "Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursī extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great."
+        }
+      ]
+    },
+    {
+      "id": "ayat_002_285_286",
+      "surahNumber": 2,
+      "type": "ayat",
+      "nameAr": "البقرة",
+      "nameBn": "সূরা আল-বাকারা — শেষ ২ আয়াত",
+      "nameEn": "Surah Al-Baqarah — Last 2 Ayat",
+      "revelationBn": "মাদানী",
+      "revelationEn": "Medinan",
+      "ayahRange": "285-286",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 285,
+          "ar": "اٰمَنَ الرَّسُوْلُ بِمَاۤ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَ الْمُؤْمِنُوْنَؕ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰٓٮِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖ وَقَالُوْا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ",
+          "bnPronunciation": "আমানার রাসূলু বিমা উনযিলা ইলাইহি মির রাব্বিহী ওয়াল মু'মিনূন; কুল্লুন আমানা বিল্লাহি ওয়া মালা-ইকাতিহী ওয়া কুতুবিহী ওয়া রুসুলিহ; লা নুফাররিক্বু বাইনা আহাদিম মির রুসুলিহ; ওয়া ক্বালূ সামি'না ওয়া আতা'না গুফরানাকা রাব্বানা ওয়া ইলাইকাল মাসীর।",
+          "bn": "রসূল (সাঃ) তার প্রতিপালকের পক্ষ হতে যা তার প্রতি অবতীর্ণ হয়েছে তাতে ঈমান এনেছে এবং মু’মিনগণও। তারা সবাই আল্লাহর উপর, তাঁর ফেরেশতাদের উপর, তাঁর কিতাবসমূহের উপর এবং রসূলগণের উপর বিশ্বাস স্থাপন করেছে, (তারা বলে), ‘আমরা রসূলগণের মধ্যে কারও ব্যাপারে তারতম্য করি না’ এবং তারা এ কথাও বলে যে, ‘আমরা শুনেছি এবং মেনে নিয়েছি। হে আমাদের প্রতিপালক! আমাদেরকে ক্ষমা কর আর প্রত্যাবর্তন তোমারই দিকে’।",
+          "en": "The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. All of them have believed in Allāh and His angels and His books and His messengers, [saying], \"We make no distinction between any of His messengers.\" And they say, \"We hear and we obey. [We seek] Your forgiveness, our Lord, and to You is the [final] destination.\""
+        },
+        {
+          "number": 286,
+          "ar": "لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَا ؕ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْؕ رَبَّنَا لَا تُؤَاخِذْنَاۤ اِنْ نَّسِيْنَاۤ اَوْ اَخْطَاْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَاۤ اِصْرًا كَمَا حَمَلْتَهٗ عَلَى الَّذِيْنَ مِنْ قَبْلِنَا ۚرَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖ ۚ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا اَنْتَ مَوْلٰٮنَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكٰفِرِيْنَ",
+          "bnPronunciation": "লা ইউকাল্লিফুল্লাহু নাফসান ইল্লা উস'আহা; লাহা মা কাসাবাত ওয়া আলাইহা মাকতাসাবাত; রাব্বানা লা তুআখিযনা ইন নাসীনা আও আখতা'না; রাব্বানা ওয়া লা তাহমিল আলাইনা ইসরান কামা হামালতাহু আলাল্লাযীনা মিন ক্বাবলিনা; রাব্বানা ওয়া লা তুহাম্মিলনা মা লা তাক্বাতা লানা বিহ; ওয়া'ফু আন্না ওয়াগফির লানা ওয়ারহামনা; আনতা মাওলানা ফানসুরনা আলাল ক্বাওমিল কাফিরীন।",
+          "bn": "আল্লাহ কোন ব্যক্তির উপর তার সাধ্যের অতিরিক্ত কিছু আরোপ করেন না, সে ভাল যা করেছে সে তার সওয়াব পাবে এবং স্বীয় মন্দ কৃতকর্মের জন্য সে নিজেই নিগ্রহ ভোগ করবে। হে আমাদের প্রতিপালক! আমরা যদি ভুলে যাই কিংবা ভুল করি, তাহলে আমাদেরকে পাকড়াও করো না, হে আমাদের প্রতিপালক! আমাদের আগের লোকেদের উপর যেমন গুরু-দায়িত্ব অর্পণ করেছিলে, আমাদের উপর তেমন দায়িত্ব অর্পণ করো না; হে আমাদের প্রতিপালক! যে ভার বহনের ক্ষমতা আমাদের নেই, এমন ভার আমাদের উপর চাপিয়ে দিও না, (ভুল-ত্রুটি উপেক্ষা করে) আমাদেরকে রেহাই দাও, আমাদেরকে ক্ষমা কর এবং আমাদের প্রতি দয়া কর; তুমিই আমাদের প্রতিপালক, কাজেই আমাদেরকে কাফিরদের উপর জয়যুক্ত কর।",
+          "en": "Allāh does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. \"Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people.\""
+        }
+      ]
+    },
+    {
+      "id": "ayat_029_56_60",
+      "surahNumber": 29,
+      "type": "ayat",
+      "nameAr": "العنكبوت",
+      "nameBn": "সূরা আল-আনকাবুত — আয়াত ৫৬-৬০",
+      "nameEn": "Surah Al-Ankabut — Ayat 56-60",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "56-60",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 56,
+          "ar": "يٰعِبَادِىَ الَّذِيْنَ اٰمَنُوْۤا اِنَّ اَرْضِىْ وَاسِعَةٌ فَاِيَّاىَ فَاعْبُدُوْنِ",
+          "bnPronunciation": "ইয়া ইবাদিয়াল্লাযীনা আমানূ ইন্না আরদী ওয়াসিআতুন ফাইয়্যায়া ফা'বুদূন।",
+          "bn": "হে আমার বান্দারা! যারা ঈমান এনেছ, আমার যমীন প্রশস্ত, কাজেই তোমরা একমাত্র আমারই ‘ইবাদাত কর।",
+          "en": "O My servants who have believed, indeed My earth is spacious, so worship only Me."
+        },
+        {
+          "number": 57,
+          "ar": "كُلُّ نَفْسٍ ذَآٮِٕقَةُ الْمَوْتِ ثُمَّ اِلَيْنَا تُرْجَعُوْنَ",
+          "bnPronunciation": "কুল্লু নাফসিন যা-ইক্বাতুল মাউত, সুম্মা ইলাইনা তুরজাঊন।",
+          "bn": "প্রতিটি প্রাণ মৃত্যুর স্বাদ গ্রহণ করবে, অতঃপর আমার কাছেই তোমাদেরকে ফিরিয়ে আনা হবে।",
+          "en": "Every soul will taste death. Then to Us will you be returned."
+        },
+        {
+          "number": 58,
+          "ar": "وَالَّذِيْنَ اٰمَنُوا وَعَمِلُوْا الصّٰلِحٰتِ لَـنُبَـوِّئَنَّهُمْ مِّنَ الْجَـنَّةِ غُرَفًا تَجْرِىْ مِنْ تَحْتِهَا الْاَنْهٰرُ خٰلِدِيْنَ فِيْهَا ؕ نِعْمَ اَجْرُ الْعٰمِلِيْنَ",
+          "bnPronunciation": "ওয়াল্লাযীনা আমানূ ওয়া আমিলুস সালিহাতি লানুবাওয়্যিআন্নাহুম মিনাল জান্নাতি গুরাফান তাজরী মিন তাহতিহাল আনহারু খালিদীনা ফীহা; নি'মা আজরুল আমিলীন।",
+          "bn": "যারা ঈমান আনে আর সৎ কাজ করে, আমি তাদেরকে অবশ্য অবশ্যই জান্নাতে সুউচ্চ প্রাসাদে বাসস্থান দেব যার তলদেশে নদীসমূহ প্রবাহিত, তার ভেতরে তারা চিরকাল থাকবে। সৎকর্মশীলদের প্রতিদান কতই না উত্তম!",
+          "en": "And those who have believed and done righteous deeds - We will surely assign to them of Paradise [elevated] chambers beneath which rivers flow, wherein they abide eternally. Excellent is the reward of the [righteous] workers"
+        },
+        {
+          "number": 59,
+          "ar": "الَّذِيْنَ صَبَرُوْا وَعَلٰى رَبِّهِمْ يَتَوَكَّلُوْنَ",
+          "bnPronunciation": "আল্লাযীনা সাবারূ ওয়া আলা রাব্বিহিম ইয়াতাওয়াক্কালূন।",
+          "bn": "যারা ধৈর্যধারণ করে আর তাদের প্রতিপালকের উপর ভরসা রাখে।",
+          "en": "Who have been patient and upon their Lord rely."
+        },
+        {
+          "number": 60,
+          "ar": "وَكَاَيِّنْ مِّنْ دَآبَّةٍ لَّا تَحْمِلُ رِزْقَهَا ۖ اللّٰهُ يَرْزُقُهَا وَاِيَّاكُمْۖ وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
+          "bnPronunciation": "ওয়া কাআইয়্যিম মিন দাব্বাতিল লা তাহমিলু রিযক্বাহা; আল্লাহু ইয়ারযুক্বুহা ওয়া ইয়্যাকুম; ওয়া হুয়াস সামীউল আলীম।",
+          "bn": "এমন অনেক জীবজন্তু আছে যারা নিজেদের খাদ্য মজুদ রাখে না, আল্লাহই তাদেরকে রিযক দান করেন আর তোমাদেরকেও। তিনি সব কিছু শোনেন, সব কিছু জানেন।",
+          "en": "And how many a creature carries not its [own] provision. Allāh provides for it and for you. And He is the Hearing, the Knowing."
         }
       ]
     },
@@ -152,6 +271,146 @@
           "bnPronunciation": "হুয়াল্লাহুল খালিকুল বারিউল মুসাউয়িরু লাহুল আসমাউল হুসনা; ইউসাব্বিহু লাহু মা ফিস সামাওয়াতি ওয়াল আরদ; ওয়া হুয়াল আযীযুল হাকীম।",
           "bn": "তিনিই আল্লাহ সৃষ্টিকারী, উদ্ভাবনকারী, আকার আকৃতি প্রদানকারী। সমস্ত উত্তম নামের অধিকারী। আসমান ও যমীনে যা আছে সবই তাঁর গৌরব ও মহিমা ঘোষণা করে। তিনি প্রবল পরাক্রান্ত মহা প্রজ্ঞাবান।",
           "en": "He is Allāh, the Creator, the Producer, the Fashioner; to Him belong the best names. Whatever is in the heavens and earth is exalting Him. And He is the Exalted in Might, the Wise."
+        }
+      ]
+    },
+    {
+      "id": "ayat_087_14_19",
+      "surahNumber": 87,
+      "type": "ayat",
+      "nameAr": "الأعلى",
+      "nameBn": "সূরা আল-আ'লা — শেষ ৬ আয়াত",
+      "nameEn": "Surah Al-A'la — Last 6 Ayat",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "14-19",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 14,
+          "ar": "قَدْ اَفْلَحَ مَنْ تَزَكّٰى",
+          "bnPronunciation": "ক্বাদ আফলাহা মান তাযাক্কা।",
+          "bn": "সাফল্য লাভ করবে সে যে নিজেকে পরিশুদ্ধ করে,",
+          "en": "He has certainly succeeded who purifies himself"
+        },
+        {
+          "number": 15,
+          "ar": "وَذَكَرَ اسْمَ رَبِّهٖ فَصَلّٰى",
+          "bnPronunciation": "ওয়া যাকারাসমা রাব্বিহী ফাসাল্লা।",
+          "bn": "আর তার প্রতিপালকের নাম স্মরণ করে ও নামায কায়েম করে।",
+          "en": "And mentions the name of his Lord and prays."
+        },
+        {
+          "number": 16,
+          "ar": "بَلْ تُؤْثِرُوْنَ الْحَيٰوةَ الدُّنْيَا",
+          "bnPronunciation": "বাল তু'সিরূনাল হায়াতাদ দুনিয়া।",
+          "bn": "কিন্তু তোমরা তো দুনিয়ার জীবনকেই প্রাধান্য দাও,",
+          "en": "But you prefer the worldly life,"
+        },
+        {
+          "number": 17,
+          "ar": "وَالْاٰخِرَةُ خَيْرٌ وَّ اَبْقٰى",
+          "bnPronunciation": "ওয়াল আখিরাতু খাইরুওঁ ওয়া আবক্বা।",
+          "bn": "অথচ আখিরাতই অধিক উৎকৃষ্ট ও স্থায়ী।",
+          "en": "While the Hereafter is better and more enduring."
+        },
+        {
+          "number": 18,
+          "ar": "اِنَّ هٰذَا لَفِى الصُّحُفِ الْاُوْلٰى",
+          "bnPronunciation": "ইন্না হাযা লাফিস সুহুফিল ঊলা।",
+          "bn": "আগের কিতাবগুলোতে এ কথা (লিপিবদ্ধ) আছে,",
+          "en": "Indeed, this is in the former scriptures,"
+        },
+        {
+          "number": 19,
+          "ar": "صُحُفِ اِبْرٰهِيْمَ وَمُوْسٰى",
+          "bnPronunciation": "সুহুফি ইবরাহীমা ওয়া মূসা।",
+          "bn": "ইবরাহীম ও মূসার কিতাবে।",
+          "en": "The scriptures of Abraham and Moses."
+        }
+      ]
+    },
+    {
+      "id": "ayat_088_17_26",
+      "surahNumber": 88,
+      "type": "ayat",
+      "nameAr": "الغاشية",
+      "nameBn": "সূরা আল-গাশিয়াহ — শেষ ১০ আয়াত",
+      "nameEn": "Surah Al-Ghashiyah — Last 10 Ayat",
+      "revelationBn": "মক্কী",
+      "revelationEn": "Meccan",
+      "ayahRange": "17-26",
+      "showBismillah": false,
+      "ayahs": [
+        {
+          "number": 17,
+          "ar": "اَفَلَا يَنْظُرُوْنَ اِلَى الْاِ بِلِ كَيْفَ خُلِقَتْ",
+          "bnPronunciation": "আফালা ইয়ানযুরূনা ইলাল ইবিলি কাইফা খুলিক্বাত।",
+          "bn": "(ক্বিয়ামত হবে একথা যারা অমান্য করে) তারা কি উটের প্রতি লক্ষ্য করে না, (সৃষ্টি কুশলতায় ভরপুর ক’রে) কী ভাবে তা সৃষ্টি করা হয়েছে?",
+          "en": "Then do they not look at the camels - how they are created?"
+        },
+        {
+          "number": 18,
+          "ar": "وَاِلَى السَّمَآءِ كَيْفَ رُفِعَتْ",
+          "bnPronunciation": "ওয়া ইলাস সামা-ই কাইফা রুফিআত।",
+          "bn": "এবং আসমানের দিকে, কীভাবে তা ঊর্ধ্বে উঠানো হয়েছে?",
+          "en": "And at the sky - how it is raised?"
+        },
+        {
+          "number": 19,
+          "ar": "وَاِلَى الْجِبَالِ كَيْفَ نُصِبَتْ",
+          "bnPronunciation": "ওয়া ইলাল জিবালি কাইফা নুসিবাত।",
+          "bn": "এবং পর্বতমালার দিকে, কী রকম দৃঢ়ভাবে তাকে প্রতিষ্ঠিত করা হয়েছে?",
+          "en": "And at the mountains - how they are erected?"
+        },
+        {
+          "number": 20,
+          "ar": "وَاِلَى الْاَرْضِ كَيْفَ سُطِحَتْ",
+          "bnPronunciation": "ওয়া ইলাল আরদি কাইফা সুতিহাত।",
+          "bn": "আর যমীনের দিকে, কীভাবে তাকে বিছিয়ে দেয়া হয়েছে?",
+          "en": "And at the earth - how it is spread out?"
+        },
+        {
+          "number": 21,
+          "ar": "فَذَكِّرْ ؕ اِنَّمَاۤ اَنْتَ مُذَكِّرٌ",
+          "bnPronunciation": "ফাযাক্কির, ইন্নামা আনতা মুযাক্কির।",
+          "bn": "কাজেই তুমি তাদেরকে উপদেশ দাও, তুমি একজন উপদেশদাতা মাত্র।",
+          "en": "So remind, [O Muḥammad]; you are only a reminder."
+        },
+        {
+          "number": 22,
+          "ar": "لَـسْتَ عَلَيْهِمْ بِمُصَۜيْطِرٍ",
+          "bnPronunciation": "লাসতা আলাইহিম বিমুসাইতির।",
+          "bn": "তুমি তাদের ওপর জবরদস্তিকারী নও।",
+          "en": "You are not over them a controller."
+        },
+        {
+          "number": 23,
+          "ar": "اِلَّا مَنْ تَوَلّٰى وَكَفَرَ",
+          "bnPronunciation": "ইল্লা মান তাওয়াল্লা ওয়া কাফার।",
+          "bn": "তবে কেউ কুফুরি করলে এবং মুখ ফিরিয়ে নিলে",
+          "en": "However, he who turns away and disbelieves"
+        },
+        {
+          "number": 24,
+          "ar": "فَيُعَذِّبُهُ اللّٰهُ الْعَذَابَ الْاَكْبَرَ",
+          "bnPronunciation": "ফাইউআয্যিবুহুল্লাহুল আযাবাল আকবার।",
+          "bn": "আল্লাহ তাকে মহাশাস্তিতে শাস্তি দেবেন।",
+          "en": "Then Allāh will punish him with the greatest punishment."
+        },
+        {
+          "number": 25,
+          "ar": "اِنَّ اِلَيْنَاۤ اِيَابَهُمْ",
+          "bnPronunciation": "ইন্না ইলাইনা ইয়াবাহুম।",
+          "bn": "তাদেরকে আমার কাছেই ফিরে আসতে হবে।",
+          "en": "Indeed, to Us is their return."
+        },
+        {
+          "number": 26,
+          "ar": "ثُمَّ اِنَّ عَلَيْنَا حِسَابَهُمْ",
+          "bnPronunciation": "সুম্মা ইন্না আলাইনা হিসাবাহুম।",
+          "bn": "অতঃপর তাদের হিসাব নেয়া তো আমারই কাজ।",
+          "en": "Then indeed, upon Us is their account."
         }
       ]
     },
