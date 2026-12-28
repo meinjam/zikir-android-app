@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zikir</string>
-    <string name="widget_description">Offline prayer times and Hijri date</string>
-    <string name="widget_error_text">Tap to open Zikir</string>
+    <string name="app_name">যিকির</string>
+    <string name="widget_description">অফলাইন নামাজের সময় ও হিজরি তারিখ</string>
+    <string name="widget_error_text">যিকির খুলতে ট্যাপ করুন</string>
 </resources>

@@ -19,7 +19,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.zikir.app"
+        applicationId = "com.injam.zikir.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

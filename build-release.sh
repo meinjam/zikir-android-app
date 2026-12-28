@@ -104,8 +104,8 @@ if [ "$MODE" = "watch" ]; then
     echo "$line"
     case "$line" in
       *"BUILD SUCCESSFUL"*)
-        echo "==> Launching Zikir Dev (com.zikir.app.debug)..."
-        adb shell am start -n com.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
+        echo "==> Launching Zikir Dev (com.injam.zikir.app.debug)..."
+        adb shell am start -n com.injam.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
         ;;
     esac
   done <"$WATCH_FIFO"
@@ -120,8 +120,8 @@ if [ "$MODE" = "debug" ]; then
     echo "==> Running: ./gradlew ${TASKS[*]}"
     GRADLE_RAN=1
     ./gradlew "${TASKS[@]}"
-    echo "==> Installed Zikir Dev (com.zikir.app.debug)"
-    adb shell am start -n com.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
+    echo "==> Installed Zikir Dev (com.injam.zikir.app.debug)"
+    adb shell am start -n com.injam.zikir.app.debug/com.zikir.app.MainActivity >/dev/null 2>&1 || true
   else
     TASKS+=("assembleDebug")
     echo "==> Running: ./gradlew ${TASKS[*]}"
@@ -162,7 +162,7 @@ if [ "$DO_INSTALL" -eq 1 ]; then
   if adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{found=1} END{exit !found}'; then
     echo "==> Installing release APK via ADB..."
     adb install -r "$APK_PATH"
-    echo "==> Done! Signed Zikir (com.zikir.app) installed."
+    echo "==> Done! Signed Zikir (com.injam.zikir.app) installed."
   else
     echo "==> No online ADB device found; skipped install."
     echo "==> APK ready at: $SCRIPT_DIR/$APK_PATH"
