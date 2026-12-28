@@ -188,7 +188,23 @@ data class AppStrings(
     val searchFilterSurahs: String,
     val searchFilterNames: String,
     val searchQuickSuggestionsLabel: String,
-    val searchNoResults: String
+    val searchNoResults: String,
+    val featureIslamicMonthsTitle: String,
+    val featureIslamicMonthsSubtitle: String,
+    val islamicMonthsTitle: String,
+    val islamicMonthsCurrentBadge: String,
+    val islamicMonthsSacredBadge: String,
+    val islamicMonthsMostImportantBadge: String,
+    val islamicMonthsImportantBadge: String,
+    val islamicMonthsFilterAll: String,
+    val islamicMonthsFilterMostImportant: String,
+    val islamicMonthsFilterSacred: String,
+    val islamicMonthsRecurringTitle: String,
+    val islamicMonthsCautionTitle: String,
+    val islamicMonthsNoSpecificSunnah: String,
+    val islamicMonthsAyyamAlBidToday: String,
+    val islamicMonthsViewDetails: String,
+    val islamicMonthsCountUnit: String
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -385,7 +401,23 @@ val BnStrings = AppStrings(
     searchFilterSurahs = "সূরা",
     searchFilterNames = "৯৯ নাম",
     searchQuickSuggestionsLabel = "জনপ্রিয় অনুসন্ধান",
-    searchNoResults = "কোনো ফলাফল পাওয়া যায়নি"
+    searchNoResults = "কোনো ফলাফল পাওয়া যায়নি",
+    featureIslamicMonthsTitle = "আরবি মাসের আমল",
+    featureIslamicMonthsSubtitle = "১২ মাসের সহীহ সুন্নাহ ও আমল",
+    islamicMonthsTitle = "আরবি মাসের আমল",
+    islamicMonthsCurrentBadge = "চলমান মাস",
+    islamicMonthsSacredBadge = "সম্মানিত মাস",
+    islamicMonthsMostImportantBadge = "সর্বাধিক গুরুত্বপূর্ণ",
+    islamicMonthsImportantBadge = "গুরুত্বপূর্ণ",
+    islamicMonthsFilterAll = "সব ১২ মাস",
+    islamicMonthsFilterMostImportant = "সর্বাধিক গুরুত্বপূর্ণ",
+    islamicMonthsFilterSacred = "সম্মানিত ৪ মাস",
+    islamicMonthsRecurringTitle = "প্রতি মাসের নিয়মিত সুন্নাহ",
+    islamicMonthsCautionTitle = "সতর্কতা ও সঠিক অবস্থান",
+    islamicMonthsNoSpecificSunnah = "এই মাসে নির্দিষ্ট কোনো একক ইবাদত সহীহ সূত্রে প্রমাণিত নয়। প্রতিদিনের ফরজ ও প্রতি মাসের নিয়মিত সুন্নাহ (আইয়ামে বীয, সোম-বৃহঃ রোযা) চালু রাখুন।",
+    islamicMonthsAyyamAlBidToday = "আজ আইয়ামে বীয (১৩–১৫ তারিখ)",
+    islamicMonthsViewDetails = "বিস্তারিত দেখুন",
+    islamicMonthsCountUnit = "টি সুন্নাহ"
 )
 
 val EnStrings = AppStrings(
@@ -573,7 +605,23 @@ val EnStrings = AppStrings(
     searchFilterSurahs = "Surahs",
     searchFilterNames = "99 Names",
     searchQuickSuggestionsLabel = "Popular searches",
-    searchNoResults = "No matching results found"
+    searchNoResults = "No matching results found",
+    featureIslamicMonthsTitle = "Islamic Months",
+    featureIslamicMonthsSubtitle = "Authentic Sunnahs of 12 Hijri months",
+    islamicMonthsTitle = "Islamic Months & Sunnah",
+    islamicMonthsCurrentBadge = "Active Month",
+    islamicMonthsSacredBadge = "Sacred Month",
+    islamicMonthsMostImportantBadge = "Most Important",
+    islamicMonthsImportantBadge = "Important",
+    islamicMonthsFilterAll = "All 12 Months",
+    islamicMonthsFilterMostImportant = "Most Important",
+    islamicMonthsFilterSacred = "4 Sacred Months",
+    islamicMonthsRecurringTitle = "Monthly Recurring Sunnahs",
+    islamicMonthsCautionTitle = "Important Note & Authenticity",
+    islamicMonthsNoSpecificSunnah = "No month-specific act of worship is authentically established for this month. Continue regular obligatory and monthly Sunnah practices (Ayyam al-Bid, Mon/Thu fasts).",
+    islamicMonthsAyyamAlBidToday = "Today is Ayyam al-Bid (13th–15th)",
+    islamicMonthsViewDetails = "View Details",
+    islamicMonthsCountUnit = "Sunnahs"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

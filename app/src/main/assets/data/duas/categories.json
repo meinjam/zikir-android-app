@@ -167,6 +167,9 @@
           ]
         },
         {
+          "duaId": "dua_hasbunallah"
+        },
+        {
           "duaId": "dua_afs_rabbi_inni_lima"
         },
         {
@@ -201,6 +204,9 @@
           "duaId": "dua_afs_rabbana_zalamna"
         },
         {
+          "duaId": "dua_rabbana_taqabbal"
+        },
+        {
           "duaId": "dua_subhana_rabbika"
         }
       ]
@@ -220,6 +226,11 @@
         },
         {
           "duaId": "dua_hasbiyallah"
+        },
+        {
+          "duaId": "dua_hasbunallah",
+          "repeatNoteBn": "সকাল ও সন্ধ্যায় এবং যেকোনো বিপদ বা দুশ্চিন্তার সময় পাঠ করুন।",
+          "repeatNoteEn": "Recite morning & evening, and whenever facing hardship or anxiety."
         },
         {
           "duaId": "dua_durood_short"

@@ -84,15 +84,15 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetResolves58UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
+    fun duasDatasetResolves60UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
         val repo = ContentRepository(fileReader)
         val surahsById = repo.getSurahs().associateBy { it.id }
         val duas = repo.getDuas()
-        assertEquals(58, duas.duas.size)
+        assertEquals(60, duas.duas.size)
         assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
         assertEquals(
             "Duplicate canonical Arabic text found in catalog.json",
-            58,
+            60,
             duas.duas.map { it.ar.trim() }.toSet().size
         )
 
@@ -119,7 +119,7 @@ class ContentRepositoryTest {
         }
 
         assertEquals(9, duas.duasForCategory("salah").size)
-        assertEquals(18, duas.duasForCategory("after_fard_salah").size)
+        assertEquals(20, duas.duasForCategory("after_fard_salah").size)
         assertEquals(
             listOf(
                 "dua_allahu_akbar",
@@ -132,6 +132,7 @@ class ContentRepositoryTest {
                 "dua_yunus",
                 "dua_ya_hayyu",
                 "dua_hasbiyallah",
+                "dua_hasbunallah",
                 "dua_afs_rabbi_inni_lima",
                 "dua_afs_rabbi_habli",
                 "dua_ajirni_minannar",
@@ -139,6 +140,7 @@ class ContentRepositoryTest {
                 "dua_afs_rabbana_atina",
                 "dua_afs_rabbir_hamhuma",
                 "dua_afs_rabbana_zalamna",
+                "dua_rabbana_taqabbal",
                 "dua_subhana_rabbika"
             ),
             duas.duasForCategory("after_fard_salah").map { it.id }
@@ -157,7 +159,7 @@ class ContentRepositoryTest {
             ),
             duas.duasForCategory("best_six_dhikr").map { it.id }
         )
-        assertEquals(5, duas.duasForCategory("morning_evening").size)
+        assertEquals(6, duas.duasForCategory("morning_evening").size)
         assertEquals(10, duas.duasForCategory("before_sleep").size)
         assertEquals(10, duas.duasForCategory("daily_duas").size)
         assertEquals(
@@ -273,6 +275,49 @@ class ContentRepositoryTest {
             assertFalse("Unnormalized U+06E1 in #${item.number}", item.ar.contains('\u06E1'))
             assertFalse("PUA glyph in #${item.number}", item.ar.any { it in '\uE000'..'\uF8FF' })
             assertFalse("ZWSP/BOM in #${item.number}", item.ar.any { it == '\u200B' || it == '\uFEFF' })
+        }
+    }
+
+    @Test
+    fun islamicMonthsDatasetContains12AuthenticMonthsWithValidReferences() = runTest {
+        val repo = ContentRepository(fileReader)
+        val dataset = repo.getIslamicMonths()
+        assertEquals(12, dataset.months.size)
+        assertEquals((1..12).toList(), dataset.months.map { it.number })
+        assertEquals(listOf(1, 7, 11, 12), dataset.months.filter { it.isSacredMonth }.map { it.number })
+        assertEquals(3, dataset.recurringSunnahs.size)
+
+        val validImportance = setOf("MOST_IMPORTANT", "IMPORTANT")
+        for (item in dataset.recurringSunnahs) {
+            assertTrue("Invalid importance on recurring: ${item.titleEn}", item.importance in validImportance)
+            assertTrue("Missing Bangla title", item.titleBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Missing Bangla detail", item.detailBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Missing Bangla reference", item.referenceBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank English fields", item.titleEn.isNotBlank() && item.detailEn.isNotBlank() && item.referenceEn.isNotBlank())
+        }
+
+        for (month in dataset.months) {
+            assertFalse("Unnormalized U+06E1 in month ${month.number}", month.arName.contains('\u06E1'))
+            assertFalse("PUA glyph in month ${month.number}", month.arName.any { it in '\uE000'..'\uF8FF' })
+            assertFalse("ZWSP/BOM in month ${month.number}", month.arName.any { it == '\u200B' || it == '\uFEFF' })
+            assertTrue("Missing Bangla name in month ${month.number}", month.nameBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Missing Bangla summary in month ${month.number}", month.summaryBn.any { it in '\u0980'..'\u09FF' })
+            if (month.number in setOf(2, 3, 4, 5, 6)) {
+                assertTrue("Month ${month.number} must not have unverified specific sunnahs", month.sunnahs.isEmpty())
+            }
+            if (month.number in setOf(1, 8, 9, 10, 12)) {
+                assertTrue(
+                    "Month ${month.number} should contain at least one MOST_IMPORTANT sunnah",
+                    month.sunnahs.any { it.importance == "MOST_IMPORTANT" }
+                )
+            }
+            for (s in month.sunnahs) {
+                assertTrue("Invalid importance on ${month.number}/${s.titleEn}", s.importance in validImportance)
+                assertTrue("Missing Bangla title in month ${month.number}", s.titleBn.any { it in '\u0980'..'\u09FF' })
+                assertTrue("Missing Bangla detail in month ${month.number}", s.detailBn.any { it in '\u0980'..'\u09FF' })
+                assertTrue("Missing Bangla reference in month ${month.number}", s.referenceBn.any { it in '\u0980'..'\u09FF' })
+                assertTrue("Blank English fields in month ${month.number}", s.titleEn.isNotBlank() && s.detailEn.isNotBlank() && s.referenceEn.isNotBlank())
+            }
         }
     }
 }

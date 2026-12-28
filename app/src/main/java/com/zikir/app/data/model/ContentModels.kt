@@ -162,3 +162,37 @@ data class AllahNameItem(
     val referenceBn: String = "",
     val referenceEn: String = ""
 )
+
+@Serializable
+data class IslamicMonthsDataset(
+    val version: Int,
+    val recurringSunnahs: List<MonthSunnahItem>,
+    val months: List<IslamicMonthItem>
+)
+
+@Serializable
+data class IslamicMonthItem(
+    val number: Int,
+    val arName: String,
+    val nameBn: String,
+    val nameEn: String,
+    val isSacredMonth: Boolean = false,
+    val summaryBn: String,
+    val summaryEn: String,
+    val sunnahs: List<MonthSunnahItem> = emptyList(),
+    val cautionBn: String = "",
+    val cautionEn: String = ""
+)
+
+@Serializable
+data class MonthSunnahItem(
+    val titleBn: String,
+    val titleEn: String,
+    val timingBn: String = "",
+    val timingEn: String = "",
+    val detailBn: String,
+    val detailEn: String,
+    val referenceBn: String,
+    val referenceEn: String,
+    val importance: String = "IMPORTANT"
+)

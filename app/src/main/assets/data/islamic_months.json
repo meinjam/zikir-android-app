@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "recurringSunnahs": [
+    {
+      "titleBn": "আইয়ামে বীযের রোযা",
+      "titleEn": "Ayyam al-Bid Fasting",
+      "timingBn": "প্রতি মাসের ১৩, ১৪ ও ১৫ তারিখ",
+      "timingEn": "13th, 14th & 15th of every Hijri month",
+      "detailBn": "প্রতি হিজরি মাসে তিনটি করে নফল রোযা রাখলে সারা বছর রোযা রাখার সমান সওয়াব লাভ হয়। নবী করীম (সা.) মুকীম ও মুসাফির উভয় অবস্থায় এ রোযাগুলো ছাড়তেন না।",
+      "detailEn": "Fasting three days each lunar month equals the reward of fasting the entire year.",
+      "referenceBn": "সহীহ বুখারী ১৯৮১ / সহীহ মুসলিম ১১৫৯ / সুনানে নাসাঈ ২৩৪৩",
+      "referenceEn": "Sahih al-Bukhari 1981 / Sahih Muslim 1159 / Sunan an-Nasa'i 2343",
+      "importance": "MOST_IMPORTANT"
+    },
+    {
+      "titleBn": "সোম ও বৃহস্পতিবারের রোযা",
+      "titleEn": "Monday & Thursday Fasting",
+      "timingBn": "প্রতি সপ্তাহের সোম ও বৃহস্পতিবার",
+      "timingEn": "Every Monday and Thursday",
+      "detailBn": "সোম ও বৃহস্পতিবার বান্দার আমল আল্লাহর দরবারে পেশ করা হয়; রাসূলুল্লাহ (সা.) পছন্দ করতেন যে তাঁর আমল পেশ হওয়ার সময় তিনি রোযাদার থাকুন।",
+      "detailEn": "Deeds are presented to Allah on Mondays and Thursdays, and the Prophet (SAW) loved to be fasting then.",
+      "referenceBn": "সুনানে তিরমিযী ৭৪৫ / সহীহ মুসলিম ১১৬২",
+      "referenceEn": "Jami' at-Tirmidhi 745 / Sahih Muslim 1162",
+      "importance": "IMPORTANT"
+    },
+    {
+      "titleBn": "নতুন চাঁদ দেখার দোয়া",
+      "titleEn": "Supplication on Sighting the New Moon",
+      "timingBn": "প্রতি নতুন মাসের চাঁদ দেখার পর",
+      "timingEn": "Upon sighting the crescent of a new month",
+      "detailBn": "নতুন চাঁদ দেখে পড়ুন: 'আল্লাহুম্মা আহিল্লাহু আলাইনা বিল ইউমনি ওয়াল ঈমানি ওয়াস সালামাতি ওয়াল ইসলাম; রাব্বী ওয়া রাব্বুকাল্লাহ।' (হে আল্লাহ! এ চাঁদকে আমাদের ওপর বরকত, ঈমান, নিরাপত্তা ও ইসলামের সাথে উদিত করুন।)",
+      "detailEn": "Recite: 'O Allah, let this moon appear over us with blessing, faith, safety, and Islam. My Lord and your Lord is Allah.'",
+      "referenceBn": "সুনানে তিরমিযী ৩৪৫১",
+      "referenceEn": "Jami' at-Tirmidhi 3451",
+      "importance": "IMPORTANT"
+    }
+  ],
+  "months": [
+    {
+      "number": 1,
+      "arName": "مُحَرَّم",
+      "nameBn": "মুহাররম",
+      "nameEn": "Muharram",
+      "isSacredMonth": true,
+      "summaryBn": "হিজরি বর্ষের প্রথম ও অন্যতম সম্মানিত মাস; রমযানের পর সর্বশ্রেষ্ঠ নফল রোযার মাস।",
+      "summaryEn": "First and sacred month of the Hijri year; best month for voluntary fasting after Ramadan.",
+      "sunnahs": [
+        {
+          "titleBn": "আশুরার রোযা (সাথে ১টি অতিরিক্ত দিনসহ)",
+          "titleEn": "Fasting on Ashura (Plus One Day)",
+          "timingBn": "৯ ও ১০ অথবা ১০ ও ১১ মুহাররম",
+          "timingEn": "9th & 10th, or 10th & 11th Muharram",
+          "detailBn": "১০ মুহাররম (আশুরা) রোযা রাখলে পূর্ববর্তী ১ বছরের (সগীরা) গুনাহ মাফ হয়। ইয়াহুদিদের সাদৃশ্য এড়াতে এর সাথে ৯ বা ১১ তারিখ আরেকটি রোযা রাখা সুন্নাহ।",
+          "detailEn": "Fasting on 10th Muharram expiates the minor sins of the preceding year. Pairing it with the 9th (or 11th) fulfills the Prophetic Sunnah.",
+          "referenceBn": "সহীহ মুসলিম ১১৬২ ও ১১৩৪",
+          "referenceEn": "Sahih Muslim 1162 & 1134",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "মুহাররম মাসে নফল রোযা",
+          "titleEn": "Voluntary Fasting in Muharram",
+          "timingBn": "মুহাররম মাসজুড়ে সামর্থ্য অনুযায়ী",
+          "timingEn": "Throughout Muharram as able",
+          "detailBn": "রাসূলুল্লাহ (সা.) বলেছেন: রমযানের পর সর্বশ্রেষ্ঠ রোযা হলো আল্লাহর মাস মুহাররমের রোযা।",
+          "detailEn": "The Prophet (SAW) said the best fasting after Ramadan is in the month of Allah, Muharram.",
+          "referenceBn": "সহীহ মুসলিম ১১৬৩",
+          "referenceEn": "Sahih Muslim 1163",
+          "importance": "IMPORTANT"
+        },
+        {
+          "titleBn": "সম্মানিত মাসে গুনাহ ও জুলুম বর্জন",
+          "titleEn": "Avoiding Sins in a Sacred Month",
+          "timingBn": "পুরো মাসজুড়ে",
+          "timingEn": "Throughout the entire month",
+          "detailBn": "আশহুরুল হুরুম (৪টি সম্মানিত মাস)-এর অন্তর্ভুক্ত হওয়ায় এ মাসে বিশেষভাবে গুনাহ, ঝগড়া-বিবাদ ও জুলুম থেকে বেঁচে থাকা জরুরি।",
+          "detailEn": "Being one of the four sacred months, believers are commanded to especially avoid wrongdoing and injustice.",
+          "referenceBn": "সূরা আত-তাওবাহ ৯:৩৬",
+          "referenceEn": "Surah At-Tawbah 9:36",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "আশুরা উপলক্ষে শোকপালন, তাজিয়া, মাতম বা নির্দিষ্ট কোনো বানোয়াট নামাজের সহীহ ভিত্তি নেই।",
+      "cautionEn": "Mourning rituals, self-harm, or fabricated prayers attributed to Ashura have no authentic Islamic basis."
+    },
+    {
+      "number": 2,
+      "arName": "صَفَر",
+      "nameBn": "সফর",
+      "nameEn": "Safar",
+      "isSacredMonth": false,
+      "summaryBn": "এ মাসে বিশেষ কোনো একক ইবাদত নেই; প্রচলিত অশুভত্বের কুসংস্কার বর্জন করা জরুরি।",
+      "summaryEn": "No specific single act of worship; reject superstitions labeling Safar unlucky.",
+      "sunnahs": [],
+      "cautionBn": "সফর মাসকে অশুভ মনে করা বা এ মাসে বিয়ে ও ভালো কাজ বর্জন করা কুসংস্কার। রাসূলুল্লাহ (সা.) বলেছেন: 'লা সাফারা' (সফর মাসে কোনো অশুভত্ব নেই)। — সহীহ বুখারী ৫৭০৭, সহীহ মুসলিম ২২২০",
+      "cautionEn": "Believing Safar brings bad luck or avoiding marriages in it is superstition. The Prophet (SAW) declared: 'There is no bad omen in Safar.' — Sahih al-Bukhari 5707, Sahih Muslim 2220"
+    },
+    {
+      "number": 3,
+      "arName": "رَبِيْعُ الْاَوَّل",
+      "nameBn": "রবিউল আউয়াল",
+      "nameEn": "Rabi' al-Awwal",
+      "isSacredMonth": false,
+      "summaryBn": "নবীজীর (সা.) সুন্নাহ অনুসরণ, দরূদ ও সীরাত অধ্যয়ন সারা বছরই উত্তম; নির্দিষ্ট তারিখে নতুন ইবাদত নেই।",
+      "summaryEn": "Follow the Prophet's (SAW) Sunnah, Durood & Seerah year-round; no date-bound ritual is established.",
+      "sunnahs": [],
+      "cautionBn": "এ মাসের কোনো নির্দিষ্ট তারিখে বিশেষ রোযা বা নামাজ সহীহ সূত্রে প্রমাণিত নয়। নবী করীম (সা.)-এর প্রকৃত ভালোবাসা প্রকাশ পায় তাঁর সুন্নাহ অনুসরণ, বেশি বেশি দরূদ পাঠ ও সীরাত অধ্যয়নের মাধ্যমে।",
+      "cautionEn": "No specific fasting or special prayer is authentically established for a fixed date in this month. True love for the Prophet (SAW) is shown by following his Sunnah, sending abundant Durood, and studying his Seerah."
+    },
+    {
+      "number": 4,
+      "arName": "رَبِيْعُ الثَّانِىْ",
+      "nameBn": "রবিউস সানি",
+      "nameEn": "Rabi' al-Thani",
+      "isSacredMonth": false,
+      "summaryBn": "সাধারণ হিজরি মাস; প্রতিদিনের ফরজ ও নিয়মিত মাসিক-সাপ্তাহিক সুন্নাহ আমল চালু রাখুন।",
+      "summaryEn": "Regular Hijri month; maintain obligatory prayers and recurring monthly/weekly Sunnahs.",
+      "sunnahs": [],
+      "cautionBn": "",
+      "cautionEn": ""
+    },
+    {
+      "number": 5,
+      "arName": "جُمَادَى الْاُوْلٰى",
+      "nameBn": "জুমাদাল উলা",
+      "nameEn": "Jumada al-Ula",
+      "isSacredMonth": false,
+      "summaryBn": "সাধারণ হিজরি মাস; প্রতিদিনের ফরজ ও নিয়মিত মাসিক-সাপ্তাহিক সুন্নাহ আমল চালু রাখুন।",
+      "summaryEn": "Regular Hijri month; maintain obligatory prayers and recurring monthly/weekly Sunnahs.",
+      "sunnahs": [],
+      "cautionBn": "",
+      "cautionEn": ""
+    },
+    {
+      "number": 6,
+      "arName": "جُمَادَى الثَّانِيَة",
+      "nameBn": "জুমাদাস সানি",
+      "nameEn": "Jumada al-Thani",
+      "isSacredMonth": false,
+      "summaryBn": "সাধারণ হিজরি মাস; প্রতিদিনের ফরজ ও নিয়মিত মাসিক-সাপ্তাহিক সুন্নাহ আমল চালু রাখুন।",
+      "summaryEn": "Regular Hijri month; maintain obligatory prayers and recurring monthly/weekly Sunnahs.",
+      "sunnahs": [],
+      "cautionBn": "",
+      "cautionEn": ""
+    },
+    {
+      "number": 7,
+      "arName": "رَجَب",
+      "nameBn": "রজব",
+      "nameEn": "Rajab",
+      "isSacredMonth": true,
+      "summaryBn": "আশহুরুল হুরুম (৪টি সম্মানিত মাস)-এর একটি; গুনাহ ও জুলুম থেকে বিশেষ সতর্কতার মাস।",
+      "summaryEn": "One of the four sacred months; a time to guard carefully against sins and injustice.",
+      "sunnahs": [
+        {
+          "titleBn": "সম্মানিত মাসে গুনাহ ও জুলুম বর্জন",
+          "titleEn": "Honoring the Sacred Month",
+          "timingBn": "পুরো রজব মাসজুড়ে",
+          "timingEn": "Throughout the month of Rajab",
+          "detailBn": "রজব আল্লাহর নির্ধারিত ৪টি সম্মানিত মাসের একটি। এ মাসে নিজের প্রতি জুলুম ও গুনাহ থেকে বিশেষভাবে বিরত থেকে নেক আমলে যত্নবান হওয়া কুরআনের নির্দেশ।",
+          "detailEn": "Rajab is one of the four sacred months honored by Allah; avoid wrongdoing and focus on righteous deeds.",
+          "referenceBn": "সূরা আত-তাওবাহ ৯:৩৬",
+          "referenceEn": "Surah At-Tawbah 9:36",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "রজব মাসের জন্য নির্দিষ্ট 'রজবের বিশেষ রোযা', 'সালাতুর রাগায়েব' বা ২৭ রজব (শবে মিরাজ) উপলক্ষে বিশেষ রোযা ও নামাজের কোনো সহীহ প্রমাণ নেই। তবে নিয়মিত সোম-বৃহস্পতিবার ও আইয়ামে বীযের রোযা স্বাভাবিকভাবেই রাখা যাবে।",
+      "cautionEn": "There is no authentic proof for 'special Rajab fasts', Salat al-Ragha'ib, or dedicated prayers/fasting on 27th Rajab. Regular Monday/Thursday and Ayyam al-Bid fasts remain Sunnah."
+    },
+    {
+      "number": 8,
+      "arName": "شَعْبَان",
+      "nameBn": "শাবান",
+      "nameEn": "Sha'ban",
+      "isSacredMonth": false,
+      "summaryBn": "রমযানের পূর্বপ্রস্তুতির মাস; রমযানের পর রাসূলুল্লাহ (সা.) এ মাসেই সবচেয়ে বেশি নফল রোযা রাখতেন।",
+      "summaryEn": "Preparation month for Ramadan; the Prophet (SAW) fasted most voluntarily in Sha'ban.",
+      "sunnahs": [
+        {
+          "titleBn": "বেশি বেশি নফল রোযা রাখা",
+          "titleEn": "Abundant Voluntary Fasting",
+          "timingBn": "শাবান মাসজুড়ে সামর্থ্য অনুযায়ী",
+          "timingEn": "Throughout Sha'ban as able",
+          "detailBn": "আয়েশা (রা.) বর্ণনা করেন: রমযান ছাড়া অন্য কোনো মাসে রাসূলুল্লাহ (সা.) শাবান মাসের চেয়ে বেশি রোযা রাখতেন না। এটি রমযানের ফরজ রোযার চমৎকার প্রস্তুতি।",
+          "detailEn": "Aishah (RA) reported that the Prophet (SAW) never fasted more voluntarily in any month than in Sha'ban.",
+          "referenceBn": "সহীহ বুখারী ১৯৬৯ / সহীহ মুসলিম ১১৫৬",
+          "referenceEn": "Sahih al-Bukhari 1969 / Sahih Muslim 1156",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "শিরক ও হিংসা-বিদ্বেষ থেকে মুক্ত থাকা",
+          "titleEn": "Freeing the Heart from Shirk & Malice",
+          "timingBn": "বিশেষত মধ্য শাবানের পূর্বে ও সর্বদা",
+          "timingEn": "Especially around mid-Sha'ban and always",
+          "detailBn": "মধ্য শাবানের রাতে আল্লাহ মুশরিক ও বিদ্বেষপোষণকারী ছাড়া সকল সৃষ্টিকে ক্ষমা করেন বলে হাদিসে বর্ণিত হয়েছে; তাই অন্তরকে শিরক ও হিংসা থেকে পবিত্র করা জরুরি।",
+          "detailEn": "It is narrated that on mid-Sha'ban night Allah forgives all except the polytheist and the one harboring malice.",
+          "referenceBn": "সুনানে ইবনে মাজাহ ১৩৯০ / সহীহ ইবনে হিব্বান ৫৬৬৫",
+          "referenceEn": "Sunan Ibn Majah 1390 / Sahih Ibn Hibban 5665",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "১৫ শাবান (শবে বরাত) উপলক্ষে নির্দিষ্ট রাকাত নামাজ, আলোকসজ্জা, হালুয়া-রুটি বা শুধু ওই দিনের বিশেষ রোযার কোনো সহীহ প্রমাণ নেই।",
+      "cautionEn": "No fixed prayer format or single dedicated fast is authentically proven specifically for 15th Sha'ban."
+    },
+    {
+      "number": 9,
+      "arName": "رَمَضَان",
+      "nameBn": "রমজান",
+      "nameEn": "Ramadan",
+      "isSacredMonth": false,
+      "summaryBn": "বছরের সর্বশ্রেষ্ঠ মাস; ফরজ সিয়াম, কুরআন নাযিল, তারাবীহ ও লাইলাতুল ক্বদরের মাস।",
+      "summaryEn": "Greatest month of the year; obligatory fasting, Quran revelation, Tarawih & Laylatul Qadr.",
+      "sunnahs": [
+        {
+          "titleBn": "ফরজ সিয়াম (রোযা) পালন",
+          "titleEn": "Obligatory Fasting (Sawm)",
+          "timingBn": "পুরো রমযান মাস",
+          "timingEn": "The entire month of Ramadan",
+          "detailBn": "ঈমান ও সওয়াবের আশায় যে ব্যক্তি রমযানের রোযা রাখে, তার পূর্ববর্তী (সগীরা) গুনাহ ক্ষমা করে দেওয়া হয়।",
+          "detailEn": "Whoever fasts Ramadan out of faith and hope of reward will have his past minor sins forgiven.",
+          "referenceBn": "সূরা আল-বাকারা ২:১৮৩, ১৮৫ / সহীহ বুখারী ১৯০১",
+          "referenceEn": "Surah Al-Baqarah 2:183, 185 / Sahih al-Bukhari 1901",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "লাইলাতুল ক্বদর তালাশ ও দোয়া",
+          "titleEn": "Seeking Laylatul Qadr",
+          "timingBn": "শেষ দশকের বেজোড় রাতসমূহে (২১, ২৩, ২৫, ২৭, ২৯)",
+          "timingEn": "Odd nights of the last 10 days",
+          "detailBn": "হাজার মাসের চেয়েও উত্তম এই রাত তালাশে ইবাদতে মশগুল থাকুন এবং পড়ুন: 'আল্লাহুম্মা ইন্নাকা আফুউউন তুহিব্বুল আফওয়া ফা'ফু আন্নী।' (হে আল্লাহ, আপনি ক্ষমাশীল, ক্ষমা পছন্দ করেন, আমাকে ক্ষমা করুন।)",
+          "detailEn": "Seek this night better than a thousand months and recite: 'O Allah, You are Pardoning and love pardon, so pardon me.'",
+          "referenceBn": "সহীহ বুখারী ২০১৭ / সুনানে তিরমিযী ৩৫১৩",
+          "referenceEn": "Sahih al-Bukhari 2017 / Jami' at-Tirmidhi 3513",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "তারাবীহ ও কিয়ামুল লাইল",
+          "titleEn": "Tarawih & Night Prayer",
+          "timingBn": "রমযানের প্রতি রাতে ইশার পর",
+          "timingEn": "Every night of Ramadan after Isha",
+          "detailBn": "ঈমান ও সওয়াবের আশায় যে ব্যক্তি রমযানে রাত জেগে নামাজ পড়ে, তার পূর্ববর্তী (সগীরা) গুনাহ মাফ হয়।",
+          "detailEn": "Standing in night prayer during Ramadan with faith and seeking reward brings forgiveness of past minor sins.",
+          "referenceBn": "সহীহ বুখারী ২০০৮ ও ২০০৯",
+          "referenceEn": "Sahih al-Bukhari 2008 & 2009",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "সদকাতুল ফিতর আদায়",
+          "titleEn": "Paying Zakat al-Fitr",
+          "timingBn": "ঈদুল ফিতরের নামাজের আগে",
+          "timingEn": "Before the Eid al-Fitr prayer",
+          "detailBn": "রোযাদারের ত্রুটি-বিচ্যুতি পবিত্র করতে এবং দরিদ্রদের ঈদের আনন্দ নিশ্চিত করতে ঈদের নামাজের আগেই সদকাতুল ফিতর আদায় করা আবশ্যক।",
+          "detailEn": "Obligatory charity purifying the fast and providing for the needy before Eid prayer.",
+          "referenceBn": "সহীহ বুখারী ১৫০৩ ও ১৫১১",
+          "referenceEn": "Sahih al-Bukhari 1503 & 1511",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "বেশি বেশি কুরআন তিলাওয়াত ও দারস",
+          "titleEn": "Abundant Quran Recitation",
+          "timingBn": "পুরো রমযান মাসজুড়ে",
+          "timingEn": "Throughout Ramadan",
+          "detailBn": "নবী করীম (সা.) প্রতি রমযানে জিবরাঈল (আ.)-এর সাথে পূর্ণ কুরআন দাওর করতেন। তাই নিয়মিত অর্থসহ তিলাওয়াত বৃদ্ধি করুন।",
+          "detailEn": "The Prophet (SAW) reviewed the entire Quran with Jibril (AS) every Ramadan.",
+          "referenceBn": "সহীহ বুখারী ৬ ও ১৯০২",
+          "referenceEn": "Sahih al-Bukhari 6 & 1902",
+          "importance": "IMPORTANT"
+        },
+        {
+          "titleBn": "বরকতময় সাহরি ও দ্রুত ইফতার",
+          "titleEn": "Suhoor & Hastening Iftar",
+          "timingBn": "প্রতিদিন ফজরের আগে ও সূর্যাস্তে",
+          "timingEn": "Daily before Fajr and at sunset",
+          "detailBn": "সাহরি খাওয়ায় বরকত রয়েছে; আর সূর্যাস্ত নিশ্চিত হলে দেরি না করে দ্রুত ইফতার করা সুন্নাহ।",
+          "detailEn": "There is blessing in Suhoor, and breaking the fast promptly at sunset is a prophetic Sunnah.",
+          "referenceBn": "সহীহ বুখারী ১৯২৩ ও ১৯৫৭",
+          "referenceEn": "Sahih al-Bukhari 1923 & 1957",
+          "importance": "IMPORTANT"
+        },
+        {
+          "titleBn": "দান-সদকা ও ই'তিকাফ",
+          "titleEn": "Charity & I'tikaf",
+          "timingBn": "পুরো মাস দানশীলতা; শেষ দশকে ই'তিকাফ",
+          "timingEn": "Generosity all month; I'tikaf in last 10 days",
+          "detailBn": "রমযানে রাসূলুল্লাহ (সা.)-এর দানশীলতা প্রবাহিত বাতাসের চেয়েও বেশি বেড়ে যেত এবং তিনি শেষ দশকে মসজিদে ই'তিকাফ করতেন।",
+          "detailEn": "The Prophet (SAW) was extraordinarily generous in Ramadan and observed I'tikaf during the last ten days.",
+          "referenceBn": "সহীহ বুখারী ১৯০২ ও ২০২৬",
+          "referenceEn": "Sahih al-Bukhari 1902 & 2026",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "",
+      "cautionEn": ""
+    },
+    {
+      "number": 10,
+      "arName": "شَوَّال",
+      "nameBn": "শাওয়াল",
+      "nameEn": "Shawwal",
+      "isSacredMonth": false,
+      "summaryBn": "ঈদুল ফিতর ও সারা বছরের সমান সওয়াবের ৬টি নফল রোযার মাস।",
+      "summaryEn": "Month of Eid al-Fitr and the six voluntary fasts equal to fasting the whole year.",
+      "sunnahs": [
+        {
+          "titleBn": "শাওয়ালের ৬টি নফল রোযা",
+          "titleEn": "Six Voluntary Fasts of Shawwal",
+          "timingBn": "ঈদের দিন বাদে শাওয়াল মাসের যেকোনো ৬ দিন",
+          "timingEn": "Any 6 days of Shawwal after Eid day",
+          "detailBn": "যে ব্যক্তি রমযানের রোযা রাখার পর শাওয়াল মাসে ৬টি রোযা রাখবে, সে যেন সারা বছরই রোযা রাখল। (টানা বা বিরতি দিয়ে উভয়ভাবেই রাখা যায়।)",
+          "detailEn": "Whoever fasts Ramadan and follows it with six days of Shawwal is as though he fasted the entire year.",
+          "referenceBn": "সহীহ মুসলিম ১১৬৪",
+          "referenceEn": "Sahih Muslim 1164",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "ঈদুল ফিতরের সুন্নাহ ও তাকবীর",
+          "titleEn": "Eid al-Fitr Sunnahs & Takbir",
+          "timingBn": "১ শাওয়াল",
+          "timingEn": "1st Shawwal",
+          "detailBn": "ঈদের নামাজের আগে বেজোড় সংখ্যায় খেজুর খাওয়া, তাকবীর পড়া, সুন্দর পোশাক পরা ও ঈদের নামাজ আদায় করা সুন্নাহ।",
+          "detailEn": "Eat an odd number of dates before Eid prayer, recite Takbir, wear clean attire, and attend Eid prayer.",
+          "referenceBn": "সহীহ বুখারী ৯৫৩",
+          "referenceEn": "Sahih al-Bukhari 953",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "১ শাওয়াল (ঈদুল ফিতরের দিন) রোযা রাখা হারাম। — সহীহ বুখারী ১৯৯১",
+      "cautionEn": "Fasting on the day of Eid al-Fitr (1st Shawwal) is strictly prohibited. — Sahih al-Bukhari 1991"
+    },
+    {
+      "number": 11,
+      "arName": "ذُو الْقَعْدَة",
+      "nameBn": "জিলকদ",
+      "nameEn": "Dhu al-Qi'dah",
+      "isSacredMonth": true,
+      "summaryBn": "আশহুরুল হুরুম ও হজ্জের মাসসমূহের সূচনা; উমরাহর জন্যও ফযিলতপূর্ণ মাস।",
+      "summaryEn": "Sacred month marking the start of Hajj months; historically favored by the Prophet (SAW) for Umrah.",
+      "sunnahs": [
+        {
+          "titleBn": "সম্মানিত মাসে গুনাহ ও জুলুম বর্জন",
+          "titleEn": "Honoring the Sacred Month",
+          "timingBn": "পুরো জিলকদ মাসজুড়ে",
+          "timingEn": "Throughout Dhu al-Qi'dah",
+          "detailBn": "আল্লাহর নির্ধারিত ৪টি সম্মানিত মাসের একটি; এ মাসে গুনাহ ও অন্যায় থেকে বিশেষভাবে বেঁচে থাকা কুরআনের নির্দেশ।",
+          "detailEn": "One of the four sacred months honored by Allah; avoid wrongdoing and honor its sanctity.",
+          "referenceBn": "সূরা আত-তাওবাহ ৯:৩৬",
+          "referenceEn": "Surah At-Tawbah 9:36",
+          "importance": "IMPORTANT"
+        },
+        {
+          "titleBn": "হজ্জের প্রস্তুতি ও উমরাহ আদায়",
+          "titleEn": "Hajj Season & Umrah Precedent",
+          "timingBn": "হজ্জের মাসসমূহের অন্তর্ভুক্ত",
+          "timingEn": "During the months of Hajj",
+          "detailBn": "কুরআনে জিলকদকে হজ্জের মাসসমূহের মধ্যে ধরা হয়েছে। তাছাড়া নবী করীম (সা.) তাঁর সবগুলো উমরাহ জিলকদ মাসেই আদায় করেছিলেন।",
+          "detailEn": "Part of the months of Hajj; notably, all Umrahs performed by the Prophet (SAW) took place in Dhu al-Qi'dah.",
+          "referenceBn": "সূরা আল-বাকারা ২:১৯৭ / সহীহ বুখারী ১৭৭৮",
+          "referenceEn": "Surah Al-Baqarah 2:197 / Sahih al-Bukhari 1778",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "",
+      "cautionEn": ""
+    },
+    {
+      "number": 12,
+      "arName": "ذُو الْحِجَّة",
+      "nameBn": "জিলহজ",
+      "nameEn": "Dhu al-Hijjah",
+      "isSacredMonth": true,
+      "summaryBn": "আশহুরুল হুরুম, সর্বশ্রেষ্ঠ ১০ দিন, আরাফার রোযা, হজ্জ ও ঈদুল আযহার মাস।",
+      "summaryEn": "Sacred month containing the 10 best days of the year, Arafah, Hajj & Eid al-Adha.",
+      "sunnahs": [
+        {
+          "titleBn": "প্রথম ১০ দিনের নেক আমল",
+          "titleEn": "Righteous Deeds in the First 10 Days",
+          "timingBn": "১–১০ জিলহজ",
+          "timingEn": "1st–10th Dhu al-Hijjah",
+          "detailBn": "বছরের অন্য যেকোনো দিনের নেক আমলের চেয়ে জিলহজের প্রথম ১০ দিনের নেক আমল আল্লাহর কাছে সর্বাধিক প্রিয়। এ সময় নফল নামাজ, রোযা, যিকির, তিলাওয়াত ও সদকা বৃদ্ধি করুন।",
+          "detailEn": "No good deeds done on any other days are more beloved to Allah than those done during the first ten days of Dhu al-Hijjah.",
+          "referenceBn": "সহীহ বুখারী ৯৬৯",
+          "referenceEn": "Sahih al-Bukhari 969",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "আরাফার দিনের রোযা (হাজী ব্যতীত)",
+          "titleEn": "Fasting the Day of Arafah",
+          "timingBn": "৯ জিলহজ",
+          "timingEn": "9th Dhu al-Hijjah",
+          "detailBn": "যাঁরা হজ্জ করছেন না তাঁদের জন্য ৯ জিলহজ রোযা রাখা অত্যন্ত ফযিলতপূর্ণ—এতে পূর্বের ১ বছর এবং পরের ১ বছরের (সগীরা) গুনাহ ক্ষমা হয়।",
+          "detailEn": "For non-pilgrims, fasting on the 9th expiates the minor sins of both the previous and coming year.",
+          "referenceBn": "সহীহ মুসলিম ১১৬২",
+          "referenceEn": "Sahih Muslim 1162",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "ঈদুল আযহার নামাজ, কুরবানী ও চুল-নখ না কাটা",
+          "titleEn": "Eid al-Adha, Qurbani & Hair/Nails Sunnah",
+          "timingBn": "১ জিলহজ থেকে কুরবানী পর্যন্ত; ১০–১২ কুরবানী",
+          "timingEn": "1st until sacrifice; Qurbani on 10th–12th",
+          "detailBn": "কুরবানী করতে ইচ্ছুক ব্যক্তি ১ জিলহজ থেকে কুরবানী সম্পন্ন করা পর্যন্ত চুল ও নখ কাটবেন না। ১০ জিলহজ ঈদের নামাজ ও সামর্থ্য অনুযায়ী কুরবানী আদায় করুন।",
+          "detailEn": "Whoever intends to offer Qurbani should refrain from cutting hair and nails from 1st Dhu al-Hijjah until the sacrifice is made.",
+          "referenceBn": "সহীহ মুসলিম ১৯৭৭",
+          "referenceEn": "Sahih Muslim 1977",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "সামর্থ্যবানদের জন্য হজ্জ আদায়",
+          "titleEn": "Performing Hajj (For Those Able)",
+          "timingBn": "৮–১৩ জিলহজ",
+          "timingEn": "8th–13th Dhu al-Hijjah",
+          "detailBn": "শারীরিক ও আর্থিকভাবে সামর্থ্যবান মুসলিমের ওপর জীবনে একবার হজ্জ আদায় করা ইসলামের পঞ্চম স্তম্ভ হিসেবে ফরজ।",
+          "detailEn": "Hajj once in a lifetime is an obligatory pillar of Islam for those physically and financially able.",
+          "referenceBn": "সূরা আলে ইমরান ৩:৯৭",
+          "referenceEn": "Surah Ali 'Imran 3:97",
+          "importance": "MOST_IMPORTANT"
+        },
+        {
+          "titleBn": "তাকবীর, তাহলীল ও তাহমীদ পাঠ",
+          "titleEn": "Abundant Takbir, Tahlil & Tahmid",
+          "timingBn": "১–১০ তারিখ এবং ৯ ফজর থেকে ১৩ আসর (তাশরীক)",
+          "timingEn": "Days 1–10 & Tashriq (9th Fajr–13th Asr)",
+          "detailBn": "প্রথম দশকে বেশি বেশি আল্লাহু আকবার, লা ইলাহা ইল্লাল্লাহ ও আলহামদুলিল্লাহ পড়ুন এবং ৯ ফজর থেকে ১৩ আসর পর্যন্ত প্রতি ফরজ নামাজের পর তাকবীরে তাশরীক পাঠ করুন।",
+          "detailEn": "Recite Takbir, Tahlil, and Tahmid abundantly in the first ten days, and Takbir al-Tashriq after obligatory prayers.",
+          "referenceBn": "সহীহ বুখারী (কিতাবুল ঈদাইন, অধ্যায়: প্রথম ১০ দিন)",
+          "referenceEn": "Sahih al-Bukhari (Book of Two Eids)",
+          "importance": "IMPORTANT"
+        }
+      ],
+      "cautionBn": "১০ জিলহজ (ঈদুল আযহা) এবং ১১, ১২ ও ১৩ জিলহজ (আইয়ামে তাশরীক)—এ ৪ দিন রোযা রাখা নিষেধ। — সহীহ মুসলিম ১১৪১",
+      "cautionEn": "Fasting is prohibited on Eid al-Adha (10th) and the Days of Tashriq (11th, 12th & 13th Dhu al-Hijjah). — Sahih Muslim 1141"
+    }
+  ]
+}

@@ -56,6 +56,8 @@ import com.zikir.app.ui.features.AmolTrackerViewModel
 import com.zikir.app.ui.features.AsmaulHusnaScreen
 import com.zikir.app.ui.features.AsmaulHusnaViewModel
 import com.zikir.app.ui.features.FeaturesScreen
+import com.zikir.app.ui.features.IslamicMonthsScreen
+import com.zikir.app.ui.features.IslamicMonthsViewModel
 import com.zikir.app.ui.features.TasbihScreen
 import com.zikir.app.ui.features.TasbihViewModel
 import com.zikir.app.ui.home.HomeScreen
@@ -81,6 +83,7 @@ object Routes {
     const val AMOL_TRACKER = "amol_tracker"
     const val TASBIH = "tasbih"
     const val ASMAUL_HUSNA = "asmaul_husna"
+    const val ISLAMIC_MONTHS = "islamic_months"
     const val SEARCH = "search"
     const val SETTINGS = "settings"
 
@@ -138,6 +141,9 @@ fun ZikirNavHost(
     )
     val asmaulHusnaVm: AsmaulHusnaViewModel = viewModel(
         factory = AsmaulHusnaViewModel.Factory(container.contentRepository, container.settingsRepository)
+    )
+    val islamicMonthsVm: IslamicMonthsViewModel = viewModel(
+        factory = IslamicMonthsViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
     val searchVm: GlobalSearchViewModel = viewModel(
         factory = GlobalSearchViewModel.Factory(container.contentRepository, container.settingsRepository)
@@ -291,6 +297,7 @@ fun ZikirNavHost(
             composable(Routes.FEATURES) {
                 val amolState by amolTrackerVm.uiState.collectAsStateWithLifecycle()
                 val tasbihState by tasbihVm.uiState.collectAsStateWithLifecycle()
+                val monthsState by islamicMonthsVm.uiState.collectAsStateWithLifecycle()
                 val districts by produceState(initialValue = emptyList<com.zikir.app.data.model.District>()) {
                     value = container.contentRepository.getDistricts()
                 }
@@ -302,11 +309,13 @@ fun ZikirNavHost(
                     amolCompletedToday = amolState.completedTodayCount,
                     amolTotalToday = amolState.totalCount,
                     tasbihTotalToday = tasbihState.displayTodayTotal,
+                    activeHijriMonthLabel = monthsState.activeHijriMonthLabel,
                     fallbackDistrictCoords = selectedDistrict?.let { it.lat to it.lng },
                     contentPadding = innerPadding,
                     onOpenAmolTracker = { navController.navigate(Routes.AMOL_TRACKER) },
                     onOpenTasbih = { navController.navigate(Routes.TASBIH) },
-                    onOpenAsmaulHusna = { navController.navigate(Routes.ASMAUL_HUSNA) }
+                    onOpenAsmaulHusna = { navController.navigate(Routes.ASMAUL_HUSNA) },
+                    onOpenIslamicMonths = { navController.navigate(Routes.ISLAMIC_MONTHS) }
                 )
             }
 
@@ -344,6 +353,14 @@ fun ZikirNavHost(
             composable(Routes.ASMAUL_HUSNA) {
                 val state by asmaulHusnaVm.uiState.collectAsStateWithLifecycle()
                 AsmaulHusnaScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.ISLAMIC_MONTHS) {
+                val state by islamicMonthsVm.uiState.collectAsStateWithLifecycle()
+                IslamicMonthsScreen(
                     state = state,
                     onBack = { navController.popBackStack() }
                 )

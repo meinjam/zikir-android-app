@@ -1271,6 +1271,50 @@
         "A Quranic supplication for safety and gratitude at the start of any journey.",
         "Reminds the traveler of Allah's favors and ultimate return to Him."
       ]
+    },
+    {
+      "id": "dua_rabbana_taqabbal",
+      "titleBn": "আমল ও তাওবা কবুলের দোয়া",
+      "titleEn": "Acceptance of Deeds & Repentance",
+      "ar": "رَبَّنَا تَقَبَّلْ مِنَّا ؕ اِنَّكَ اَنْتَ السَّمِيْعُ الْعَلِيْمُ\nوَتُبْ عَلَيْنَا ۚ اِنَّكَ اَنْتَ التَّوَّابُ الرَّحِيْمُ",
+      "bnPronunciation": "রাব্বানা তাক্বাব্বাল মিন্না, ইন্নাকা আনতাস সামীউল আলীম।\nওয়া তুব আলাইনা, ইন্নাকা আনতাত তাওয়াবুর রাহীম।",
+      "bn": "হে আমাদের প্রতিপালক! আমাদের পক্ষ থেকে (এই ইবাদত ও দোয়া) কবুল করুন। নিশ্চয়ই আপনি সর্বশ্রোতা, সর্বজ্ঞ। এবং আমাদের তাওবা কবুল করুন; নিশ্চয়ই আপনি পরম তাওবা কবুলকারী, অসীম দয়ালু।",
+      "en": "Our Lord, accept [this] from us. Indeed, You are the All-Hearing, the All-Knowing. And accept our repentance. Indeed, You are the Accepting of repentance, the Most Merciful.",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আল-বাকারা ২:১২৭ ও ২:১২৮ (আংশিক)",
+      "referenceEn": "Surah Al-Baqarah 2:127 & 2:128 (excerpts)",
+      "repeatNoteBn": "ফরজ নামাজ বা যেকোনো নেক আমল ও দোয়ার শেষে ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after obligatory prayers or upon completing any good deed.",
+      "benefitsBn": [
+        "হযরত ইবরাহীম (আ.) ও হযরত ইসমাঈল (আ.) পবিত্র কাবা নির্মাণের মতো মহান আমল করেও বিনয়ের সাথে এই দোয়া পড়েছিলেন।",
+        "ইবাদতের ত্রুটি মাফ হয়ে তা আল্লাহর দরবারে কবুল হওয়ার এবং তাওবা গ্রহণের জন্য সর্বোত্তম কুরআনি দোয়া।"
+      ],
+      "benefitsEn": [
+        "Prophets Ibrahim (AS) and Ismail (AS) recited this with humility while completing the rebuilding of the Ka'bah.",
+        "Seeks Allah's acceptance of deeds and mercy in repentance."
+      ]
+    },
+    {
+      "id": "dua_hasbunallah",
+      "titleBn": "আল্লাহই আমাদের জন্য যথেষ্ট ও উত্তম সাহায্যকারী",
+      "titleEn": "Allah Is Sufficient for Us (Hasbunallah)",
+      "ar": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ ؕ نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيْرُ",
+      "bnPronunciation": "হাসবুনাল্লাহু ওয়া নি'মাল ওয়াকীল; নি'মাল মাওলা ওয়া নি'মান নাসীর।",
+      "bn": "আমাদের জন্য আল্লাহই যথেষ্ট এবং তিনি কতই না উত্তম কর্মবিধায়ক! তিনি কতই না উত্তম অভিভাবক এবং কতই না উত্তম সাহায্যকারী!",
+      "en": "Sufficient for us is Allah, and [He is] the best Disposer of affairs. What an excellent Protector, and what an excellent Helper!",
+      "repeatCount": 1,
+      "referenceBn": "সূরা আলে ইমরান ৩:১৭৩ / সহীহ বুখারী ৪৫৬৩ ও সূরা আল-আনফাল ৮:৪০",
+      "referenceEn": "Surah Ali 'Imran 3:173 / Sahih al-Bukhari 4563 & Surah Al-Anfal 8:40",
+      "repeatNoteBn": "ফরজ নামাজের পর ১ বার পাঠ করুন।",
+      "repeatNoteEn": "Recite once after obligatory prayers.",
+      "benefitsBn": [
+        "হযরত ইবরাহীম (আ.) অগ্নিকুণ্ডে নিক্ষিপ্ত হওয়ার সময় এবং নবী করীম (সা.) চরম বিপদের মুহূর্তে 'হাসবুনাল্লাহু ওয়া নি'মাল ওয়াকীল' পাঠ করেছিলেন (সহীহ বুখারী ৪৫৬৩)।",
+        "ভয়, দুশ্চিন্তা, শত্রুর অনিষ্ট ও কঠিন পরিস্থিতিতে আল্লাহর ওপর পূর্ণ ভরসা ও নিরাপত্তা লাভ হয়।"
+      ],
+      "benefitsEn": [
+        "Recited by Prophet Ibrahim (AS) when cast into the fire and by Prophet Muhammad (SAW) in times of severe trial (Sahih al-Bukhari 4563).",
+        "Instills steadfast trust in Allah and protection during fear, anxiety, and adversity."
+      ]
     }
   ]
 }
