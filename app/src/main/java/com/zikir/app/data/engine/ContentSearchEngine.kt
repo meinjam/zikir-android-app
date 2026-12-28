@@ -4,6 +4,7 @@ import com.zikir.app.data.model.AllahNameItem
 import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.DuaDataset
 import com.zikir.app.data.model.DuaItem
+import com.zikir.app.data.model.SpecialPrayerItem
 import com.zikir.app.data.model.SurahItem
 
 data class DuaSearchResult(
@@ -154,6 +155,48 @@ object ContentSearchEngine {
             if (score == 0) return@mapIndexedNotNull null
             Triple(score, index, item)
         }.sortedWith(compareByDescending<Triple<Int, Int, AllahNameItem>> { it.first }.thenBy { it.second })
+            .map { it.third }
+    }
+
+    fun searchSpecialPrayers(query: String, prayers: List<SpecialPrayerItem>): List<SpecialPrayerItem> {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return prayers
+        val lower = trimmed.lowercase()
+        val strippedQuery = stripArabicDiacritics(trimmed)
+
+        return prayers.mapIndexedNotNull { index, item ->
+            val bnNum = NumberFormatter.localizeDigits(item.number.toString(), AppLanguage.BANGLA)
+            val primaryHit = item.number.toString() == trimmed ||
+                bnNum == trimmed ||
+                item.nameBn.contains(trimmed, ignoreCase = true) ||
+                item.nameEn.lowercase().contains(lower) ||
+                (strippedQuery.isNotEmpty() && stripArabicDiacritics(item.arName).contains(strippedQuery))
+
+            val secondaryHit = item.shortPurposeBn.contains(trimmed, ignoreCase = true) ||
+                item.shortPurposeEn.lowercase().contains(lower) ||
+                item.rakatBn.contains(trimmed, ignoreCase = true) ||
+                item.rakatEn.lowercase().contains(lower) ||
+                item.timingBn.contains(trimmed, ignoreCase = true) ||
+                item.timingEn.lowercase().contains(lower)
+
+            val tertiaryHit = item.stepsBn.any { it.contains(trimmed, ignoreCase = true) } ||
+                item.stepsEn.any { it.lowercase().contains(lower) } ||
+                item.virtuesBn.any { it.contains(trimmed, ignoreCase = true) } ||
+                item.virtuesEn.any { it.lowercase().contains(lower) } ||
+                item.referenceBn.contains(trimmed, ignoreCase = true) ||
+                item.referenceEn.lowercase().contains(lower) ||
+                item.cautionBn.contains(trimmed, ignoreCase = true) ||
+                item.cautionEn.lowercase().contains(lower)
+
+            val score = when {
+                primaryHit -> 3
+                secondaryHit -> 2
+                tertiaryHit -> 1
+                else -> 0
+            }
+            if (score == 0) return@mapIndexedNotNull null
+            Triple(score, index, item)
+        }.sortedWith(compareByDescending<Triple<Int, Int, SpecialPrayerItem>> { it.first }.thenBy { it.second })
             .map { it.third }
     }
 }

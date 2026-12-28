@@ -410,6 +410,36 @@
           "duaId": "dua_travel_vehicle"
         }
       ]
+    },
+    {
+      "id": "special_salah",
+      "titleBn": "বিশেষ নামাজের দোয়া",
+      "titleEn": "Special Prayer Duas",
+      "subtitleBn": "ইস্তিখারা, হাজত, তাওবা, ইস্তিসকা, দুহা ও তাহাজ্জুদ",
+      "subtitleEn": "Istikhara, Hajat, Tawbah, Istisqa, Duha & Tahajjud",
+      "items": [
+        {
+          "duaId": "dua_istikhara"
+        },
+        {
+          "duaId": "dua_hajat_karb"
+        },
+        {
+          "duaId": "dua_istighfar_tawbah"
+        },
+        {
+          "duaId": "dua_istisqa_rain"
+        },
+        {
+          "duaId": "dua_rain_beneficial"
+        },
+        {
+          "duaId": "dua_tahajjud_night"
+        },
+        {
+          "duaId": "dua_duha_istighfar"
+        }
+      ]
     }
   ]
 }

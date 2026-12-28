@@ -84,19 +84,19 @@ class ContentRepositoryTest {
     }
 
     @Test
-    fun duasDatasetResolves60UniqueNormalizedDuasAcross7CategoriesWithOverrides() = runTest {
+    fun duasDatasetResolves67UniqueNormalizedDuasAcross8CategoriesWithOverrides() = runTest {
         val repo = ContentRepository(fileReader)
         val surahsById = repo.getSurahs().associateBy { it.id }
         val duas = repo.getDuas()
-        assertEquals(60, duas.duas.size)
+        assertEquals(67, duas.duas.size)
         assertEquals(duas.duas.size, duas.duas.map { it.id }.toSet().size)
         assertEquals(
             "Duplicate canonical Arabic text found in catalog.json",
-            60,
+            67,
             duas.duas.map { it.ar.trim() }.toSet().size
         )
 
-        val expectedCatIds = listOf("salah", "after_fard_salah", "morning_evening", "fard_salah_adhkar", "best_six_dhikr", "before_sleep", "daily_duas")
+        val expectedCatIds = listOf("salah", "after_fard_salah", "morning_evening", "fard_salah_adhkar", "best_six_dhikr", "before_sleep", "daily_duas", "special_salah")
         assertEquals(expectedCatIds, duas.categories.map { it.id })
         val categoriesById = duas.categories.associateBy { it.id }
         assertEquals(
@@ -176,6 +176,19 @@ class ContentRepositoryTest {
                 "dua_travel_vehicle"
             ),
             duas.duasForCategory("daily_duas").map { it.id }
+        )
+        assertEquals(7, duas.duasForCategory("special_salah").size)
+        assertEquals(
+            listOf(
+                "dua_istikhara",
+                "dua_hajat_karb",
+                "dua_istighfar_tawbah",
+                "dua_istisqa_rain",
+                "dua_rain_beneficial",
+                "dua_tahajjud_night",
+                "dua_duha_istighfar"
+            ),
+            duas.duasForCategory("special_salah").map { it.id }
         )
 
         // Verify per-category overrides resolve accurately
@@ -317,6 +330,42 @@ class ContentRepositoryTest {
                 assertTrue("Missing Bangla detail in month ${month.number}", s.detailBn.any { it in '\u0980'..'\u09FF' })
                 assertTrue("Missing Bangla reference in month ${month.number}", s.referenceBn.any { it in '\u0980'..'\u09FF' })
                 assertTrue("Blank English fields in month ${month.number}", s.titleEn.isNotBlank() && s.detailEn.isNotBlank() && s.referenceEn.isNotBlank())
+            }
+        }
+    }
+
+    @Test
+    fun specialPrayersDatasetContains10VerifiedPrayersWithValidDuaRefs() = runTest {
+        val repo = ContentRepository(fileReader)
+        val prayers = repo.getSpecialPrayers()
+        val duasById = repo.getDuas().duas.associateBy { it.id }
+
+        assertEquals(10, prayers.size)
+        assertEquals((1..10).toList(), prayers.map { it.number })
+        assertEquals(prayers.size, prayers.map { it.id }.toSet().size)
+
+        val validGroups = setOf("NEED_GUIDANCE", "OCCASIONAL", "DAILY_NAFL")
+        for (prayer in prayers) {
+            val loc = prayer.id
+            assertTrue("Invalid group in $loc: ${prayer.group}", prayer.group in validGroups)
+            assertTrue("Blank arName in $loc", prayer.arName.isNotBlank())
+            assertFalse("Unnormalized U+06E1 in $loc", prayer.arName.contains('\u06E1'))
+            assertFalse("PUA glyph in $loc", prayer.arName.any { it in '\uE000'..'\uF8FF' })
+            assertFalse("ZWSP/BOM in $loc", prayer.arName.any { it == '\u200B' || it == '\uFEFF' })
+            assertTrue("Missing Bangla chars in nameBn for $loc", prayer.nameBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank nameEn in $loc", prayer.nameEn.isNotBlank())
+            assertTrue("Blank shortPurposeBn/En in $loc", prayer.shortPurposeBn.isNotBlank() && prayer.shortPurposeEn.isNotBlank())
+            assertTrue("Blank rakatBn/En in $loc", prayer.rakatBn.isNotBlank() && prayer.rakatEn.isNotBlank())
+            assertTrue("Blank timingBn/En in $loc", prayer.timingBn.isNotBlank() && prayer.timingEn.isNotBlank())
+            assertTrue("Blank modeBn/En in $loc", prayer.modeBn.isNotBlank() && prayer.modeEn.isNotBlank())
+            assertTrue("Blank referenceBn/En in $loc", prayer.referenceBn.isNotBlank() && prayer.referenceEn.isNotBlank())
+            assertTrue("Empty stepsBn/En in $loc", prayer.stepsBn.isNotEmpty() && prayer.stepsEn.isNotEmpty())
+            assertTrue("Empty virtuesBn/En in $loc", prayer.virtuesBn.isNotEmpty() && prayer.virtuesEn.isNotEmpty())
+            assertTrue("Blank cautionBn/En in $loc", prayer.cautionBn.isNotBlank() && prayer.cautionEn.isNotBlank())
+            for (duaId in prayer.duaRefs) {
+                val dua = duasById[duaId]
+                assertTrue("Missing duaRef '$duaId' in $loc", dua != null)
+                assertTrue("duaRef '$duaId' in $loc has no category", dua!!.categoryIds.isNotEmpty())
             }
         }
     }

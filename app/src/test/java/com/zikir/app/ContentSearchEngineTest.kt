@@ -80,4 +80,21 @@ class ContentSearchEngineTest {
         assertEquals("surah_112", ContentSearchEngine.searchSurahs("ইখলাস", surahs).first().id)
         assertEquals(surahs.size, ContentSearchEngine.searchSurahs("", surahs).size)
     }
+
+    @Test
+    fun specialPrayersAndNewDuasAreSearchableInBanglaEnglishAndArabic() = runTest {
+        val repo = ContentRepository(fileReader)
+        val prayers = repo.getSpecialPrayers()
+        val duas = repo.getDuas()
+
+        assertEquals("salatul_istikhara", ContentSearchEngine.searchSpecialPrayers("ইস্তিখারা", prayers).first().id)
+        assertTrue(ContentSearchEngine.searchSpecialPrayers("বৃষ্টি", prayers).any { it.id == "salatul_istisqa" })
+        assertTrue(ContentSearchEngine.searchSpecialPrayers("হাজত", prayers).any { it.id == "salatul_hajat" })
+        assertTrue(ContentSearchEngine.searchSpecialPrayers("istisqa", prayers).any { it.id == "salatul_istisqa" })
+        assertEquals("salatul_istikhara", ContentSearchEngine.searchSpecialPrayers("صلاة الاستخارة", prayers).first().id)
+        assertEquals(10, ContentSearchEngine.searchSpecialPrayers("", prayers).size)
+
+        assertTrue(ContentSearchEngine.searchDuas("ইস্তিখারা", duas).any { it.dua.id == "dua_istikhara" })
+        assertTrue(ContentSearchEngine.searchDuas("বৃষ্টি", duas).any { it.dua.id == "dua_istisqa_rain" })
+    }
 }

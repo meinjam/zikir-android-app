@@ -196,3 +196,36 @@ data class MonthSunnahItem(
     val referenceEn: String,
     val importance: String = "IMPORTANT"
 )
+
+@Serializable
+data class SpecialPrayersDataset(
+    val version: Int,
+    val prayers: List<SpecialPrayerItem>
+)
+
+@Serializable
+data class SpecialPrayerItem(
+    val id: String,
+    val number: Int,
+    val group: String,
+    val arName: String,
+    val nameBn: String,
+    val nameEn: String,
+    val shortPurposeBn: String,
+    val shortPurposeEn: String,
+    val rakatBn: String,
+    val rakatEn: String,
+    val timingBn: String,
+    val timingEn: String,
+    val modeBn: String,
+    val modeEn: String,
+    val stepsBn: List<String>,
+    val stepsEn: List<String>,
+    val virtuesBn: List<String>,
+    val virtuesEn: List<String>,
+    val duaRefs: List<String> = emptyList(),
+    val referenceBn: String,
+    val referenceEn: String,
+    val cautionBn: String = "",
+    val cautionEn: String = ""
+)

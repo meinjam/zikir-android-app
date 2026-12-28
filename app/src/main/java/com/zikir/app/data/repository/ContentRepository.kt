@@ -10,6 +10,8 @@ import com.zikir.app.data.model.DuaCategory
 import com.zikir.app.data.model.DuaDataset
 import com.zikir.app.data.model.DuaItem
 import com.zikir.app.data.model.IslamicMonthsDataset
+import com.zikir.app.data.model.SpecialPrayerItem
+import com.zikir.app.data.model.SpecialPrayersDataset
 import com.zikir.app.data.model.SurahDataset
 import com.zikir.app.data.model.SurahItem
 import kotlinx.coroutines.Dispatchers
@@ -45,6 +47,9 @@ class ContentRepository(private val assetReader: AssetReader) {
 
     @Volatile
     private var cachedIslamicMonths: IslamicMonthsDataset? = null
+
+    @Volatile
+    private var cachedSpecialPrayers: List<SpecialPrayerItem>? = null
 
     suspend fun getSurahs(): List<SurahItem> {
         cachedSurahs?.let { return it }
@@ -197,6 +202,19 @@ class ContentRepository(private val assetReader: AssetReader) {
                 json.decodeFromString<IslamicMonthsDataset>(raw)
             }
             cachedIslamicMonths = loaded
+            loaded
+        }
+    }
+
+    suspend fun getSpecialPrayers(): List<SpecialPrayerItem> {
+        cachedSpecialPrayers?.let { return it }
+        return mutex.withLock {
+            cachedSpecialPrayers?.let { return@withLock it }
+            val loaded = withContext(Dispatchers.IO) {
+                val raw = assetReader.readText("data/special_prayers.json")
+                json.decodeFromString<SpecialPrayersDataset>(raw).prayers
+            }
+            cachedSpecialPrayers = loaded
             loaded
         }
     }

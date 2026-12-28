@@ -61,6 +61,7 @@ import com.zikir.app.data.engine.DuaSearchResult
 import com.zikir.app.data.engine.NumberFormatter
 import com.zikir.app.data.model.AllahNameItem
 import com.zikir.app.data.model.AppLanguage
+import com.zikir.app.data.model.SpecialPrayerItem
 import com.zikir.app.data.model.SurahItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.features.AllahNameDetailSheetContent
@@ -69,7 +70,7 @@ import com.zikir.app.ui.theme.BanglaFont
 import com.zikir.app.ui.theme.IndoPakFont
 
 private enum class SearchFilter {
-    ALL, DUAS, SURAHS, NAMES
+    ALL, DUAS, PRAYERS, SURAHS, NAMES
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -78,7 +79,8 @@ fun GlobalSearchScreen(
     state: GlobalSearchUiState,
     onBack: () -> Unit,
     onOpenDua: (categoryId: String, duaId: String) -> Unit,
-    onOpenSurah: (String) -> Unit
+    onOpenSurah: (String) -> Unit,
+    onOpenSpecialPrayer: (String) -> Unit
 ) {
     val strings = LocalAppStrings.current
     val settings = state.settings
@@ -104,16 +106,20 @@ fun GlobalSearchScreen(
     val nameResults = remember(state.allahNames, query) {
         if (query.isBlank()) emptyList() else ContentSearchEngine.searchAllahNames(query, state.allahNames)
     }
+    val prayerResults = remember(state.specialPrayers, query) {
+        if (query.isBlank()) emptyList() else ContentSearchEngine.searchSpecialPrayers(query, state.specialPrayers)
+    }
 
     val showDuas = (filter == SearchFilter.ALL || filter == SearchFilter.DUAS) && duaResults.isNotEmpty()
+    val showPrayers = (filter == SearchFilter.ALL || filter == SearchFilter.PRAYERS) && prayerResults.isNotEmpty()
     val showSurahs = (filter == SearchFilter.ALL || filter == SearchFilter.SURAHS) && surahResults.isNotEmpty()
     val showNames = (filter == SearchFilter.ALL || filter == SearchFilter.NAMES) && nameResults.isNotEmpty()
 
     val suggestions = remember(lang) {
         if (lang == AppLanguage.BANGLA) {
-            listOf("আয়াতুল কুরসি", "ঘুম", "মসজিদ", "ইউনুস", "ইস্তিগফার", "ইখলাস", "রাহমান", "মা-বাবা")
+            listOf("ইস্তিখারা", "আয়াতুল কুরসি", "ঘুম", "মসজিদ", "ইউনুস", "ইস্তিগফার", "ইখলাস", "রাহমান", "মা-বাবা")
         } else {
-            listOf("Ayatul Kursi", "Sleep", "Mosque", "Yunus", "Istighfar", "Ikhlas", "Rahman", "Parents")
+            listOf("Istikhara", "Ayatul Kursi", "Sleep", "Mosque", "Yunus", "Istighfar", "Ikhlas", "Rahman", "Parents")
         }
     }
 
@@ -191,10 +197,11 @@ fun GlobalSearchScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                val totalCount = duaResults.size + surahResults.size + nameResults.size
+                val totalCount = duaResults.size + prayerResults.size + surahResults.size + nameResults.size
                 val chips = listOf(
                     SearchFilter.ALL to if (hasQuery) "${strings.searchFilterAll} (${NumberFormatter.localizeDigits(totalCount.toString(), lang)})" else strings.searchFilterAll,
                     SearchFilter.DUAS to if (hasQuery) "${strings.searchFilterDuas} (${NumberFormatter.localizeDigits(duaResults.size.toString(), lang)})" else strings.searchFilterDuas,
+                    SearchFilter.PRAYERS to if (hasQuery) "${strings.searchFilterSpecialPrayers} (${NumberFormatter.localizeDigits(prayerResults.size.toString(), lang)})" else strings.searchFilterSpecialPrayers,
                     SearchFilter.SURAHS to if (hasQuery) "${strings.searchFilterSurahs} (${NumberFormatter.localizeDigits(surahResults.size.toString(), lang)})" else strings.searchFilterSurahs,
                     SearchFilter.NAMES to if (hasQuery) "${strings.searchFilterNames} (${NumberFormatter.localizeDigits(nameResults.size.toString(), lang)})" else strings.searchFilterNames
                 )
@@ -240,7 +247,7 @@ fun GlobalSearchScreen(
                             }
                         }
                     }
-                } else if (!showDuas && !showSurahs && !showNames) {
+                } else if (!showDuas && !showPrayers && !showSurahs && !showNames) {
                     item(key = "empty", contentType = "empty") {
                         Box(
                             modifier = Modifier
@@ -277,13 +284,35 @@ fun GlobalSearchScreen(
                         }
                     }
 
+                    if (showPrayers) {
+                        item(key = "header_prayers", contentType = "section_header") {
+                            SearchSectionHeader(
+                                title = strings.searchFilterSpecialPrayers,
+                                count = prayerResults.size,
+                                lang = lang,
+                                topSpacing = showDuas
+                            )
+                        }
+                        items(
+                            items = prayerResults,
+                            key = { "prayer_${it.id}" },
+                            contentType = { "prayer_result" }
+                        ) { prayer ->
+                            SearchSpecialPrayerCard(
+                                prayer = prayer,
+                                language = lang,
+                                onClick = { onOpenSpecialPrayer(prayer.id) }
+                            )
+                        }
+                    }
+
                     if (showSurahs) {
                         item(key = "header_surahs", contentType = "section_header") {
                             SearchSectionHeader(
                                 title = strings.searchFilterSurahs,
                                 count = surahResults.size,
                                 lang = lang,
-                                topSpacing = showDuas
+                                topSpacing = showDuas || showPrayers
                             )
                         }
                         items(
@@ -306,7 +335,7 @@ fun GlobalSearchScreen(
                                 title = strings.searchFilterNames,
                                 count = nameResults.size,
                                 lang = lang,
-                                topSpacing = showDuas || showSurahs
+                                topSpacing = showDuas || showPrayers || showSurahs
                             )
                         }
                         items(
@@ -587,6 +616,76 @@ private fun SearchAllahNameCard(
                     color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Right,
                     maxLines = 2
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchSpecialPrayerCard(
+    prayer: SpecialPrayerItem,
+    language: AppLanguage,
+    onClick: () -> Unit
+) {
+    val numberText = NumberFormatter.localizeDigits(prayer.number.toString(), language)
+    val title = if (language == AppLanguage.BANGLA) prayer.nameBn else prayer.nameEn
+    val rakat = if (language == AppLanguage.BANGLA) prayer.rakatBn else prayer.rakatEn
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        onClick = onClick
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = numberText,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    fontFamily = if (language == AppLanguage.BANGLA) BanglaFont else null,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = rakat,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Text(
+                    text = prayer.arName,
+                    fontFamily = IndoPakFont,
+                    fontSize = 19.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Right,
+                    maxLines = 1
                 )
             }
         }

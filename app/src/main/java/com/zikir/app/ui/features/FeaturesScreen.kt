@@ -63,12 +63,14 @@ fun FeaturesScreen(
     amolTotalToday: Int,
     tasbihTotalToday: Int,
     activeHijriMonthLabel: String,
+    specialPrayersCount: Int,
     fallbackDistrictCoords: Pair<Double, Double>?,
     contentPadding: PaddingValues,
     onOpenAmolTracker: () -> Unit,
     onOpenTasbih: () -> Unit,
     onOpenAsmaulHusna: () -> Unit,
-    onOpenIslamicMonths: () -> Unit
+    onOpenIslamicMonths: () -> Unit,
+    onOpenSpecialPrayers: () -> Unit
 ) {
     val strings = LocalAppStrings.current
     val context = LocalContext.current
@@ -149,6 +151,18 @@ fun FeaturesScreen(
             subtitle = strings.featureIslamicMonthsSubtitle,
             badge = activeHijriMonthLabel.ifBlank { null },
             onClick = onOpenIslamicMonths
+        ),
+        FeatureTile(
+            id = "special_prayers",
+            iconRes = R.drawable.ic_special_prayers,
+            title = strings.featureSpecialPrayersTitle,
+            subtitle = strings.featureSpecialPrayersSubtitle,
+            badge = if (specialPrayersCount > 0) {
+                NumberFormatter.localizeDigits(specialPrayersCount.toString(), lang)
+            } else {
+                null
+            },
+            onClick = onOpenSpecialPrayers
         )
     )
 

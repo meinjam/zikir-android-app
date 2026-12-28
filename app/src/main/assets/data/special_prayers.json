@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "prayers": [
+    {
+      "id": "salatul_istikhara",
+      "number": 1,
+      "group": "NEED_GUIDANCE",
+      "arName": "صَلَاةُ الِاسْتِخَارَةِ",
+      "nameBn": "সালাতুল ইস্তিখারা (কল্যাণ প্রার্থনার নামাজ)",
+      "nameEn": "Salat al-Istikhara (Seeking Guidance)",
+      "shortPurposeBn": "জীবনের গুরুত্বপূর্ণ বৈধ সিদ্ধান্তে আল্লাহর কাছে কল্যাণ ও সঠিক পথ চাওয়ার ২ রাকাত নফল নামাজ।",
+      "shortPurposeEn": "A 2-rakat voluntary prayer seeking Allah's guidance and best outcome in permissible decisions.",
+      "rakatBn": "২ রাকাত (নফল)",
+      "rakatEn": "2 Rakats (Nafl)",
+      "timingBn": "নিষিদ্ধ ৩টি সময় বাদে যেকোনো সময় (রাতের শেষাংশে পড়া উত্তম)",
+      "timingEn": "Anytime outside the 3 forbidden times (last third of the night is best)",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "যেকোনো বৈধ (হালাল) বিষয়—যেমন বিয়ে, চাকরি, ব্যবসা, পড়াশোনা বা সফর—নিয়ে দ্বিধায় থাকলে অভিজ্ঞ ও বিশ্বস্ত মানুষদের সাথে পরামর্শ (মাশওয়ারা) করে নিন।",
+        "সুন্দরভাবে অজু করে নিষিদ্ধ সময় ব্যতীত যেকোনো সময় ২ রাকাত নফল নামাজের নিয়ত করুন।",
+        "সাধারণ নফল নামাজের মতো ২ রাকাত নামাজ আদায় করুন; যেকোনো সূরা দিয়ে পড়া যায় (নির্দিষ্ট কোনো সূরা পড়া বাধ্যতামূলক নয়)।",
+        "সালাম ফেরানোর পর আল্লাহর প্রশংসা ও রাসূলুল্লাহ (সা.)-এর ওপর দরূদ পড়ে বিনীতভাবে 'দোয়ায়ে ইস্তিখারা' পাঠ করুন।",
+        "দোয়ায় 'হাযাল আমরা' (هٰذَا الْأَمْرَ) অংশে পৌঁছালে মনে মনে নিজের নির্দিষ্ট বিষয়টি স্মরণ বা উল্লেখ করুন।",
+        "এরপর আল্লাহর ওপর পূর্ণ ভরসা রেখে সিদ্ধান্ত নিয়ে এগিয়ে যান; প্রয়োজন হলে একাধিক দিনও ইস্তিখারা করা যায়।"
+      ],
+      "stepsEn": [
+        "Consult trustworthy and wise people (mashwara) about your permissible decision such as marriage, career, business, education, or travel.",
+        "Perform wudu cleanly and intend 2 rakats of voluntary Istikhara prayer outside the 3 forbidden times.",
+        "Pray 2 normal voluntary rakats; any Surahs may be recited after Al-Fatihah (no specific Surah is mandatory).",
+        "After concluding with salam, praise Allah, send Durood upon the Prophet (SAW), and recite Dua al-Istikhara sincerely.",
+        "When you reach 'hadhal-amr' (this matter), think of or quietly mention your specific choice.",
+        "Proceed with trust in Allah toward what opens up and brings ease; you may repeat Istikhara on additional days if needed."
+      ],
+      "virtuesBn": [
+        "জাবির (রা.) বর্ণনা করেন, নবী করীম (সা.) সাহাবীদের কুরআনের সূরা শেখানোর মতো গুরুত্ব দিয়ে সকল বিষয়ে ইস্তিখারা শেখাতেন।",
+        "মানুষের জ্ঞান সীমিত, আর আল্লাহ অতীত-বর্তমান-ভবিষ্যতের সর্বজ্ঞ; ইস্তিখারার মাধ্যমে বান্দা তার অসহায়ত্ব স্বীকার করে আল্লাহর রহমতের আশ্রয় নেয়।"
+      ],
+      "virtuesEn": [
+        "Jabir (RA) reported that the Prophet (SAW) taught Istikhara for all matters as carefully as he taught a Surah of the Quran.",
+        "Acknowledging human limits, Istikhara entrusts the outcome to the All-Knowing Creator."
+      ],
+      "duaRefs": ["dua_istikhara"],
+      "referenceBn": "সহীহ বুখারী ১১৬২, ৬৩৮২ ও ৭৩৯০",
+      "referenceEn": "Sahih al-Bukhari 1162, 6382 & 7390",
+      "cautionBn": "ইস্তিখারা করলে অবশ্যই স্বপ্ন দেখতে হবে—এটি একটি প্রচলিত ভুল ধারণা। মূল বিষয় হলো যেদিকে আপনার মন প্রশান্ত হয় এবং আল্লাহর পক্ষ থেকে যে পথটি সহজ ও কল্যাণকরভাবে খুলে যায়, সেটিই গ্রহণ করা। ফরজ, ওয়াজিব বা হারাম কাজে ইস্তিখারা করা যায় না; শুধু বৈধ (মুবাহ) বিষয়েই ইস্তিখারা প্রযোজ্য।",
+      "cautionEn": "Seeing a dream is NOT required after Istikhara—that is a common misconception. Rely on what Allah makes easy and peaceful for your heart. Istikhara applies only to permissible (mubah) choices, never to obligatory or forbidden matters, and works best alongside sound counsel (mashwara)."
+    },
+    {
+      "id": "salatul_hajat",
+      "number": 2,
+      "group": "NEED_GUIDANCE",
+      "arName": "صَلَاةُ الْحَاجَةِ",
+      "nameBn": "সালাতুল হাজত (প্রয়োজন পূরণের নামাজ)",
+      "nameEn": "Salat al-Hajat (Prayer of Need)",
+      "shortPurposeBn": "কোনো বৈধ প্রয়োজন পূরণ, বিপদ থেকে মুক্তি বা আশা পূরণের জন্য আল্লাহর সাহায্য চেয়ে ২ রাকাত নফল নামাজ।",
+      "shortPurposeEn": "A 2-rakat voluntary prayer turning to Allah for help in fulfilling a lawful need or relieving hardship.",
+      "rakatBn": "২ রাকাত (নফল)",
+      "rakatEn": "2 Rakats (Nafl)",
+      "timingBn": "নিষিদ্ধ ৩টি সময় বাদে যেকোনো প্রয়োজনের সময় (রাতের শেষাংশে উত্তম)",
+      "timingEn": "Whenever needed outside the 3 forbidden times (last third of night is best)",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "মনকে শান্ত করে সুন্দরভাবে ও পরিপূর্ণরূপে অজু করুন।",
+        "নিষিদ্ধ সময় ব্যতীত যেকোনো সময় আল্লাহর সাহায্য ও নিজের বৈধ প্রয়োজন পূরণের নিয়তে ২ রাকাত নফল নামাজ আদায় করুন।",
+        "নামাজে ধীরস্থিরভাবে কিরাআত, রুকু ও সিজদা করুন; সিজদায় বেশি বিনীত হয়ে আল্লাহর কাছে দোয়া করা যেতে পারে।",
+        "সালাম ফেরানোর পর আল্লাহর প্রশংসা (হামদ ও সানা) এবং রাসূলুল্লাহ (সা.)-এর ওপর দরূদ পাঠ করুন।",
+        "এরপর সহীহ হাদীসে বর্ণিত দোয়া (যেমন দোয়ায়ে কার্ব, দোয়ায়ে ইউনুস বা ইয়া হাইয়্যু ইয়া ক্বাইয়্যুম) পড়ে নিজের ভাষায় বিনীতভাবে আপনার বৈধ প্রয়োজন আল্লাহর কাছে চান।",
+        "ফলাফলের ব্যাপারে তাড়াহুড়ো না করে ধৈর্য ও তাওয়াক্কুল বজায় রাখুন এবং চেষ্টা অব্যাহত রাখুন।"
+      ],
+      "stepsEn": [
+        "Calm your heart and perform a complete, careful wudu.",
+        "Offer 2 rakats of voluntary prayer outside forbidden times with the intention of seeking Allah's aid for your lawful need.",
+        "Pray calmly with unhurried ruku and sujood; you may also supplicate humbly in sujood.",
+        "After salam, praise Allah and send Durood (blessings) upon the Prophet (SAW).",
+        "Recite authentic supplications (such as Dua al-Karb, Dua Yunus, or Ya Hayyu Ya Qayyum), then ask Allah in your own language for your need.",
+        "Maintain patience, trust (tawakkul), and practical effort without growing impatient."
+      ],
+      "virtuesBn": [
+        "কুরআনে ইরশাদ হয়েছে: 'তোমরা ধৈর্য ও সালাতের মাধ্যমে সাহায্য প্রার্থনা করো।' (সূরা আল-বাকারা ২:৪৫)।",
+        "হুযাইফা (রা.) বর্ণনা করেন, নবী করীম (সা.) কোনো কঠিন বিষয় বা উদ্বেগের সম্মুখীন হলেই সালাতে দাঁড়িয়ে যেতেন। (সুনানে আবু দাউদ ১৩১৯)।"
+      ],
+      "virtuesEn": [
+        "Allah commands in the Quran: 'And seek help through patience and prayer.' (Surah Al-Baqarah 2:45).",
+        "Hudhayfah (RA) reported that whenever anything distressed the Prophet (SAW), he would immediately turn to prayer (Sunan Abi Dawud 1319)."
+      ],
+      "duaRefs": ["dua_hajat_karb", "dua_yunus", "dua_ya_hayyu"],
+      "referenceBn": "সূরা আল-বাকারা ২:৪৫ / সুনানে আবু দাউদ ১৩১৯ / সহীহ বুখারী ৬৩৪৬",
+      "referenceEn": "Surah Al-Baqarah 2:45 / Sunan Abi Dawud 1319 / Sahih al-Bukhari 6346",
+      "cautionBn": "হাদীসের মান সংক্রান্ত সতর্কতা: প্রচলিত সালাতুল হাজতের নির্দিষ্ট একটি দীর্ঘ দোয়া সংবলিত হাদীসটিকে (সুনানে তিরমিযী ৪৭৯ / ইবনে মাজাহ ১৩৮৪) অধিকাংশ মুহাদ্দিস দুর্বল (যঈফ) বলেছেন। তবে বিপদ বা প্রয়োজনে ২ রাকাত নফল নামাজ পড়ে সহীহ দোয়া অথবা নিজের ভাষায় আল্লাহর কাছে সাহায্য চাওয়া কুরআন ও সহীহ সুন্নাহ দ্বারা সম্পূর্ণ প্রমাণিত।",
+      "cautionEn": "Scholarly authenticity note: The narration containing a specific long 'Salat al-Hajat dua' (Jami' at-Tirmidhi 479 / Ibn Majah 1384) is graded weak (da'if) by most hadith scholars. However, praying 2 voluntary rakats during hardship or need and asking Allah with authentic duas or your own words is solidly established in the Quran and authentic Sunnah."
+    },
+    {
+      "id": "salatut_tawbah",
+      "number": 3,
+      "group": "NEED_GUIDANCE",
+      "arName": "صَلَاةُ التَّوْبَةِ",
+      "nameBn": "সালাতুত তাওবাহ (তাওবার নামাজ)",
+      "nameEn": "Salat at-Tawbah (Prayer of Repentance)",
+      "shortPurposeBn": "কোনো গুনাহ হয়ে গেলে লজ্জিত হয়ে ২ রাকাত নফল নামাজ পড়ে আল্লাহর কাছে আন্তরিকভাবে ক্ষমা চাওয়া।",
+      "shortPurposeEn": "A 2-rakat voluntary prayer performed after committing a sin to earnestly seek Allah's forgiveness.",
+      "rakatBn": "২ রাকাত (নফল)",
+      "rakatEn": "2 Rakats (Nafl)",
+      "timingBn": "গুনাহর উপলব্ধি হওয়া মাত্র যেকোনো সময় (নিষিদ্ধ ৩টি সময় বাদে)",
+      "timingEn": "As soon as one realizes a sin, outside the 3 forbidden times",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "গুনাহটি তৎক্ষণাৎ পরিত্যাগ করুন এবং অন্তরে গভীর অনুশোচনা ও লজ্জা অনুভব করুন।",
+        "সুন্দরভাবে ও পরিপূর্ণরূপে অজু করুন।",
+        "খুশু-খুযূ ও বিনয়ের সাথে একাকী ২ রাকাত নফল নামাজ (তাওবার নিয়তে) আদায় করুন।",
+        "সালাম ফেরানোর পর নিজের গুনাহ স্বীকার করে আল্লাহর কাছে আন্তরিকভাবে ইস্তিগফার করুন এবং সাইয়্যিদুল ইস্তিগফার বা দোয়ায়ে আদম (আ.) পাঠ করুন।",
+        "ভবিষ্যতে ওই গুনাহে আর ফিরে না যাওয়ার দৃঢ় অঙ্গীকার করুন।"
+      ],
+      "stepsEn": [
+        "Stop the sin immediately and feel genuine remorse in your heart.",
+        "Perform ablution (wudu) thoroughly and calmly.",
+        "Pray 2 voluntary rakats alone with humility and focus, intending Salat at-Tawbah.",
+        "After salam, sincerely ask Allah for forgiveness—reciting authentic istighfar such as Sayyidul Istighfar or the supplication of Adam (AS).",
+        "Resolve firmly never to return to that sin."
+      ],
+      "virtuesBn": [
+        "আবু বকর সিদ্দীক (রা.) বর্ণনা করেন, রাসূলুল্লাহ (সা.) বলেছেন: কোনো বান্দা গুনাহ করার পর উত্তমরূপে অজু করে ২ রাকাত নামাজ পড়ে আল্লাহর কাছে ক্ষমা চাইলে আল্লাহ অবশ্যই তাকে ক্ষমা করে দেন।"
+      ],
+      "virtuesEn": [
+        "Abu Bakr as-Siddiq (RA) narrated that the Prophet (SAW) said: No servant commits a sin, performs wudu well, stands to pray two rakats, and asks Allah for forgiveness except that Allah forgives him."
+      ],
+      "duaRefs": ["dua_istighfar_tawbah", "dua_sayyidul_istighfar", "dua_afs_rabbana_zalamna"],
+      "referenceBn": "সুনানে আবু দাউদ ১৫২১ / সুনানে তিরমিযী ৪০৬ (সহীহ)",
+      "referenceEn": "Sunan Abi Dawud 1521 / Jami' at-Tirmidhi 406 (Sahih)",
+      "cautionBn": "তাওবা কবুলের শর্ত: (১) গুনাহ তৎক্ষণাৎ ছাড়া, (২) অনুতপ্ত হওয়া, (৩) পুনরায় না করার দৃঢ় সংকল্প করা। আর গুনাহটি যদি অন্য কোনো মানুষের হক (যেমন অর্থ-সম্পদ, মানহানি বা জুলুম) সংক্রান্ত হয়, তবে সেই ব্যক্তির পাওনা ফিরিয়ে দেওয়া বা তার কাছ থেকে ক্ষমা চেয়ে নেওয়াও আবশ্যক।",
+      "cautionEn": "Sincere repentance requires: (1) stopping the sin, (2) genuine remorse, and (3) firm resolve not to repeat it. If the sin violated another person's rights (wealth, honor, or harm), you must also restore their right or seek their pardon."
+    },
+    {
+      "id": "salatul_istisqa",
+      "number": 4,
+      "group": "OCCASIONAL",
+      "arName": "صَلَاةُ الِاسْتِسْقَاءِ",
+      "nameBn": "সালাতুল ইস্তিসকা (বৃষ্টির জন্য নামাজ)",
+      "nameEn": "Salat al-Istisqa (Prayer for Rain)",
+      "shortPurposeBn": "দীর্ঘ অনাবৃষ্টি, খরা বা তীব্র পানির সংকটে আল্লাহর কাছে রহমতের বৃষ্টি প্রার্থনা করার বিশেষ নামাজ।",
+      "shortPurposeEn": "A special congregational 2-rakat prayer seeking beneficial rain during drought or water scarcity.",
+      "rakatBn": "২ রাকাত (জামাতে সুন্নাহ, একাকীও দোয়া করা যায়)",
+      "rakatEn": "2 Rakats (Congregational Sunnah)",
+      "timingBn": "তীব্র খরা বা অনাবৃষ্টির সময় দিনের বেলায় (ঈদের নামাজের সময়ের মতো সূর্য ওঠার পর)",
+      "timingEn": "During drought in the morning/daytime after sunrise is well up (similar to Eid time)",
+      "modeBn": "খোলা মাঠে জামাতে, আযান-ইকামত ছাড়া, উচ্চৈঃস্বরে কিরাআত ও খুতবাসহ",
+      "modeEn": "In an open field in congregation, without adhan/iqamah, audible recitation & khutbah",
+      "stepsBn": [
+        "সমাবেশের আগে মানুষজনকে তাওবা, ইস্তিগফার, সদকা এবং জুলুম থেকে ফিরে আসার আহ্বান জানানো সুন্নাহ।",
+        "বিনীত, সাধারণ ও পরিচ্ছন্ন পোশাকে সবাই খোলা মাঠে বের হবেন (জাঁকজমক বা সুগন্ধি পরিহার করে)।",
+        "কোনো আযান বা ইকামত ছাড়াই ইমামের পেছনে উচ্চৈঃস্বরে কিরাআতসহ ২ রাকাত নামাজ আদায় করা হয়।",
+        "নামাজের পর ইমাম খুতবা দেন, বেশি বেশি ইস্তিগফার করেন এবং কিবলামুখী হয়ে দুই হাত তুলে বৃষ্টির বিশেষ দোয়া করেন; মুক্তাদিরা আমীন বলেন।",
+        "দোয়ার সময় অবস্থা পরিবর্তনের আশায় ইমামের নিজের চাদরটি উল্টে নেওয়া (ডান দিক বামে ও ওপর নিচে) সুন্নাহ।",
+        "বৃষ্টি শুরু হলে 'আল্লাহুম্মা সাইয়্যিবান নাফিআ' পাঠ করে কৃতজ্ঞতা প্রকাশ করুন।"
+      ],
+      "stepsEn": [
+        "Before gathering, encourage repentance, istighfar, charity, and settling grievances.",
+        "Walk calmly to an open field wearing simple, humble clothing (avoiding extravagance).",
+        "Pray 2 rakats behind the imam with audible recitation and without adhan or iqamah.",
+        "After the prayer, the imam delivers a khutbah filled with istighfar, then faces the Qiblah raising both hands to supplicate for rain while the congregation says Ameen.",
+        "It is Sunnah for the imam to turn his cloak inside-out during the supplication as a symbol of hoping for conditions to change.",
+        "When rain begins to fall, recite 'Allahumma sayyiban nafi'a' in gratitude."
+      ],
+      "virtuesBn": [
+        "নবী করীম (সা.) মদীনার তীব্র খরার সময় সাহাবীদের নিয়ে খোলা মাঠে সালাতুল ইস্তিসকা আদায় করেছেন।",
+        "অনাবৃষ্টি ও সংকটে কেবল প্রাকৃতিক কারণের ওপর নির্ভর না করে স্রষ্টার কাছে বিনীত আত্মসমর্পণের অনুপম শিক্ষা দেয়।"
+      ],
+      "virtuesEn": [
+        "The Prophet (SAW) led the companions in open-air Salat al-Istisqa during periods of drought in Madinah.",
+        "Teaches communities to turn humbly to Allah in gratitude and repentance during natural hardship."
+      ],
+      "duaRefs": ["dua_istisqa_rain", "dua_rain_beneficial"],
+      "referenceBn": "সহীহ বুখারী ১০১২–১০২১ / সহীহ মুসলিম ৮৯৪ / সুনানে আবু দাউদ ১১৬৯",
+      "referenceEn": "Sahih al-Bukhari 1012–1021 / Sahih Muslim 894 / Sunan Abi Dawud 1169",
+      "cautionBn": "এই নামাজের জন্য কোনো আযান বা ইকামত নেই। আর যদি ইমামের তত্ত্বাবধানে বড় জামাত সম্ভব না হয়, তবে একাকী বা মসজিদেও আল্লাহর কাছে বৃষ্টির জন্য বেশি বেশি ইস্তিগফার ও দোয়া করা যায়; জুমআর খুতবায়ও ইমাম বৃষ্টির দোয়া করতে পারেন (সহীহ বুখারী ১০১৩)।",
+      "cautionEn": "No adhan or iqamah is called for Salat al-Istisqa. If an open congregation is not organized, individuals may still turn to Allah with istighfar and rain supplications, and the imam may also supplicate for rain during the Friday khutbah (Sahih al-Bukhari 1013)."
+    },
+    {
+      "id": "salatul_kusuf",
+      "number": 5,
+      "group": "OCCASIONAL",
+      "arName": "صَلَاةُ الْكُسُوفِ وَالْخُسُوفِ",
+      "nameBn": "সালাতুল কুসূফ ও খুসূফ (গ্রহণের নামাজ)",
+      "nameEn": "Salat al-Kusuf & Khusuf (Eclipse Prayer)",
+      "shortPurposeBn": "সূর্যগ্রহণ (কুসূফ) বা চন্দ্রগ্রহণ (খুসূফ) শুরু হলে গ্রহণ শেষ হওয়া পর্যন্ত ২ রাকাত বিশেষ নামাজ।",
+      "shortPurposeEn": "A special 2-rakat prayer offered during a solar (Kusuf) or lunar (Khusuf) eclipse until it clears.",
+      "rakatBn": "২ রাকাত (প্রতি রাকাতে ২টি রুকু — মোট ৪ রুকু)",
+      "rakatEn": "2 Rakats (2 rukus per rakat — 4 total)",
+      "timingBn": "সূর্য বা চন্দ্রগ্রহণ শুরু হওয়া থেকে পূর্ণভাবে মুক্ত হওয়া পর্যন্ত",
+      "timingEn": "From the start of the solar or lunar eclipse until it fully ends",
+      "modeBn": "জামাতে (আযান-ইকামত ছাড়া) অথবা একাকী; দীর্ঘ কিরাআত ও রুকুসহ",
+      "modeEn": "In congregation (no adhan/iqamah) or individually; long recitation & ruku",
+      "stepsBn": [
+        "গ্রহণ শুরু হলে কোনো আযান-ইকামত ছাড়াই মসজিদে সমবেত হোন (জামাতের জন্য 'আস-সালাতু জামিআহ' বলে ডাকা সুন্নাহ) অথবা একাকী দাঁড়ান।",
+        "প্রথম রাকাত: তাকবীরে তাহরীমা বেঁধে সূরা ফাতিহা ও দীর্ঘ একটি সূরা পড়ুন, এরপর দীর্ঘ রুকু করুন।",
+        "রুকু থেকে উঠে 'সামিআল্লাহু লিমান হামিদাহ, রাব্বানা ওয়া লাকাল হামদ' বলে পুনরায় সূরা ফাতিহা ও প্রথমটির চেয়ে কিছুটা ছোট সূরা পড়ুন এবং দ্বিতীয়বার দীর্ঘ রুকু করুন।",
+        "দ্বিতীয় রুকু থেকে উঠে সোজা হয়ে দাঁড়িয়ে দুটি দীর্ঘ সিজদা করুন — এভাবে ১ম রাকাত পূর্ণ হবে (প্রতি রাকাতে ২টি রুকু ও ২টি সিজদা)।",
+        "দ্বিতীয় রাকাত: প্রথম রাকাতের মতোই ২টি কিরাআত, ২টি রুকু ও ২টি সিজদা আদায় করে তাশাহহুদ ও সালাম ফেরান।",
+        "গ্রহণ শেষ না হওয়া পর্যন্ত বেশি বেশি ইস্তিগফার, তাসবীহ, তাকবীর, দোয়া ও সদকা করতে থাকুন।"
+      ],
+      "stepsEn": [
+        "When an eclipse begins, gather in the mosque (calling 'As-salatu jami'ah' without adhan/iqamah) or pray individually.",
+        "First rakat: recite Al-Fatihah and a long Surah, then perform a prolonged ruku.",
+        "Rise from ruku saying 'Sami'Allahu liman hamidah, Rabbana wa lakal hamd', then recite Al-Fatihah and another Surah (slightly shorter), and perform a second prolonged ruku.",
+        "Rise from the second ruku, then perform two prolonged sujoods. This completes the 1st rakat (2 rukus, 2 sujoods).",
+        "Second rakat: repeat the same structure (2 recitations, 2 rukus, 2 sujoods), then sit for tashahhud and conclude with salam.",
+        "Continue making istighfar, dhikr, takbir, dua, and charity until the eclipse clears."
+      ],
+      "virtuesBn": [
+        "রাসূলুল্লাহ (সা.) বলেছেন: সূর্য ও চন্দ্র আল্লাহর নিদর্শনগুলোর দুটি নিদর্শন; কারও মৃত্যু বা জন্মের কারণে গ্রহণ হয় না। যখন তা দেখবে, তখন আল্লাহর যিকির, দোয়া, নামাজ ও সদকায় লিপ্ত হও। (সহীহ বুখারী ১০৪৪, ১০৫৯)।"
+      ],
+      "virtuesEn": [
+        "The Prophet (SAW) stated: The sun and moon are two of Allah's signs; they do not eclipse for anyone's death or birth. When you witness it, rush to prayer, remembrance, dua, and charity (Sahih al-Bukhari 1044, 1059)."
+      ],
+      "duaRefs": ["dua_istighfar_short", "dua_four_beloved_words"],
+      "referenceBn": "সহীহ বুখারী ১০৪৪, ১০৪৬, ১০৫৯ / সহীহ মুসলিম ৯০১",
+      "referenceEn": "Sahih al-Bukhari 1044, 1046, 1059 / Sahih Muslim 901",
+      "cautionBn": "কুসংস্কার বর্জনীয়: গ্রহণের সময় গর্ভবতী নারীর কিছু কাটা বা রান্না-খাওয়া নিষিদ্ধ কিংবা গ্রহণের ফলে অমঙ্গল হয়—এসব ধারণার ইসলামে কোনো ভিত্তি নেই। হানাফী মাযহাবে সাধারণ ২ রাকাত নফল পড়ারও অনুমোদন আছে, তবে প্রতি রাকাতে ২ রুকুসহ সহীহ হাদীসের পদ্ধতিই অধিক প্রমাণিত।",
+      "cautionEn": "Avoid superstitions: cultural beliefs about eclipses harming expectant mothers or prohibiting cutting/eating have no basis in Islam. Note that the Hanafi school also allows 2 regular rakats (especially individually for lunar eclipses), while the 2-ruku-per-rakat method is the well-established authentic Sunnah."
+    },
+    {
+      "id": "sajdah_shukr",
+      "number": 6,
+      "group": "OCCASIONAL",
+      "arName": "سَجْدَةُ الشُّكْرِ",
+      "nameBn": "সিজদায়ে শোকর ও শুকরিয়ার নামাজ",
+      "nameEn": "Sajdah ash-Shukr & Prayer of Gratitude",
+      "shortPurposeBn": "কোনো বড় সুসংবাদ, বিশেষ নেয়ামত লাভ বা বিপদ থেকে মুক্তি পেলে কৃতজ্ঞতা প্রকাশের সিজদা বা ২ রাকাত নফল।",
+      "shortPurposeEn": "A single prostration of gratitude (or 2 voluntary rakats) upon joyful news, blessings, or deliverance.",
+      "rakatBn": "১টি সিজদা (অথবা ২ রাকাত নফল শুকরিয়ার নামাজ)",
+      "rakatEn": "1 Prostration (or 2 voluntary rakats)",
+      "timingBn": "কোনো আনন্দের সংবাদ শোনা বা বড় বিপদ থেকে রক্ষা পাওয়ার পরপরই",
+      "timingEn": "Immediately upon receiving good news or deliverance from hardship",
+      "modeBn": "একাকী, কিবলামুখী হয়ে (অজু থাকলে উত্তম)",
+      "modeEn": "Individual, facing Qiblah (wudu preferred)",
+      "stepsBn": [
+        "কোনো নেয়ামত, সুসংবাদ বা বিপদ থেকে মুক্তির খবর পেলে সম্ভব হলে অজু করে কিবলামুখী হয়ে দাঁড়ান বা বসুন।",
+        "সরাসরি 'আল্লাহু আকবার' বলে একটি মাত্র সিজদায় চলে যান (সিজদায়ে শোকর)।",
+        "সিজদায় 'সুবহানা রাব্বিয়াল আ'লা' পাঠ করুন এবং আল্লাহর প্রশংসা ও কৃতজ্ঞতা প্রকাশ করে দোয়া করুন।",
+        "এরপর 'আল্লাহু আকবার' বলে সিজদা থেকে উঠে আসুন — এতে সালাম বা তাশাহহুদ লাগে না।",
+        "আর বিশেষ কৃতজ্ঞতায় চাইলে সাধারণ ২ রাকাত নফল নামাজ (শুকরিয়ার নামাজ) আদায় করে দোয়া করাও উত্তম।"
+      ],
+      "stepsEn": [
+        "Upon receiving joyful news or relief from hardship, face the Qiblah (with wudu if possible).",
+        "Say 'Allahu Akbar' and go directly into a single prostration (Sajdah ash-Shukr).",
+        "Recite 'Subhana Rabbiyal A'la' and express heartfelt praise, gratitude, and supplication to Allah.",
+        "Rise from prostration saying 'Allahu Akbar'—no tashahhud or salam is required.",
+        "Alternatively, or in addition, offering 2 voluntary rakats of gratitude is a praised way to thank Allah."
+      ],
+      "virtuesBn": [
+        "আবু বাকরা (রা.) বর্ণনা করেন, নবী করীম (সা.)-এর কাছে কোনো আনন্দের বিষয় বা সুসংবাদ এলে তিনি আল্লাহর শুকরিয়া আদায়ের জন্য সিজদায় লুটিয়ে পড়তেন।"
+      ],
+      "virtuesEn": [
+        "Abu Bakrah (RA) reported that whenever something happened that pleased the Prophet (SAW) or he was given glad tidings, he fell down in prostration in gratitude to Allah."
+      ],
+      "duaRefs": ["dua_fard_ainni"],
+      "referenceBn": "সুনানে আবু দাউদ ২৭৭৪ / সুনানে ইবনে মাজাহ ১৩৯৪ (সহীহ)",
+      "referenceEn": "Sunan Abi Dawud 2774 / Sunan Ibn Majah 1394 (Sahih)",
+      "cautionBn": "ফরজ বা নফল নামাজের ভেতরে আলাদাভাবে সিজদায়ে শোকর করা যায় না; তা নামাজের বাইরে করতে হয়। তাছাড়া এটি কেবল নতুন কোনো সুসংবাদ বা বিপদ মুক্তির মতো বিশেষ উপলক্ষের জন্য—কোনো কারণ ছাড়া নিয়মিত অভ্যাসে পরিণত করা সুন্নাহ নয়।",
+      "cautionEn": "Sajdah ash-Shukr is performed outside of formal prayer (not inside it) and is reserved for distinct blessings, good news, or deliverance—not made a habitual routine without occasion."
+    },
+    {
+      "id": "salatud_duha",
+      "number": 7,
+      "group": "DAILY_NAFL",
+      "arName": "صَلَاةُ الضُّحَى",
+      "nameBn": "সালাতুদ দুহা (ইশরাক ও চাশত)",
+      "nameEn": "Salat ad-Duha (Ishraq & Chasht)",
+      "shortPurposeBn": "সূর্যোদয়ের পর থেকে দুপুরের জাওয়ালের আগ পর্যন্ত আদায়কৃত অত্যন্ত ফযিলতপূর্ণ নফল নামাজ।",
+      "shortPurposeEn": "A highly rewarded morning voluntary prayer between post-sunrise and Zawal.",
+      "rakatBn": "সর্বনিম্ন ২ রাকাত; ৪, ৬ বা ৮ রাকাত (২ রাকাত করে)",
+      "rakatEn": "2, 4, 6 or 8 Rakats (in pairs of 2)",
+      "timingBn": "সূর্যোদয়ের প্রায় ১৫–২০ মিনিট পর থেকে জাওয়ালের (যোহরের আগে নিষিদ্ধ সময়ের) আগ পর্যন্ত",
+      "timingEn": "From ~15–20 minutes after sunrise until just before Zawal",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "সূর্য পরিপূর্ণভাবে উদিত হওয়ার প্রায় ১৫–২০ মিনিট পর অজু অবস্থায় ২ রাকাত করে নফল নামাজের নিয়ত করুন।",
+        "প্রথম দিকে পড়লে তাকে 'ইশরাক' এবং রোদ বেশ প্রখর হলে (বেলা ১০–১১টার দিকে) পড়লে তাকে 'চাশত' বা উত্তম 'দুহা' বলা হয়।",
+        "সাধারণ নফল নামাজের মতো ধীরস্থিরভাবে ২, ৪ বা ৮ রাকাত আদায় করুন।",
+        "নামাজ শেষে 'রাব্বিগফির লী ওয়া তুব আলাইয়্যা...' দোয়াটি ১০০ বার পাঠ করা সহীহ সুন্নাহ।"
+      ],
+      "stepsEn": [
+        "Wait ~15–20 minutes after sunrise until the sun is fully up, then intend 2 voluntary rakats.",
+        "Praying early is popularly called Ishraq, while praying mid-morning when the sun warms up is the most virtuous time of Duha (Chasht).",
+        "Offer 2, 4, 6, or 8 rakats calmly in sets of two.",
+        "After finishing, reciting 'Rabbighfir li wa tub alayya...' 100 times follows an authentic Sunnah."
+      ],
+      "virtuesBn": [
+        "প্রতিদিন সকালে মানুষের শরীরের ৩৬০টি জোড়ার প্রতিটির পক্ষ থেকে সদকা করা কর্তব্য; ২ রাকাত দুহা নামাজ সেই সমস্ত সদকার পক্ষ থেকে যথেষ্ট হয়ে যায়। (সহীহ মুসলিম ৭২০)।"
+      ],
+      "virtuesEn": [
+        "Charity is due upon each of the body's 360 joints every morning, and 2 rakats of Duha suffice for all of them (Sahih Muslim 720)."
+      ],
+      "duaRefs": ["dua_duha_istighfar"],
+      "referenceBn": "সহীহ মুসলিম ৭২০ ও ৭৪৮ / সহীহ বুখারী ১১৭৮ / আল-আদাবুল মুফরাদ ৬১৯",
+      "referenceEn": "Sahih Muslim 720 & 748 / Sahih al-Bukhari 1178 / Al-Adab al-Mufrad 619",
+      "cautionBn": "ইশরাক ও চাশত মূলত একই 'সালাতুদ দুহা' নামাজের শুরুর ও মধ্যভাগের নাম—দুটি ভিন্ন ফরজ বা আবশ্যক নামাজ নয়। খেয়াল রাখুন যেন সূর্যোদয়ের ঠিক পরপর নিষিদ্ধ সময়ে বা ঠিক দুপুরের জাওয়াল শুরু হয়ে গেলে পড়া না হয়।",
+      "cautionEn": "Ishraq and Chasht are simply early and mid-morning parts of the same Salat ad-Duha prayer, not two separate obligatory sets. Avoid praying right at sunrise or once Zawal begins."
+    },
+    {
+      "id": "salatut_tahajjud",
+      "number": 8,
+      "group": "DAILY_NAFL",
+      "arName": "صَلَاةُ التَّهَجُّدِ",
+      "nameBn": "সালাতুত তাহাজ্জুদ (কিয়ামুল লাইল)",
+      "nameEn": "Salat at-Tahajjud (Night Prayer)",
+      "shortPurposeBn": "ফরজ নামাজের পর সর্বশ্রেষ্ঠ নফল নামাজ; রাতের শেষ তৃতীয়াংশে আল্লাহর নৈকট্য ও দোয়া কবুলের সুবর্ণ সময়।",
+      "shortPurposeEn": "The best voluntary prayer after the five obligatory prayers, especially in the last third of the night.",
+      "rakatBn": "২ রাকাত করে ২, ৪, ৬ বা ৮ রাকাত (সর্বোচ্চ ১১/১৩ রাকাত বিতরসহ)",
+      "rakatEn": "Pairs of 2 (commonly 2–8 rakats; up to 11/13 with Witr)",
+      "timingBn": "ইশার পর থেকে ফজরের ওয়াক্ত শুরুর আগ পর্যন্ত; রাতের শেষ তৃতীয়াংশ সর্বশ্রেষ্ঠ",
+      "timingEn": "After Isha until Fajr begins; the last third of the night is best",
+      "modeBn": "একাকী, ধীরস্থির ও দীর্ঘ কিরাআত-রুকু-সিজদাসহ",
+      "modeEn": "Individual, unhurried with heartfelt recitation & sujood",
+      "stepsBn": [
+        "ইশার পর ঘুমিয়ে রাতের শেষ ভাগে জেগে উঠুন; ঘুম থেকে উঠে সহীহ বুখারী ১১৫৪-এর রাতের যিকিরটি পাঠ করুন।",
+        "অজু করে ২ রাকাত করে ধীরস্থিরভাবে নফল নামাজ আদায় করুন; যতটুকু কুরআন আপনার মুখস্থ আছে তা আন্তরিকভাবে পড়ুন।",
+        "অ্যাপের হোম স্ক্রিনে 'নফল সালাতের সময়' অংশে রাতের শেষ এক-তৃতীয়াংশ শুরুর সময় দেখে নিতে পারেন।",
+        "ইশার পর বিতর না পড়ে থাকলে তাহাজ্জুদের পর বিতর পড়ে শেষ করুন।",
+        "ফজর শুরু হওয়ার আগমুহূর্তে বিনীতভাবে নিজের দ্বীন-দুনিয়ার প্রয়োজন ও ক্ষমা আল্লাহর কাছে চান।"
+      ],
+      "stepsEn": [
+        "Wake during the night after sleeping post-Isha and recite the night-waking dhikr from Sahih al-Bukhari 1154.",
+        "Make wudu and pray calmly in pairs of 2 rakats, reciting whatever Quran you know with reflection.",
+        "Check the 'Nafl Prayer Times' card on the Home screen to see when the last third of the night begins.",
+        "If you delayed Witr after Isha, conclude your night prayer with Witr.",
+        "Before Fajr enters, supplicate sincerely for forgiveness and your needs in this life and the next."
+      ],
+      "virtuesBn": [
+        "ফরজ নামাজের পর সর্বোত্তম নামাজ হলো রাতের নামাজ (তাহাজ্জুদ)। (সহীহ মুসলিম ১১৬৩)।",
+        "প্রতিদিন রাতের শেষ তৃতীয়াংশে আল্লাহ তাআলা বান্দাদের আহ্বান করে বলেন: 'কে আছে আমাকে ডাকবে, আমি তার ডাকে সাড়া দেব; কে আছে আমার কাছে চাইবে, আমি তাকে দান করব; কে আছে আমার কাছে ক্ষমা চাইবে, আমি তাকে ক্ষমা করব!' (সহীহ বুখারী ১১৪৫)।"
+      ],
+      "virtuesEn": [
+        "The best prayer after the obligatory prayers is the night prayer (Sahih Muslim 1163).",
+        "In the last third of every night, Allah calls out to His servants, offering forgiveness, answers, and fulfillment to those who call upon Him (Sahih al-Bukhari 1145)."
+      ],
+      "duaRefs": ["dua_tahajjud_night", "dua_sayyidul_istighfar"],
+      "referenceBn": "সূরা আল-ইসরা ১৭:৭৯ / সহীহ বুখারী ১১৪৫ ও ১১৫৪ / সহীহ মুসলিম ৭৫৮ ও ১১৬৩",
+      "referenceEn": "Surah Al-Isra 17:79 / Sahih al-Bukhari 1145 & 1154 / Sahih Muslim 758 & 1163",
+      "cautionBn": "ইশার পর বিতর আদায় করে ঘুমালেও শেষ রাতে জেগে তাহাজ্জুদ পড়া সম্পূর্ণ বৈধ; সেক্ষেত্রে পুনরায় বিতর পড়তে হবে না (এক রাতে দুটি বিতর নেই — সুনানে আবু দাউদ ১৪৩৯)। আর তাহাজ্জুদের জন্য ঘুমানো উত্তম, তবে না ঘুমিয়েও রাতের শেষাংশে নফল পড়া যায়।",
+      "cautionEn": "If you already prayed Witr after Isha, you may still wake up and pray Tahajjud in pairs—simply do not repeat Witr, as there are not two Witrs in one night (Sunan Abi Dawud 1439)."
+    },
+    {
+      "id": "tahiyyatul_wudu",
+      "number": 9,
+      "group": "DAILY_NAFL",
+      "arName": "تَحِيَّةُ الْوُضُوءِ",
+      "nameBn": "তাহিয়্যাতুল অজু (অজুর পর ২ রাকাত)",
+      "nameEn": "Tahiyyatul Wudu (After Ablution)",
+      "shortPurposeBn": "সুন্দরভাবে অজু করার পর শুকরিয়া হিসেবে ২ রাকাত নফল নামাজ পড়া।",
+      "shortPurposeEn": "A simple 2-rakat voluntary prayer offered after performing ablution (wudu).",
+      "rakatBn": "২ রাকাত (নফল)",
+      "rakatEn": "2 Rakats (Nafl)",
+      "timingBn": "অজু করার পরপরই (নিষিদ্ধ ৩টি সময় বাদে)",
+      "timingEn": "Shortly after performing wudu (outside forbidden times)",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "যথাযথ ও সুন্দরভাবে অজু সম্পন্ন করুন এবং অজু শেষের সুন্নাহ দোয়া পাঠ করুন।",
+        "অজুর অঙ্গপ্রত্যঙ্গ শুকিয়ে যাওয়ার আগে একাগ্রতার সাথে ২ রাকাত নফল নামাজ আদায় করুন।",
+        "অজুর পর অন্য কোনো ফরজ বা সুন্নাহ নামাজ পড়লেও এর সওয়াব পাওয়া যাবে বলে অনেক আলিম উল্লেখ করেছেন।"
+      ],
+      "stepsEn": [
+        "Complete wudu carefully and recite the Sunnah supplication after ablution.",
+        "Offer 2 calm, focused rakats of voluntary prayer right afterward.",
+        "Many scholars note that praying an upcoming obligatory or Sunnah prayer right after wudu also fulfills the virtue."
+      ],
+      "virtuesBn": [
+        "বিলাল (রা.)-এর নিয়মিত এই আমলের কারণেই রাসূলুল্লাহ (সা.) মিরাজের রাতে জান্নাতে তাঁর পায়ের জুতার আওয়াজ শুনেছিলেন। (সহীহ বুখারী ১১৪৯)।"
+      ],
+      "virtuesEn": [
+        "It was because of Bilal's (RA) consistency in praying 2 rakats after every wudu that the Prophet (SAW) heard the sound of his footsteps ahead of him in Paradise (Sahih al-Bukhari 1149)."
+      ],
+      "duaRefs": ["dua_after_wudu"],
+      "referenceBn": "সহীহ বুখারী ১১৪৯ / সহীহ মুসলিম ২২৬ ও ২৪৫৮",
+      "referenceEn": "Sahih al-Bukhari 1149 / Sahih Muslim 226 & 2458",
+      "cautionBn": "নিষিদ্ধ তিনটি সময়ে (সূর্যোদয়, ঠিক দুপুরের জাওয়াল এবং সূর্যাস্তের সময়) এই নফল নামাজ পড়া থেকে বিরত থাকবেন।",
+      "cautionEn": "Avoid offering these voluntary rakats during the three forbidden times (sunrise, zenith/Zawal, and sunset)."
+    },
+    {
+      "id": "tahiyyatul_masjid",
+      "number": 10,
+      "group": "DAILY_NAFL",
+      "arName": "تَحِيَّةُ الْمَسْجِدِ",
+      "nameBn": "তাহিয়্যাতুল মসজিদ (মসজিদে প্রবেশের নামাজ)",
+      "nameEn": "Tahiyyatul Masjid (Greeting the Mosque)",
+      "shortPurposeBn": "মসজিদে প্রবেশ করার পর বসার আগে আল্লাহর ঘরের সম্মানার্থে ২ রাকাত নফল নামাজ।",
+      "shortPurposeEn": "A 2-rakat prayer greeting the House of Allah before sitting down upon entering a mosque.",
+      "rakatBn": "২ রাকাত (সুন্নাহ / নফল)",
+      "rakatEn": "2 Rakats (Sunnah / Nafl)",
+      "timingBn": "মসজিদে প্রবেশ করে বসার আগে (অজু অবস্থায়)",
+      "timingEn": "Upon entering the mosque before sitting down (in a state of wudu)",
+      "modeBn": "একাকী, নিঃশব্দ কিরাআতে",
+      "modeEn": "Individual, silent recitation",
+      "stepsBn": [
+        "ডান পা দিয়ে 'মসজিদে প্রবেশের দোয়া' পাঠ করে শান্তভাবে মসজিদে প্রবেশ করুন।",
+        "বসার আগেই ২ রাকাত তাহিয়্যাতুল মসজিদের নিয়তে নামাজ আদায় করুন।",
+        "যদি জামাত দাঁড়িয়ে যায় বা তখন ফরজ/সুন্নাহ নামাজ আদায় করেন, তবে আলাদা করে পড়ার প্রয়োজন নেই—ওই নামাজই যথেষ্ট হবে।"
+      ],
+      "stepsEn": [
+        "Enter the mosque calmly with your right foot while reciting the Sunnah entry dua.",
+        "Before taking a seat, pray 2 rakats intending Tahiyyatul Masjid.",
+        "If congregational prayer is starting or you immediately pray a scheduled Sunnah/Fard prayer, that suffices without needing a separate 2 rakats."
+      ],
+      "virtuesBn": [
+        "রাসূলুল্লাহ (সা.) বলেছেন: তোমাদের কেউ মসজিদে প্রবেশ করলে বসার আগে যেন ২ রাকাত নামাজ পড়ে নেয়। (সহীহ বুখারী ৪৪৪ ও ১১৬৩)।"
+      ],
+      "virtuesEn": [
+        "The Prophet (SAW) instructed: When one of you enters the mosque, let him not sit down until he has prayed two rakats (Sahih al-Bukhari 444 & 1163)."
+      ],
+      "duaRefs": ["dua_enter_mosque"],
+      "referenceBn": "সহীহ বুখারী ৪৪৪ ও ১১৬৩ / সহীহ মুসলিম ৭১৪",
+      "referenceEn": "Sahih al-Bukhari 444 & 1163 / Sahih Muslim 714",
+      "cautionBn": "জুমআর খুতবা চলাকালীন মসজিদে প্রবেশ করলে তাহিয়্যাতুল মসজিদ পড়া নিয়ে ইমামদের মধ্যে সম্মানজনক মতভেদ রয়েছে: হানাফী ও মালিকী মত অনুযায়ী খুতবা চলাকালে চুপ করে বসা উত্তম, আর শাফেয়ী ও হাম্বলী মত অনুযায়ী সংক্ষেপে ২ রাকাত পড়ে বসা সুন্নাহ। আর নিষিদ্ধ ৩টি সময়ে নফল পড়া যাবে না।",
+      "cautionEn": "There is a respected scholarly difference if entering during the Friday khutbah: the Hanafi and Maliki schools advise sitting quietly to listen, while the Shafi'i and Hanbali schools recommend 2 brief rakats first. Also avoid praying during the 3 forbidden times."
+    }
+  ]
+}

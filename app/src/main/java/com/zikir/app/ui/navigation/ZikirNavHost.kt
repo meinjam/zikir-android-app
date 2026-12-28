@@ -58,6 +58,9 @@ import com.zikir.app.ui.features.AsmaulHusnaViewModel
 import com.zikir.app.ui.features.FeaturesScreen
 import com.zikir.app.ui.features.IslamicMonthsScreen
 import com.zikir.app.ui.features.IslamicMonthsViewModel
+import com.zikir.app.ui.features.SpecialPrayerDetailScreen
+import com.zikir.app.ui.features.SpecialPrayersScreen
+import com.zikir.app.ui.features.SpecialPrayersViewModel
 import com.zikir.app.ui.features.TasbihScreen
 import com.zikir.app.ui.features.TasbihViewModel
 import com.zikir.app.ui.home.HomeScreen
@@ -84,12 +87,15 @@ object Routes {
     const val TASBIH = "tasbih"
     const val ASMAUL_HUSNA = "asmaul_husna"
     const val ISLAMIC_MONTHS = "islamic_months"
+    const val SPECIAL_PRAYERS = "special_prayers"
+    const val SPECIAL_PRAYER_DETAIL = "special_prayer/{id}"
     const val SEARCH = "search"
     const val SETTINGS = "settings"
 
     fun duaCategory(id: String) = "dua_category/$id"
     fun duaDetail(categoryId: String, id: String) = "dua/$categoryId/$id"
     fun surahDetail(id: String) = "surah/$id"
+    fun specialPrayerDetail(id: String) = "special_prayer/$id"
 }
 
 private data class BottomTab(
@@ -144,6 +150,9 @@ fun ZikirNavHost(
     )
     val islamicMonthsVm: IslamicMonthsViewModel = viewModel(
         factory = IslamicMonthsViewModel.Factory(container.contentRepository, container.settingsRepository)
+    )
+    val specialPrayersVm: SpecialPrayersViewModel = viewModel(
+        factory = SpecialPrayersViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
     val searchVm: GlobalSearchViewModel = viewModel(
         factory = GlobalSearchViewModel.Factory(container.contentRepository, container.settingsRepository)
@@ -298,6 +307,7 @@ fun ZikirNavHost(
                 val amolState by amolTrackerVm.uiState.collectAsStateWithLifecycle()
                 val tasbihState by tasbihVm.uiState.collectAsStateWithLifecycle()
                 val monthsState by islamicMonthsVm.uiState.collectAsStateWithLifecycle()
+                val specialPrayersState by specialPrayersVm.uiState.collectAsStateWithLifecycle()
                 val districts by produceState(initialValue = emptyList<com.zikir.app.data.model.District>()) {
                     value = container.contentRepository.getDistricts()
                 }
@@ -310,12 +320,14 @@ fun ZikirNavHost(
                     amolTotalToday = amolState.totalCount,
                     tasbihTotalToday = tasbihState.displayTodayTotal,
                     activeHijriMonthLabel = monthsState.activeHijriMonthLabel,
+                    specialPrayersCount = specialPrayersState.prayers.size,
                     fallbackDistrictCoords = selectedDistrict?.let { it.lat to it.lng },
                     contentPadding = innerPadding,
                     onOpenAmolTracker = { navController.navigate(Routes.AMOL_TRACKER) },
                     onOpenTasbih = { navController.navigate(Routes.TASBIH) },
                     onOpenAsmaulHusna = { navController.navigate(Routes.ASMAUL_HUSNA) },
-                    onOpenIslamicMonths = { navController.navigate(Routes.ISLAMIC_MONTHS) }
+                    onOpenIslamicMonths = { navController.navigate(Routes.ISLAMIC_MONTHS) },
+                    onOpenSpecialPrayers = { navController.navigate(Routes.SPECIAL_PRAYERS) }
                 )
             }
 
@@ -366,13 +378,54 @@ fun ZikirNavHost(
                 )
             }
 
+            composable(Routes.SPECIAL_PRAYERS) {
+                val state by specialPrayersVm.uiState.collectAsStateWithLifecycle()
+                SpecialPrayersScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onOpenPrayer = { id -> navController.navigate(Routes.specialPrayerDetail(id)) }
+                )
+            }
+
+            composable(
+                route = Routes.SPECIAL_PRAYER_DETAIL,
+                arguments = listOf(navArgument("id") { type = NavType.StringType })
+            ) { entry ->
+                val prayerId = entry.arguments?.getString("id")
+                val state by specialPrayersVm.uiState.collectAsStateWithLifecycle()
+                val index = state.prayers.indexOfFirst { it.id == prayerId }
+                if (index >= 0) {
+                    val prayer = state.prayers[index]
+                    SpecialPrayerDetailScreen(
+                        prayer = prayer,
+                        resolvedDuas = state.resolvedDuasFor(prayer),
+                        settings = state.settings,
+                        hasPrevious = index > 0,
+                        hasNext = index < state.prayers.lastIndex,
+                        onBack = { navController.popBackStack() },
+                        onPrevious = {
+                            navController.navigate(Routes.specialPrayerDetail(state.prayers[index - 1].id)) {
+                                popUpTo(Routes.SPECIAL_PRAYER_DETAIL) { inclusive = true }
+                            }
+                        },
+                        onNext = {
+                            navController.navigate(Routes.specialPrayerDetail(state.prayers[index + 1].id)) {
+                                popUpTo(Routes.SPECIAL_PRAYER_DETAIL) { inclusive = true }
+                            }
+                        },
+                        onOpenDua = { catId, duaId -> navController.navigate(Routes.duaDetail(catId, duaId)) }
+                    )
+                }
+            }
+
             composable(Routes.SEARCH) {
                 val state by searchVm.uiState.collectAsStateWithLifecycle()
                 GlobalSearchScreen(
                     state = state,
                     onBack = { navController.popBackStack() },
                     onOpenDua = { catId, duaId -> navController.navigate(Routes.duaDetail(catId, duaId)) },
-                    onOpenSurah = { id -> navController.navigate(Routes.surahDetail(id)) }
+                    onOpenSurah = { id -> navController.navigate(Routes.surahDetail(id)) },
+                    onOpenSpecialPrayer = { id -> navController.navigate(Routes.specialPrayerDetail(id)) }
                 )
             }
 

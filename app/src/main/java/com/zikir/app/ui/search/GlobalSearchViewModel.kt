@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.zikir.app.data.model.AllahNameItem
 import com.zikir.app.data.model.DuaDataset
+import com.zikir.app.data.model.SpecialPrayerItem
 import com.zikir.app.data.model.SurahItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.data.repository.ContentRepository
@@ -19,7 +20,15 @@ data class GlobalSearchUiState(
     val duaDataset: DuaDataset = DuaDataset(1, emptyList(), emptyList()),
     val surahs: List<SurahItem> = emptyList(),
     val allahNames: List<AllahNameItem> = emptyList(),
+    val specialPrayers: List<SpecialPrayerItem> = emptyList(),
     val settings: UserSettings = UserSettings()
+)
+
+private data class GlobalSearchBundle(
+    val duas: DuaDataset,
+    val surahs: List<SurahItem>,
+    val names: List<AllahNameItem>,
+    val specialPrayers: List<SpecialPrayerItem>
 )
 
 class GlobalSearchViewModel(
@@ -31,17 +40,19 @@ class GlobalSearchViewModel(
         val duas = contentRepository.getDuas()
         val surahs = contentRepository.getSurahs()
         val names = contentRepository.getAsmaulHusna()
-        emit(Triple(duas, surahs, names))
+        val specialPrayers = contentRepository.getSpecialPrayers()
+        emit(GlobalSearchBundle(duas, surahs, names, specialPrayers))
     }
 
     val uiState: StateFlow<GlobalSearchUiState> = combine(
         contentFlow,
         settingsRepository.settings
-    ) { (duas, surahs, names), settings ->
+    ) { bundle, settings ->
         GlobalSearchUiState(
-            duaDataset = duas,
-            surahs = surahs,
-            allahNames = names,
+            duaDataset = bundle.duas,
+            surahs = bundle.surahs,
+            allahNames = bundle.names,
+            specialPrayers = bundle.specialPrayers,
             settings = settings
         )
     }.stateIn(
