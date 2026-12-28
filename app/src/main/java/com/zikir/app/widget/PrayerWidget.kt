@@ -202,8 +202,12 @@ class PrayerWidget : GlanceAppWidget() {
             PrayerName.ISHA -> R.drawable.widget_bg_isha
         }
         val celestialResId = when (activeWaqt) {
-            PrayerName.FAJR, PrayerName.MAGHRIB, PrayerName.ISHA -> R.drawable.ic_widget_moon
-            PrayerName.SUNRISE, PrayerName.DHUHR, PrayerName.ASR, null -> R.drawable.ic_widget_sun
+            PrayerName.FAJR -> R.drawable.ic_widget_fajr
+            PrayerName.SUNRISE, null -> R.drawable.ic_widget_morning
+            PrayerName.DHUHR -> R.drawable.ic_widget_dhuhr
+            PrayerName.ASR -> R.drawable.ic_widget_asr
+            PrayerName.MAGHRIB -> R.drawable.ic_widget_maghrib
+            PrayerName.ISHA -> R.drawable.ic_widget_isha
         }
 
         return WidgetSnapshot(
@@ -376,7 +380,7 @@ private fun ExpandedWidgetContent(snapshot: WidgetSnapshot) {
                     Image(
                         provider = ImageProvider(snapshot.celestialResId),
                         contentDescription = null,
-                        modifier = GlanceModifier.size(28.dp)
+                        modifier = GlanceModifier.size(34.dp)
                     )
                     Spacer(modifier = GlanceModifier.width(6.dp))
                     Box(

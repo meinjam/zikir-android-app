@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Soft moonlit radial aura -->
+    <path android:pathData="M22,4a20,20 0,1 0,0.01 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="22"
+                android:centerY="25"
+                android:gradientRadius="20">
+                <item android:offset="0" android:color="#78FFF6D6" />
+                <item android:offset="0.50" android:color="#28D6E8FF" />
+                <item android:offset="1" android:color="#00D6E8FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Balanced pearl-to-cream crescent moon (exact circle-circle difference arcs) -->
+    <path android:pathData="M34.47,29.52 A12.80,12.80 0 1,1 22.66,12.20 A10.50,10.50 0 1,0 34.47,29.52 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="16"
+                android:startY="12.5"
+                android:endX="30"
+                android:endY="37.5">
+                <item android:offset="0" android:color="#FFFFFCEB" />
+                <item android:offset="1" android:color="#FFF2DFA8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Delicate night stars -->
+    <path
+        android:fillColor="#ECFFFBE6"
+        android:pathData="M32.2,11.6l0.72,1.98 1.98,0.72 -1.98,0.72 -0.72,1.98 -0.72,-1.98 -1.98,-0.72 1.98,-0.72z" />
+    <path
+        android:fillColor="#C4FFFAE4"
+        android:pathData="M36.8,20.2a1.35,1.35 0,1 0,0.01 0z" />
+    <path
+        android:fillColor="#B0EBF4FF"
+        android:pathData="M27.4,9.6a1.05,1.05 0,1 0,0.01 0z" />
+</vector>
