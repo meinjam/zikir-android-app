@@ -37,7 +37,7 @@ object ContentSearchEngine {
         val strippedQuery = stripArabicDiacritics(trimmed)
         val categoriesById = dataset.categories.associateBy { it.id }
 
-        return dataset.duas.mapIndexedNotNull { index, dua ->
+        return dataset.listedDuas.mapIndexedNotNull { index, dua ->
             val matchingCategoryId = dua.categoryIds.firstOrNull { cid ->
                 val cat = categoriesById[cid] ?: return@firstOrNull false
                 cat.titleBn.contains(trimmed, ignoreCase = true) ||

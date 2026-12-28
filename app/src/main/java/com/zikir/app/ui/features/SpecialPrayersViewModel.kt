@@ -24,7 +24,7 @@ data class SpecialPrayersUiState(
         val byId = duaDataset.duas.associateBy { it.id }
         return prayer.duaRefs.mapNotNull { duaId ->
             val dua = byId[duaId] ?: return@mapNotNull null
-            val categoryId = dua.categoryIds.firstOrNull().orEmpty()
+            val categoryId = dua.categoryIds.firstOrNull()?.takeIf { it.isNotBlank() } ?: "_special_prayer"
             categoryId to dua
         }
     }

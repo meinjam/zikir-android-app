@@ -22,10 +22,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -37,7 +33,6 @@ import com.zikir.app.data.model.AppLanguage
 import com.zikir.app.data.model.DuaItem
 import com.zikir.app.data.model.UserSettings
 import com.zikir.app.ui.components.ArabicText
-import com.zikir.app.ui.components.RepeatCounterCard
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.PlusJakartaFont
@@ -56,7 +51,6 @@ fun DuaDetailScreen(
     val reference = if (lang == AppLanguage.BANGLA) dua.referenceBn else dua.referenceEn
     val repeatNote = if (lang == AppLanguage.BANGLA) dua.repeatNoteBn else dua.repeatNoteEn
     val benefits = if (lang == AppLanguage.BANGLA) dua.benefitsBn else dua.benefitsEn
-    var count by rememberSaveable(dua.id, dua.repeatCount) { mutableIntStateOf(0) }
 
     Scaffold(
         topBar = {
@@ -190,18 +184,6 @@ fun DuaDetailScreen(
                             }
                         }
                     }
-                }
-            }
-
-            if (settings.showRepeatCounter) {
-                item(key = "counter", contentType = "counter") {
-                    RepeatCounterCard(
-                        count = count,
-                        target = dua.repeatCount,
-                        language = lang,
-                        onIncrement = { count += 1 },
-                        onReset = { count = 0 }
-                    )
                 }
             }
         }

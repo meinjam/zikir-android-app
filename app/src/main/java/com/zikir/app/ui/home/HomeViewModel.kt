@@ -79,7 +79,7 @@ class HomeViewModel(
 
     private val staticMetaFlow: Flow<Triple<List<District>, Int, Int>> = flow {
         val districts = contentRepository.getDistricts()
-        val duasCount = contentRepository.getDuas().duas.size
+        val duasCount = contentRepository.getDuas().listedDuas.size
         val surahsCount = contentRepository.getSurahs().size
         emit(Triple(districts, duasCount, surahsCount))
     }

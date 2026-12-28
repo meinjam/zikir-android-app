@@ -39,7 +39,6 @@ data class UserSettings(
     val appLanguage: AppLanguage = AppLanguage.BANGLA,
     val showBanglaPronunciation: Boolean = true,
     val showEnglishTranslation: Boolean = false,
-    val showRepeatCounter: Boolean = true,
     val tajweedColorEnabled: Boolean = true,
     val arabicFontSizeSp: Float = 30f,
     val translationFontSizeSp: Float = 17f,

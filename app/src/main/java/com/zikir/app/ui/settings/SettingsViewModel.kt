@@ -76,10 +76,6 @@ class SettingsViewModel(
         settingsRepository.setShowEnglishTranslation(show)
     }
 
-    fun setShowRepeatCounter(show: Boolean) = viewModelScope.launch {
-        settingsRepository.setShowRepeatCounter(show)
-    }
-
     fun setTajweedColorEnabled(enabled: Boolean) = viewModelScope.launch {
         settingsRepository.setTajweedColorEnabled(enabled)
     }

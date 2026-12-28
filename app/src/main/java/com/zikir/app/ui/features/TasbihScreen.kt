@@ -1,7 +1,16 @@
 package com.zikir.app.ui.features
 
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -44,6 +53,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,8 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -71,8 +80,44 @@ import com.zikir.app.data.model.TasbihPreset
 import com.zikir.app.ui.components.ArabicText
 import com.zikir.app.ui.components.SectionCard
 import com.zikir.app.ui.i18n.LocalAppStrings
+import kotlinx.coroutines.delay
 
 private val QUICK_TARGETS = listOf(33, 34, 99, 100, 1000, 0)
+
+private data class TasbihCongratsBanner(
+    val id: Long,
+    val detail: String
+)
+
+private fun resolveVibrator(context: Context): Vibrator? = runCatching {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        context.getSystemService(VibratorManager::class.java)?.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+    }
+}.getOrNull()
+
+private fun vibrateTasbihTap(vibrator: Vibrator?) {
+    if (vibrator == null || !vibrator.hasVibrator()) return
+    runCatching {
+        val amplitude = if (vibrator.hasAmplitudeControl()) 130 else VibrationEffect.DEFAULT_AMPLITUDE
+        vibrator.vibrate(VibrationEffect.createOneShot(22L, amplitude))
+    }
+}
+
+private fun vibrateTasbihComplete(vibrator: Vibrator?) {
+    if (vibrator == null || !vibrator.hasVibrator()) return
+    runCatching {
+        val timings = longArrayOf(0L, 45L, 70L, 55L)
+        val effect = if (vibrator.hasAmplitudeControl()) {
+            VibrationEffect.createWaveform(timings, intArrayOf(0, 160, 0, 185), -1)
+        } else {
+            VibrationEffect.createWaveform(timings, -1)
+        }
+        vibrator.vibrate(effect)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -90,12 +135,22 @@ fun TasbihScreen(
 ) {
     val strings = LocalAppStrings.current
     val lang = state.settings.appLanguage
-    val haptics = LocalHapticFeedback.current
+    val context = LocalContext.current
+    val vibrator = remember(context) { resolveVibrator(context) }
     val data = state.data
 
     var showPresetSheet by remember { mutableStateOf(false) }
     var showTargetDialog by remember { mutableStateOf(false) }
     var showAddCustomDialog by remember { mutableStateOf(false) }
+    var congratsBanner by remember { mutableStateOf<TasbihCongratsBanner?>(null) }
+
+    LaunchedEffect(congratsBanner?.id) {
+        val current = congratsBanner ?: return@LaunchedEffect
+        delay(3000L)
+        if (congratsBanner?.id == current.id) {
+            congratsBanner = null
+        }
+    }
 
     val progressTarget = if (data.target > 0) {
         (data.count.toFloat() / data.target).coerceIn(0f, 1f)
@@ -134,7 +189,14 @@ fun TasbihScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = onToggleHaptic) {
+                    IconButton(
+                        onClick = {
+                            if (!data.hapticEnabled) {
+                                vibrateTasbihTap(vibrator)
+                            }
+                            onToggleHaptic()
+                        }
+                    ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_vibrate),
                             contentDescription = if (data.hapticEnabled) strings.tasbihVibrationOn else strings.tasbihVibrationOff,
@@ -146,7 +208,12 @@ fun TasbihScreen(
                             modifier = Modifier.size(22.dp)
                         )
                     }
-                    IconButton(onClick = onReset) {
+                    IconButton(
+                        onClick = {
+                            congratsBanner = null
+                            onReset()
+                        }
+                    ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_reset),
                             contentDescription = strings.reset,
@@ -212,9 +279,9 @@ fun TasbihScreen(
                 }
             }
 
-            // Full-screen zen tap area (Muslim Day style)
+            // Full-screen zen tap area (Muslim Day style) with non-blocking congratulation banner
             val tapInteraction = remember { MutableInteractionSource() }
-            Column(
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
@@ -222,77 +289,149 @@ fun TasbihScreen(
                         interactionSource = tapInteraction,
                         indication = null
                     ) {
-                        if (data.hapticEnabled) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        congratsBanner = null
+                        val willComplete = data.target > 0 && data.count + 1 == data.target
+                        if (data.hapticEnabled && !willComplete) {
+                            vibrateTasbihTap(vibrator)
                         }
+                        val targetSnapshot = data.target
+                        val titleSnapshot = activeTitle
                         onTap {
                             if (data.hapticEnabled) {
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                vibrateTasbihComplete(vibrator)
+                            }
+                            if (targetSnapshot > 0) {
+                                val targetNum = NumberFormatter.localizeDigits(targetSnapshot.toString(), lang)
+                                congratsBanner = TasbihCongratsBanner(
+                                    id = System.currentTimeMillis(),
+                                    detail = "$titleSnapshot · $targetNum ${strings.tasbihTimesUnit}"
+                                )
                             }
                         }
                     }
                     .padding(horizontal = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                contentAlignment = Alignment.Center
             ) {
-                if (activeArabic.isNotBlank()) {
-                    ArabicText(
-                        text = activeArabic,
-                        fontSizeSp = state.settings.arabicFontSizeSp.coerceAtMost(32f),
-                        textAlign = TextAlign.Center,
-                        tajweedEnabled = state.settings.tajweedColorEnabled
-                    )
-                    Spacer(modifier = Modifier.height(24.dp))
-                }
-
-                Box(
-                    modifier = Modifier.size(256.dp),
-                    contentAlignment = Alignment.Center
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        val strokePx = 10.dp.toPx()
-                        drawCircle(
-                            color = trackColor,
-                            style = Stroke(width = strokePx)
+                    if (activeArabic.isNotBlank()) {
+                        ArabicText(
+                            text = activeArabic,
+                            fontSizeSp = state.settings.arabicFontSizeSp.coerceAtMost(32f),
+                            textAlign = TextAlign.Center,
+                            tajweedEnabled = state.settings.tajweedColorEnabled
                         )
-                        if (data.target > 0) {
-                            drawArc(
-                                color = activeColor,
-                                startAngle = -90f,
-                                sweepAngle = animatedProgress * 360f,
-                                useCenter = false,
-                                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-                            )
-                        } else {
+                        Spacer(modifier = Modifier.height(24.dp))
+                    }
+
+                    Box(
+                        modifier = Modifier.size(256.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val strokePx = 10.dp.toPx()
                             drawCircle(
-                                color = activeColor.copy(alpha = 0.45f),
+                                color = trackColor,
                                 style = Stroke(width = strokePx)
+                            )
+                            if (data.target > 0) {
+                                drawArc(
+                                    color = activeColor,
+                                    startAngle = -90f,
+                                    sweepAngle = animatedProgress * 360f,
+                                    useCenter = false,
+                                    style = Stroke(width = strokePx, cap = StrokeCap.Round)
+                                )
+                            } else {
+                                drawCircle(
+                                    color = activeColor.copy(alpha = 0.45f),
+                                    style = Stroke(width = strokePx)
+                                )
+                            }
+                        }
+
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = NumberFormatter.localizeDigits(data.count.toString(), lang),
+                                fontSize = 64.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            val targetLabel = if (data.target > 0) {
+                                "/ ${NumberFormatter.localizeDigits(data.target.toString(), lang)}"
+                            } else {
+                                strings.tasbihFreeLabel
+                            }
+                            Text(
+                                text = targetLabel,
+                                fontSize = 18.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { showTargetDialog = true }
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
                     }
+                }
 
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = NumberFormatter.localizeDigits(data.count.toString(), lang),
-                            fontSize = 64.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        val targetLabel = if (data.target > 0) {
-                            "/ ${NumberFormatter.localizeDigits(data.target.toString(), lang)}"
-                        } else {
-                            strings.tasbihFreeLabel
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = congratsBanner != null,
+                    enter = fadeIn(tween(180)) + slideInVertically(tween(220)) { -it / 2 },
+                    exit = fadeOut(tween(220)) + slideOutVertically(tween(220)) { -it / 2 },
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 6.dp)
+                ) {
+                    congratsBanner?.let { banner ->
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                            shadowElevation = 4.dp
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(28.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_check),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = strings.tasbihCongratsTitle,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = banner.detail,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                         }
-                        Text(
-                            text = targetLabel,
-                            fontSize = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { showTargetDialog = true }
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
-                        )
                     }
                 }
             }
@@ -472,6 +611,7 @@ fun TasbihScreen(
                                 },
                                 selected = selected,
                                 onSelect = {
+                                    congratsBanner = null
                                     onSelectCustom(custom)
                                     showPresetSheet = false
                                 },
@@ -510,6 +650,7 @@ fun TasbihScreen(
                             targetLabel = targetLabel,
                             selected = selected,
                             onSelect = {
+                                congratsBanner = null
                                 onSelectPreset(item)
                                 showPresetSheet = false
                             }
@@ -590,6 +731,7 @@ fun TasbihScreen(
                             FilterChip(
                                 selected = data.target == t,
                                 onClick = {
+                                    congratsBanner = null
                                     onSetTarget(t)
                                     showTargetDialog = false
                                 },
@@ -620,6 +762,7 @@ fun TasbihScreen(
                     onClick = {
                         val parsed = customText.toIntOrNull()
                         if (parsed != null && parsed >= 0) {
+                            congratsBanner = null
                             onSetTarget(parsed)
                             showTargetDialog = false
                         }

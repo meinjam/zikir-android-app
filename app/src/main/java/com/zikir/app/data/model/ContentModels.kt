@@ -38,6 +38,9 @@ data class DuaDataset(
     val duas: List<DuaItem>,
     val duasByCategory: Map<String, List<DuaItem>> = emptyMap()
 ) {
+    val listedDuas: List<DuaItem>
+        get() = duas.filter { it.categoryIds.isNotEmpty() }
+
     fun duasForCategory(categoryId: String): List<DuaItem> =
         duasByCategory[categoryId] ?: duas.filter { categoryId in it.categoryIds }
 

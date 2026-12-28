@@ -7,9 +7,12 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -74,7 +77,8 @@ fun DuaCategoryListScreen(
     val strings = LocalAppStrings.current
     val lang = state.settings.appLanguage
     val catCountText = NumberFormatter.localizeDigits(state.categories.size.toString(), lang)
-    val duaCountText = NumberFormatter.localizeDigits(state.allDuas.size.toString(), lang)
+    val listedDuaCount = remember(state.allDuas) { state.allDuas.count { it.categoryIds.isNotEmpty() } }
+    val duaCountText = NumberFormatter.localizeDigits(listedDuaCount.toString(), lang)
     var query by rememberSaveable { mutableStateOf("") }
     val hasQuery = query.isNotBlank()
     val searchResults = remember(state.categories, state.allDuas, state.duasByCategory, query) {
@@ -280,6 +284,7 @@ private fun DuaSearchRowCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DuaCategoryRowCard(
     index: Int,
@@ -289,10 +294,13 @@ private fun DuaCategoryRowCard(
     duaUnitLabel: String,
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
+    val strings = LocalAppStrings.current
     val title = if (language == AppLanguage.BANGLA) category.titleBn else category.titleEn
     val subtitle = if (language == AppLanguage.BANGLA) category.subtitleBn else category.subtitleEn
     val numberText = NumberFormatter.localizeDigits(index.toString(), language)
     val countText = "${NumberFormatter.localizeDigits(duaCount.toString(), language)} $duaUnitLabel"
+    val videoUrl = category.referenceVideoUrl
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -338,17 +346,51 @@ private fun DuaCategoryRowCard(
                     )
                 }
                 Spacer(modifier = Modifier.height(5.dp))
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 7.dp, vertical = 2.dp)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = countText,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterVertically)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                    ) {
+                        Text(
+                            text = countText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (!videoUrl.isNullOrBlank()) {
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.CenterVertically)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .clickable {
+                                    openReferenceVideo(context, videoUrl, strings.videoAppUnavailable)
+                                }
+                                .padding(horizontal = 7.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_play_circle),
+                                contentDescription = strings.referenceVideoLabel,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Text(
+                                text = strings.referenceVideoLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                maxLines = 1
+                            )
+                        }
+                    }
                 }
             }
             Spacer(modifier = Modifier.width(8.dp))

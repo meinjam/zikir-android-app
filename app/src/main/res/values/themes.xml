@@ -1,5 +1,5 @@
 <resources>
     <style name="Theme.Zikir" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#F5FAFC</item>
+        <item name="android:windowBackground">#F4EFE6</item>
     </style>
 </resources>

@@ -94,7 +94,7 @@ class ContentSearchEngineTest {
         assertEquals("salatul_istikhara", ContentSearchEngine.searchSpecialPrayers("صلاة الاستخارة", prayers).first().id)
         assertEquals(10, ContentSearchEngine.searchSpecialPrayers("", prayers).size)
 
-        assertTrue(ContentSearchEngine.searchDuas("ইস্তিখারা", duas).any { it.dua.id == "dua_istikhara" })
-        assertTrue(ContentSearchEngine.searchDuas("বৃষ্টি", duas).any { it.dua.id == "dua_istisqa_rain" })
+        assertTrue(ContentSearchEngine.searchDuas("ইস্তিখারা", duas).none { it.dua.id == "dua_istikhara" })
+        assertTrue(ContentSearchEngine.searchDuas("বৃষ্টি", duas).none { it.dua.id == "dua_istisqa_rain" })
     }
 }

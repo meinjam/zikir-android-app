@@ -17,14 +17,14 @@ val OceanTertiaryLight = Color(0xFF966404)
 val OceanOnTertiaryLight = Color(0xFFFFFFFF)
 val OceanTertiaryContainerLight = Color(0xFFFFF1D2)
 val OceanOnTertiaryContainerLight = Color(0xFF4A3200)
-val OceanBackgroundLight = Color(0xFFF5FAFC)
-val OceanOnBackgroundLight = Color(0xFF0F2530)
-val OceanSurfaceLight = Color(0xFFFFFFFF)
-val OceanOnSurfaceLight = Color(0xFF0F2530)
-val OceanSurfaceVariantLight = Color(0xFFE9F3F7)
-val OceanOnSurfaceVariantLight = Color(0xFF4E6570)
-val OceanOutlineLight = Color(0xFFB8CFD9)
-val OceanOutlineVariantLight = Color(0xFFD8E7EE)
+val OceanBackgroundLight = Color(0xFFF4EFE6)
+val OceanOnBackgroundLight = Color(0xFF1F1A14)
+val OceanSurfaceLight = Color(0xFFFBF8F1)
+val OceanOnSurfaceLight = Color(0xFF1F1A14)
+val OceanSurfaceVariantLight = Color(0xFFEBE4D7)
+val OceanOnSurfaceVariantLight = Color(0xFF5A5247)
+val OceanOutlineLight = Color(0xFFC9BFA9)
+val OceanOutlineVariantLight = Color(0xFFE3DACB)
 
 // Dark palette: deep ocean-navy surfaces harmonized with the ocean cyan-teal hero sky
 val OceanPrimaryDark = Color(0xFF4DC4E0)
@@ -98,11 +98,11 @@ val ZikirLightColorScheme = lightColorScheme(
     onSurfaceVariant = OceanOnSurfaceVariantLight,
     outline = OceanOutlineLight,
     outlineVariant = OceanOutlineVariantLight,
-    surfaceContainerLowest = OceanSurfaceLight,
-    surfaceContainerLow = Color(0xFFEFF7FA),
-    surfaceContainer = OceanSurfaceVariantLight,
-    surfaceContainerHigh = Color(0xFFDFECF2),
-    surfaceContainerHighest = Color(0xFFD0E2EA)
+    surfaceContainerLowest = Color(0xFFFDFBF6),
+    surfaceContainerLow = Color(0xFFF8F4EC),
+    surfaceContainer = Color(0xFFF1EBE0),
+    surfaceContainerHigh = Color(0xFFEAE2D4),
+    surfaceContainerHighest = Color(0xFFE2D9C8)
 )
 
 val ZikirDarkColorScheme = darkColorScheme(

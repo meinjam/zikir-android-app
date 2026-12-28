@@ -210,15 +210,6 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                 )
                 ToggleRow(
-                    title = strings.showRepeatCounter,
-                    checked = settings.showRepeatCounter,
-                    onCheckedChange = viewModel::setShowRepeatCounter
-                )
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                )
-                ToggleRow(
                     title = strings.showTajweedColors,
                     checked = settings.tajweedColorEnabled,
                     onCheckedChange = viewModel::setTajweedColorEnabled
