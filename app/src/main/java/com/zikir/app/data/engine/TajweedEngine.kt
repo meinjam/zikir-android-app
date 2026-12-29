@@ -39,10 +39,13 @@ object TajweedEngine {
         '\u0670', '\u06E1', '\u06E4'
     )
     // Pause stops where cross-word Tajweed assimilation/hiding should NOT apply
-    private val STRONG_WAQF_MARKS = setOf('\u0615', '\u06D7', '\u06D8')
+    // Includes official indopak.ttf inline waqf signs U+E01E (قف) and U+E01F (وقفة)
+    private val STRONG_WAQF_MARKS = setOf('\u0615', '\u06D7', '\u06D8', '\uE01E', '\uE01F')
     private val ALL_WAQF_MARKS = setOf(
         '\u0615', '\u06D6', '\u06D7', '\u06D8',
-        '\u06D9', '\u06DA', '\u06DB', '\u06DC'
+        '\u06D9', '\u06DA', '\u06DB', '\u06DC',
+        '\uE01A', '\uE01B', '\uE01C', '\uE01D',
+        '\uE01E', '\uE01F', '\uE020'
     )
 
     private val QALQALAH_LETTERS = setOf('ق', 'ط', 'ب', 'ج', 'د')

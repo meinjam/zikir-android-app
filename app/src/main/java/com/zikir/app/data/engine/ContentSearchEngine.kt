@@ -15,7 +15,7 @@ data class DuaSearchResult(
 )
 
 object ContentSearchEngine {
-    private val ARABIC_DIACRITICS_REGEX = Regex("[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06ED]")
+    private val ARABIC_DIACRITICS_REGEX = Regex("[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06ED\uE01A-\uE020]")
 
     fun stripArabicDiacritics(input: String): String {
         val stripped = ARABIC_DIACRITICS_REGEX.replace(input, "")

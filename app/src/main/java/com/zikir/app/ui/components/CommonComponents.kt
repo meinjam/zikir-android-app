@@ -24,14 +24,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zikir.app.data.engine.ArabicDisplayFormatter
 import com.zikir.app.data.engine.TajweedEngine
 import com.zikir.app.data.engine.TajweedRule
 import com.zikir.app.ui.theme.IndoPakFont
@@ -67,16 +71,31 @@ fun ArabicText(
     tajweedEnabled: Boolean = false
 ) {
     val size: TextUnit = fontSizeSp.sp
-    val lineHeight: TextUnit = (fontSizeSp * 2.15f).sp
+    val lineHeight: TextUnit = (fontSizeSp * 1.68f).sp
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val arabicStyle = TextStyle(
+        fontFamily = IndoPakFont,
+        fontSize = size,
+        lineHeight = lineHeight,
+        color = color,
+        textAlign = textAlign,
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
+        lineHeightStyle = LineHeightStyle(
+            alignment = LineHeightStyle.Alignment.Proportional,
+            trim = LineHeightStyle.Trim.Both
+        )
+    )
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         if (tajweedEnabled) {
             val annotated = remember(text, isDark) {
-                val spans = TajweedEngine.analyze(text)
+                val formatted = ArabicDisplayFormatter.formatForIndoPakDisplay(
+                    text = text,
+                    spans = TajweedEngine.analyze(text)
+                )
                 buildAnnotatedString {
-                    append(text)
-                    for (span in spans) {
+                    append(formatted.text)
+                    for (span in formatted.spans) {
                         addStyle(
                             style = SpanStyle(color = tajweedRuleColor(span.rule, isDark)),
                             start = span.start,
@@ -88,21 +107,16 @@ fun ArabicText(
             Text(
                 text = annotated,
                 modifier = modifier.fillMaxWidth(),
-                fontFamily = IndoPakFont,
-                fontSize = size,
-                lineHeight = lineHeight,
-                color = color,
-                textAlign = textAlign
+                style = arabicStyle
             )
         } else {
+            val formattedText = remember(text) {
+                ArabicDisplayFormatter.formatForIndoPakDisplay(text).text
+            }
             Text(
-                text = text,
+                text = formattedText,
                 modifier = modifier.fillMaxWidth(),
-                fontFamily = IndoPakFont,
-                fontSize = size,
-                lineHeight = lineHeight,
-                color = color,
-                textAlign = textAlign
+                style = arabicStyle
             )
         }
     }

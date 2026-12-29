@@ -1,5 +1,6 @@
 package com.zikir.app
 
+import com.zikir.app.data.engine.ArabicDisplayFormatter
 import com.zikir.app.data.engine.TajweedEngine
 import com.zikir.app.data.engine.TajweedRule
 import com.zikir.app.data.repository.AssetReader
@@ -14,7 +15,9 @@ import java.io.File
 class TajweedEngineTest {
     private val waqfMarks = setOf(
         '\u0615', '\u06D6', '\u06D7', '\u06D8',
-        '\u06D9', '\u06DA', '\u06DB', '\u06DC'
+        '\u06D9', '\u06DA', '\u06DB', '\u06DC',
+        '\uE01A', '\uE01B', '\uE01C', '\uE01D',
+        '\uE01E', '\uE01F', '\uE020'
     )
 
     private val fileReader = AssetReader { path ->
@@ -177,5 +180,81 @@ class TajweedEngineTest {
             }
         }
         assertTrue("Expected Tajweed spans across corpus, got $totalSpans", totalSpans > 100)
+    }
+
+    @Test
+    fun displayFormatterCentersWaqfMarksAndPreservesSpans() = runTest {
+        // Left-projecting zero-width waqf marks (ط U+0615, ج U+06DA): gap AFTER, none before
+        val sampleZeroWidth = "وُسْعَهَا\u0615 لَهَا"
+        val formattedZw = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleZeroWidth)
+        assertEquals("وُسْعَهَا\u0615\u2060 \u2060 لَهَا", formattedZw.text)
+
+        val sampleJeem = "اَخْطَاْنَا\u06DA رَبَّنَا"
+        val formattedJeem = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleJeem)
+        assertEquals("اَخْطَاْنَا\u06DA\u2060 \u2060 رَبَّنَا", formattedJeem.text)
+
+        // Positive-width PUA waqf marks (وقفة U+E01F, قف U+E01E): gap BEFORE, keep existing space after
+        val sampleWaqfah = "عَنَّا\uE01F وَاغْفِرْ"
+        val formattedWaqfah = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleWaqfah)
+        assertEquals("عَنَّا\u2060 \u2060\uE01F وَاغْفِرْ", formattedWaqfah.text)
+
+        val sampleQif = "وَرُسُلِهٖ\uE01E لَا"
+        val formattedQif = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleQif)
+        assertEquals("وَرُسُلِهٖ\u2060 \u2060\uE01E لَا", formattedQif.text)
+
+        // Mixed PUA + stacked waqf marks
+        val sampleMixed = "رِزْقَهَا\u06D6\uE01C اللّٰهُ"
+        val formattedMixed = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleMixed)
+        assertEquals("رِزْقَهَا\u06D6\u2060 \u2060\uE01C\u2060 \u2060 اللّٰهُ", formattedMixed.text)
+
+        val sampleQifMutlaq = "فَذَكِّرْ\uE01E\u0615 اِنَّمَاۤ"
+        val formattedQifMutlaq = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleQifMutlaq)
+        assertEquals("فَذَكِّرْ\u2060 \u2060\uE01E\u0615\u2060 \u2060 اِنَّمَاۤ", formattedQifMutlaq.text)
+
+        // In-word saktah (ۜ U+06DC) must remain untouched
+        val sampleSaktah = "بِمُص\u06DCَيْطِرٍ"
+        val formattedSaktah = ArabicDisplayFormatter.formatForIndoPakDisplay(sampleSaktah)
+        assertEquals(sampleSaktah, formattedSaktah.text)
+
+        val mutlaqWithSpan = "نَوْمٌ\u0615 لَهٗ"
+        assertTrue(TajweedEngine.analyze(mutlaqWithSpan).isEmpty())
+
+        // Strong PUA waqf (قف U+E01E) blocks cross-word assimilation just like ؕ
+        val qifStop = "مِنْ\uE01E رَّبِّهِ"
+        assertTrue("قف (U+E01E) must block cross-word Idgham", TajweedEngine.analyze(qifStop).isEmpty())
+
+        val repo = ContentRepository(fileReader)
+        val surahs = repo.getSurahs()
+        val duas = repo.getDuas().duas
+        for (s in surahs) {
+            for (a in s.ayahs) {
+                val origSpans = TajweedEngine.analyze(a.ar)
+                val formatted = ArabicDisplayFormatter.formatForIndoPakDisplay(a.ar, origSpans)
+                assertEquals(origSpans.size, formatted.spans.size)
+                for (i in origSpans.indices) {
+                    val o = origSpans[i]
+                    val r = formatted.spans[i]
+                    assertEquals(
+                        "${s.id}:${a.number} span $i mismatch",
+                        a.ar.substring(o.start, o.end),
+                        formatted.text.substring(r.start, r.end)
+                    )
+                }
+            }
+        }
+        for (d in duas) {
+            val origSpans = TajweedEngine.analyze(d.ar)
+            val formatted = ArabicDisplayFormatter.formatForIndoPakDisplay(d.ar, origSpans)
+            assertEquals(origSpans.size, formatted.spans.size)
+            for (i in origSpans.indices) {
+                val o = origSpans[i]
+                val r = formatted.spans[i]
+                assertEquals(
+                    "${d.id} span $i mismatch",
+                    d.ar.substring(o.start, o.end),
+                    formatted.text.substring(r.start, r.end)
+                )
+            }
+        }
     }
 }
