@@ -85,7 +85,7 @@ class SettingsRepository(private val context: Context) {
             gpsLabelBn = prefs[Keys.GPS_LABEL_BN],
             gpsLabelEn = prefs[Keys.GPS_LABEL_EN],
             hijriTransition = transition,
-            hijriOffsetDays = (prefs[Keys.HIJRI_OFFSET_DAYS] ?: 0).coerceIn(-1, 1),
+            hijriOffsetDays = (prefs[Keys.HIJRI_OFFSET_DAYS] ?: -1).coerceIn(-1, 1),
             notificationsEnabled = prefs[Keys.NOTIFICATIONS_ENABLED] ?: false,
             enabledPrayers = prayers
         )

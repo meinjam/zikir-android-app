@@ -49,7 +49,7 @@ data class UserSettings(
     val gpsLabelBn: String? = null,
     val gpsLabelEn: String? = null,
     val hijriTransition: HijriTransition = HijriTransition.MAGHRIB,
-    val hijriOffsetDays: Int = 0,
+    val hijriOffsetDays: Int = -1,
     val notificationsEnabled: Boolean = false,
     val enabledPrayers: Set<PrayerName> = ALL_OBLIGATORY_PRAYERS
 )

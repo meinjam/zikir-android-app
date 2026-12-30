@@ -47,7 +47,7 @@ data class HomeUiState(
     val todayIso: String = "",
     val banglaDate: String = "",
     val hijriDate: String = "",
-    val hijriOffsetDays: Int = 0,
+    val hijriOffsetDays: Int = -1,
     val gregorianDate: String = "",
     val schedule: DailyPrayerSchedule? = null,
     val heroSlides: List<HomeHeroSlideUi> = emptyList(),
