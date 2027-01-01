@@ -232,3 +232,23 @@ data class SpecialPrayerItem(
     val cautionBn: String = "",
     val cautionEn: String = ""
 )
+
+@Serializable
+data class DailyHadithDataset(
+    val version: Int,
+    val hadiths: List<DailyHadithItem>
+)
+
+@Serializable
+data class DailyHadithItem(
+    val id: String,
+    val titleBn: String,
+    val titleEn: String,
+    val ar: String,
+    val bn: String,
+    val en: String,
+    val referenceBn: String,
+    val referenceEn: String,
+    val actionTipBn: String,
+    val actionTipEn: String
+)

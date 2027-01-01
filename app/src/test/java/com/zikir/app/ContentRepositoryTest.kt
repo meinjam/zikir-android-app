@@ -399,4 +399,26 @@ class ContentRepositoryTest {
             }
         }
     }
+
+    @Test
+    fun dailyHadithsDatasetContains30ValidAuthenticItems() = runTest {
+        val repo = ContentRepository(fileReader)
+        val hadiths = repo.getDailyHadiths()
+        assertEquals(30, hadiths.size)
+        assertEquals(hadiths.size, hadiths.map { it.id }.toSet().size)
+        for (h in hadiths) {
+            val loc = h.id
+            assertTrue("Blank titleBn/En in $loc", h.titleBn.isNotBlank() && h.titleEn.isNotBlank())
+            assertTrue("Missing Bangla chars in titleBn for $loc", h.titleBn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank ar in $loc", h.ar.isNotBlank())
+            assertFalse("Unnormalized U+06E1 in $loc", h.ar.contains('\u06E1'))
+            assertFalse("PUA glyph in $loc", h.ar.any { it in '\uE000'..'\uF8FF' })
+            assertFalse("ZWSP/BOM in $loc", h.ar.any { it == '\u200B' || it == '\uFEFF' })
+            assertFalse("HTML leaked in $loc", h.bn.contains("<") || h.en.contains("<"))
+            assertTrue("Missing Bangla chars in bn for $loc", h.bn.any { it in '\u0980'..'\u09FF' })
+            assertTrue("Blank en in $loc", h.en.isNotBlank())
+            assertTrue("Blank referenceBn/En in $loc", h.referenceBn.isNotBlank() && h.referenceEn.isNotBlank())
+            assertTrue("Blank actionTipBn/En in $loc", h.actionTipBn.isNotBlank() && h.actionTipEn.isNotBlank())
+        }
+    }
 }

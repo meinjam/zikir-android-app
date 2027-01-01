@@ -75,8 +75,11 @@ import com.zikir.app.data.engine.HeroSlideType
 import com.zikir.app.data.engine.NumberFormatter
 import kotlinx.coroutines.delay
 import com.zikir.app.data.engine.PrayerTimeEngine
+import com.zikir.app.data.model.DailyAmolStep
 import com.zikir.app.data.model.PrayerName
 import com.zikir.app.ui.components.SectionCard
+import com.zikir.app.ui.dailyamol.DailyAmolHomeCard
+import com.zikir.app.ui.dailyamol.DailyAmolUiState
 import com.zikir.app.ui.i18n.LocalAppStrings
 import com.zikir.app.ui.theme.ForbiddenHeroRed
 import com.zikir.app.ui.theme.ForbiddenPillBgDark
@@ -109,13 +112,17 @@ private enum class ReferenceDialogType {
 @Composable
 fun HomeScreen(
     state: HomeUiState,
+    dailyAmolState: DailyAmolUiState,
     contentPadding: PaddingValues,
     onOpenDua: () -> Unit,
     onOpenSurah: () -> Unit,
     onOpenLocationSettings: () -> Unit,
     onOpenCalendar: () -> Unit,
     onOpenSearch: () -> Unit,
-    onTogglePrayerCompleted: (PrayerName) -> Unit
+    onTogglePrayerCompleted: (PrayerName) -> Unit,
+    onOpenDailyAmolStep: (DailyAmolStep) -> Unit,
+    onOpenDailyAmolOverview: () -> Unit,
+    onResetDailyAmolToday: () -> Unit
 ) {
     val strings = LocalAppStrings.current
     val schedule = state.schedule
@@ -507,6 +514,17 @@ fun HomeScreen(
                         }
                     }
                 }
+            }
+        }
+
+        item(key = "daily_amol", contentType = "daily_amol") {
+            Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
+                DailyAmolHomeCard(
+                    state = dailyAmolState,
+                    onOpenStep = onOpenDailyAmolStep,
+                    onOpenOverview = onOpenDailyAmolOverview,
+                    onResetToday = onResetDailyAmolToday
+                )
             }
         }
 

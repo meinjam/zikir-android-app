@@ -44,9 +44,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.zikir.app.R
+import com.zikir.app.data.model.DailyAmolStep
 import com.zikir.app.di.AppContainer
 import com.zikir.app.ui.calendar.CalendarScreen
 import com.zikir.app.ui.calendar.CalendarViewModel
+import com.zikir.app.ui.dailyamol.DailyAmolFlowScreen
+import com.zikir.app.ui.dailyamol.DailyAmolOverviewScreen
+import com.zikir.app.ui.dailyamol.DailyAmolViewModel
 import com.zikir.app.ui.dua.DuaCategoryDuasScreen
 import com.zikir.app.ui.dua.DuaCategoryListScreen
 import com.zikir.app.ui.dua.DuaDetailScreen
@@ -89,6 +93,8 @@ object Routes {
     const val ISLAMIC_MONTHS = "islamic_months"
     const val SPECIAL_PRAYERS = "special_prayers"
     const val SPECIAL_PRAYER_DETAIL = "special_prayer/{id}"
+    const val DAILY_AMOL_FLOW = "daily_amol/{step}"
+    const val DAILY_AMOL_OVERVIEW = "daily_amol_overview"
     const val SEARCH = "search"
     const val SETTINGS = "settings"
 
@@ -96,6 +102,7 @@ object Routes {
     fun duaDetail(categoryId: String, id: String) = "dua/$categoryId/$id"
     fun surahDetail(id: String) = "surah/$id"
     fun specialPrayerDetail(id: String) = "special_prayer/$id"
+    fun dailyAmolFlow(step: DailyAmolStep) = "daily_amol/${step.name}"
 }
 
 private data class BottomTab(
@@ -154,6 +161,13 @@ fun ZikirNavHost(
     val specialPrayersVm: SpecialPrayersViewModel = viewModel(
         factory = SpecialPrayersViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
+    val dailyAmolVm: DailyAmolViewModel = viewModel(
+        factory = DailyAmolViewModel.Factory(
+            container.contentRepository,
+            container.settingsRepository,
+            container.featureRepository
+        )
+    )
     val searchVm: GlobalSearchViewModel = viewModel(
         factory = GlobalSearchViewModel.Factory(container.contentRepository, container.settingsRepository)
     )
@@ -193,15 +207,60 @@ fun ZikirNavHost(
         ) {
             composable(Routes.HOME) {
                 val state by homeVm.uiState.collectAsStateWithLifecycle()
+                val dailyAmolState by dailyAmolVm.uiState.collectAsStateWithLifecycle()
                 HomeScreen(
                     state = state,
+                    dailyAmolState = dailyAmolState,
                     contentPadding = innerPadding,
                     onOpenDua = { navigateTab(Routes.DUA) },
                     onOpenSurah = { navigateTab(Routes.SURAH) },
                     onOpenLocationSettings = { navigateTab(Routes.SETTINGS) },
                     onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
                     onOpenSearch = { navController.navigate(Routes.SEARCH) },
-                    onTogglePrayerCompleted = homeVm::togglePrayerCompleted
+                    onTogglePrayerCompleted = homeVm::togglePrayerCompleted,
+                    onOpenDailyAmolStep = { step -> navController.navigate(Routes.dailyAmolFlow(step)) },
+                    onOpenDailyAmolOverview = { navController.navigate(Routes.DAILY_AMOL_OVERVIEW) },
+                    onResetDailyAmolToday = dailyAmolVm::resetAllToday
+                )
+            }
+
+            composable(
+                route = Routes.DAILY_AMOL_FLOW,
+                arguments = listOf(navArgument("step") { type = NavType.StringType })
+            ) { entry ->
+                val stepArg = entry.arguments?.getString("step")
+                val initialStep = runCatching { DailyAmolStep.valueOf(stepArg.orEmpty()) }
+                    .getOrDefault(DailyAmolStep.QURAN)
+                val dailyAmolState by dailyAmolVm.uiState.collectAsStateWithLifecycle()
+                DailyAmolFlowScreen(
+                    state = dailyAmolState,
+                    initialStep = initialStep,
+                    onBack = { navController.popBackStack() },
+                    onOpenOverview = {
+                        navController.navigate(Routes.DAILY_AMOL_OVERVIEW) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenSurah = { surahId -> navController.navigate(Routes.surahDetail(surahId)) },
+                    onMarkQuranDone = dailyAmolVm::markQuranDone,
+                    onMarkHadithDone = dailyAmolVm::markHadithDone,
+                    onTapDhikr = { step, onReached -> dailyAmolVm.tapDhikrStep(step, onReached) },
+                    onResetStep = dailyAmolVm::resetStep,
+                    onResetAllToday = dailyAmolVm::resetAllToday
+                )
+            }
+
+            composable(Routes.DAILY_AMOL_OVERVIEW) {
+                val dailyAmolState by dailyAmolVm.uiState.collectAsStateWithLifecycle()
+                DailyAmolOverviewScreen(
+                    state = dailyAmolState,
+                    onBack = { navController.popBackStack() },
+                    onOpenStep = { step ->
+                        navController.navigate(Routes.dailyAmolFlow(step)) {
+                            popUpTo(Routes.DAILY_AMOL_OVERVIEW) { inclusive = true }
+                        }
+                    },
+                    onOpenAmolTracker = { navController.navigate(Routes.AMOL_TRACKER) }
                 )
             }
 

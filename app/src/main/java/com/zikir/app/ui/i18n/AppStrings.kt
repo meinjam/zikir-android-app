@@ -225,7 +225,8 @@ data class AppStrings(
     val specialPrayersGroupNeed: String,
     val specialPrayersGroupOccasional: String,
     val specialPrayersGroupDailyNafl: String,
-    val searchFilterSpecialPrayers: String
+    val searchFilterSpecialPrayers: String,
+    val dailyAmol: DailyAmolStrings
 ) {
     fun prayerLabel(prayer: PrayerName, isFriday: Boolean = false): String = when (prayer) {
         PrayerName.FAJR -> fajr
@@ -236,6 +237,117 @@ data class AppStrings(
         PrayerName.ISHA -> isha
     }
 }
+
+data class DailyAmolStrings(
+    val dailyAmolBadge: String,
+    val dailyAmolTitle: String,
+    val dailyAmolSubtitle: String,
+    val dailyAmolQuran: String,
+    val dailyAmolHadith: String,
+    val dailyAmolDurood: String,
+    val dailyAmolIstighfar: String,
+    val dailyAmolZikir: String,
+    val dailyAmolStartWithSuffix: String,
+    val dailyAmolAllDoneCta: String,
+    val dailyAmolViewAll: String,
+    val dailyAmolResetToday: String,
+    val dailyAmolResetStep: String,
+    val dailyAmolOverviewTitle: String,
+    val dailyAmolOverviewHeading: String,
+    val dailyAmolStartAction: String,
+    val dailyAmolContinueAction: String,
+    val dailyAmolDoneBadge: String,
+    val dailyAmolOpenTracker: String,
+    val dailyAmolTodaysQuran: String,
+    val dailyAmolTodaysHadith: String,
+    val dailyAmolHadithExcerpt: String,
+    val dailyAmolDhikrHeader: String,
+    val dailyAmolInfoAndSource: String,
+    val dailyAmolReturnToAmol: String,
+    val dailyAmolReflectTitle: String,
+    val dailyAmolActionTitle: String,
+    val dailyAmolMarkQuranDone: String,
+    val dailyAmolMarkHadithDone: String,
+    val dailyAmolOpenInSurah: String,
+    val dailyAmolTapToCount: String,
+    val dailyAmolStepCompletedMsg: String,
+    val dailyAmolNextStepCta: String,
+    val dailyAmolSeeAllToday: String
+)
+
+val BnDailyAmolStrings = DailyAmolStrings(
+    dailyAmolBadge = "আজকের আমল",
+    dailyAmolTitle = "হোক অল্প আমল, কিন্তু নিয়মিত",
+    dailyAmolSubtitle = "আল্লাহর সাথে সম্পর্ক হোক আরেকটু গভীর।",
+    dailyAmolQuran = "কুরআন",
+    dailyAmolHadith = "হাদিস",
+    dailyAmolDurood = "দরূদ",
+    dailyAmolIstighfar = "ইস্তেগফার",
+    dailyAmolZikir = "যিকির",
+    dailyAmolStartWithSuffix = "দিয়ে শুরু করি",
+    dailyAmolAllDoneCta = "আজকের সব আমল সম্পন্ন!",
+    dailyAmolViewAll = "সব আমল দেখি",
+    dailyAmolResetToday = "আজকের আমল রিসেট করুন",
+    dailyAmolResetStep = "এই আমল রিসেট করুন",
+    dailyAmolOverviewTitle = "আজকের আমলগুলো",
+    dailyAmolOverviewHeading = "আপনার আজকের দিনটি আমলের দিক থেকে কেমন যাচ্ছে?",
+    dailyAmolStartAction = "শুরু করি",
+    dailyAmolContinueAction = "চালিয়ে যাই",
+    dailyAmolDoneBadge = "সম্পন্ন",
+    dailyAmolOpenTracker = "আমল ট্র্যাকার দেখুন",
+    dailyAmolTodaysQuran = "আজকের কুরআন পাঠ",
+    dailyAmolTodaysHadith = "আজকের হাদিস",
+    dailyAmolHadithExcerpt = "হাদিসের অংশ",
+    dailyAmolDhikrHeader = "আল্লাহর স্মরণে একটু সময়",
+    dailyAmolInfoAndSource = "তথ্য ও সূত্র",
+    dailyAmolReturnToAmol = "আমলে ফিরে যাই",
+    dailyAmolReflectTitle = "ভাবুন",
+    dailyAmolActionTitle = "আমল করুন",
+    dailyAmolMarkQuranDone = "আয়াতগুলো অর্থ সহ পড়েছি",
+    dailyAmolMarkHadithDone = "হাদিসটি পড়েছি",
+    dailyAmolOpenInSurah = "সূরায় খুলি",
+    dailyAmolTapToCount = "গণনা করতে ট্যাপ করুন",
+    dailyAmolStepCompletedMsg = "মাশাআল্লাহ! এই আমলটি সম্পন্ন হয়েছে",
+    dailyAmolNextStepCta = "পরবর্তী আমলে যাই",
+    dailyAmolSeeAllToday = "আজকের সব আমল দেখি"
+)
+
+val EnDailyAmolStrings = DailyAmolStrings(
+    dailyAmolBadge = "Today's Amol",
+    dailyAmolTitle = "Small deeds, done consistently",
+    dailyAmolSubtitle = "Draw a little closer to Allah each day.",
+    dailyAmolQuran = "Quran",
+    dailyAmolHadith = "Hadith",
+    dailyAmolDurood = "Durood",
+    dailyAmolIstighfar = "Istighfar",
+    dailyAmolZikir = "Dhikr",
+    dailyAmolStartWithSuffix = "Start with",
+    dailyAmolAllDoneCta = "All daily deeds completed!",
+    dailyAmolViewAll = "View all deeds",
+    dailyAmolResetToday = "Reset today's progress",
+    dailyAmolResetStep = "Reset this deed",
+    dailyAmolOverviewTitle = "Today's Deeds",
+    dailyAmolOverviewHeading = "How is your day going with daily deeds?",
+    dailyAmolStartAction = "Start",
+    dailyAmolContinueAction = "Continue",
+    dailyAmolDoneBadge = "Done",
+    dailyAmolOpenTracker = "Open Amol Tracker",
+    dailyAmolTodaysQuran = "Today's Quran Reading",
+    dailyAmolTodaysHadith = "Today's Hadith",
+    dailyAmolHadithExcerpt = "Hadith Excerpt",
+    dailyAmolDhikrHeader = "A moment in remembrance of Allah",
+    dailyAmolInfoAndSource = "Info & Source",
+    dailyAmolReturnToAmol = "Back to Deed",
+    dailyAmolReflectTitle = "Reflect",
+    dailyAmolActionTitle = "Take Action",
+    dailyAmolMarkQuranDone = "I've read the verses with meaning",
+    dailyAmolMarkHadithDone = "I've read this hadith",
+    dailyAmolOpenInSurah = "Open in Surah",
+    dailyAmolTapToCount = "Tap to count",
+    dailyAmolStepCompletedMsg = "MashaAllah! Completed",
+    dailyAmolNextStepCta = "Next Deed",
+    dailyAmolSeeAllToday = "See all of today's deeds"
+)
 
 val BnStrings = AppStrings(
     appName = "যিকির",
@@ -459,7 +571,8 @@ val BnStrings = AppStrings(
     specialPrayersGroupNeed = "প্রয়োজন ও পরামর্শ",
     specialPrayersGroupOccasional = "উপলক্ষ ও পরিস্থিতি",
     specialPrayersGroupDailyNafl = "নিয়মিত নফল",
-    searchFilterSpecialPrayers = "বিশেষ নামাজ"
+    searchFilterSpecialPrayers = "বিশেষ নামাজ",
+    dailyAmol = BnDailyAmolStrings
 )
 
 val EnStrings = AppStrings(
@@ -684,7 +797,8 @@ val EnStrings = AppStrings(
     specialPrayersGroupNeed = "Need & Guidance",
     specialPrayersGroupOccasional = "Occasional",
     specialPrayersGroupDailyNafl = "Daily Nafl",
-    searchFilterSpecialPrayers = "Special Prayers"
+    searchFilterSpecialPrayers = "Special Prayers",
+    dailyAmol = EnDailyAmolStrings
 )
 
 val LocalAppStrings = staticCompositionLocalOf { BnStrings }

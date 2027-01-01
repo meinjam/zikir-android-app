@@ -3,6 +3,8 @@ package com.zikir.app.data.repository
 import android.content.res.AssetManager
 import com.zikir.app.data.model.AllahNameItem
 import com.zikir.app.data.model.AsmaulHusnaDataset
+import com.zikir.app.data.model.DailyHadithDataset
+import com.zikir.app.data.model.DailyHadithItem
 import com.zikir.app.data.model.District
 import com.zikir.app.data.model.DuaCatalogDataset
 import com.zikir.app.data.model.DuaCategoriesDataset
@@ -50,6 +52,9 @@ class ContentRepository(private val assetReader: AssetReader) {
 
     @Volatile
     private var cachedSpecialPrayers: List<SpecialPrayerItem>? = null
+
+    @Volatile
+    private var cachedDailyHadiths: List<DailyHadithItem>? = null
 
     suspend fun getSurahs(): List<SurahItem> {
         cachedSurahs?.let { return it }
@@ -215,6 +220,19 @@ class ContentRepository(private val assetReader: AssetReader) {
                 json.decodeFromString<SpecialPrayersDataset>(raw).prayers
             }
             cachedSpecialPrayers = loaded
+            loaded
+        }
+    }
+
+    suspend fun getDailyHadiths(): List<DailyHadithItem> {
+        cachedDailyHadiths?.let { return it }
+        return mutex.withLock {
+            cachedDailyHadiths?.let { return@withLock it }
+            val loaded = withContext(Dispatchers.IO) {
+                val raw = assetReader.readText("data/daily_hadiths.json")
+                json.decodeFromString<DailyHadithDataset>(raw).hadiths
+            }
+            cachedDailyHadiths = loaded
             loaded
         }
     }

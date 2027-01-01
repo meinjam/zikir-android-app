@@ -9,6 +9,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.zikir.app.data.model.AmolTrackerData
 import com.zikir.app.data.model.CustomAmol
 import com.zikir.app.data.model.CustomTasbih
+import com.zikir.app.data.model.DailyAmolProgress
 import com.zikir.app.data.model.PrayerName
 import com.zikir.app.data.model.TASBIH_PRESETS
 import com.zikir.app.data.model.TasbihData
@@ -27,6 +28,7 @@ class FeatureRepository(private val context: Context) {
     private object Keys {
         val AMOL_TRACKER_JSON = stringPreferencesKey("amol_tracker_json")
         val TASBIH_JSON = stringPreferencesKey("tasbih_json")
+        val DAILY_AMOL_JSON = stringPreferencesKey("daily_amol_json")
     }
 
     val amolTrackerData: Flow<AmolTrackerData> = context.featuresDataStore.data.map { prefs ->
@@ -39,6 +41,34 @@ class FeatureRepository(private val context: Context) {
         prefs[Keys.TASBIH_JSON]?.let { raw ->
             runCatching { json.decodeFromString<TasbihData>(raw) }.getOrNull()
         } ?: TasbihData()
+    }
+
+    val dailyAmolProgress: Flow<DailyAmolProgress> = context.featuresDataStore.data.map { prefs ->
+        prefs[Keys.DAILY_AMOL_JSON]?.let { raw ->
+            runCatching { json.decodeFromString<DailyAmolProgress>(raw) }.getOrNull()
+        } ?: DailyAmolProgress()
+    }
+
+    suspend fun updateDailyAmol(transform: (DailyAmolProgress) -> DailyAmolProgress) {
+        context.featuresDataStore.edit { prefs ->
+            val current = prefs[Keys.DAILY_AMOL_JSON]?.let { raw ->
+                runCatching { json.decodeFromString<DailyAmolProgress>(raw) }.getOrNull()
+            } ?: DailyAmolProgress()
+            val updated = transform(current)
+            if (updated != current) {
+                prefs[Keys.DAILY_AMOL_JSON] = json.encodeToString(updated)
+            }
+        }
+    }
+
+    suspend fun markAmolCompleted(dateIso: String, amolId: String) {
+        updateAmolData { current ->
+            val existing = current.completedByDate[dateIso].orEmpty()
+            if (amolId in existing) return@updateAmolData current
+            val nextMap = current.completedByDate.toMutableMap()
+            nextMap[dateIso] = existing + amolId
+            current.copy(completedByDate = pruneOldDates(nextMap, dateIso))
+        }
     }
 
     suspend fun toggleAmol(dateIso: String, amolId: String) {
